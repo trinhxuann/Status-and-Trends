@@ -1,6 +1,6 @@
 {
   "report_year": 2026,
-  "generated_at": "2026-12-01 20:13 UTC",
+  "generated_at": "2026-12-01 23:31 UTC",
   "streams": [
     {
       "stream_id": "water_year",
@@ -8,7 +8,7 @@
       "source_type": "CDEC",
       "url": "https://cdec.water.ca.gov/reportapp/javareports?name=WSIHIST",
       "source_mode": "live_cdec",
-      "fetched_at": "2026-12-01 20:00 UTC",
+      "fetched_at": "2026-12-01 23:30 UTC",
       "max_year": 2025,
       "notes": "Parsed dynamically from official CDEC WSIHIST report via httr/rvest"
     },
@@ -18,7 +18,7 @@
       "source_type": "CNRA Open Data",
       "url": "https://data.cnra.ca.gov/dataset/dayflow",
       "source_mode": "cached_fallback",
-      "fetched_at": "2026-12-01 20:00 UTC",
+      "fetched_at": "2026-12-01 23:30 UTC",
       "max_year": 2025,
       "notes": "Local cache data/dayflow_all.csv (X2 reconstructed via Jassby et al. 1995 autoregressive equation)"
     },
@@ -30,7 +30,7 @@
       "doi": "https://doi.org/10.6073/pasta/9f6cc01163889b9562fe2d1627bd588f",
       "url": "https://portal.edirepository.org/nis/mapbrowse?packageid=edi.458.15",
       "source_mode": "live_edi",
-      "fetched_at": "2026-12-01 20:12 UTC",
+      "fetched_at": "2026-12-01 23:30 UTC",
       "max_year": 2026,
       "notes": "Entity: DWQ_DWR_EDI_2025.csv"
     },
@@ -42,20 +42,21 @@
       "doi": "https://doi.org/10.6073/pasta/e0807446886f7d04f71d1ca3e11ad6cb",
       "url": "https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1413.2",
       "source_mode": "live_edi",
-      "fetched_at": "2026-12-01 20:12 UTC",
+      "fetched_at": "2026-12-01 23:30 UTC",
       "max_year": 2024,
       "notes": "Entity: SummerTownetCatchPerTow1959-2024.csv"
     },
     {
       "stream_id": "zooplankton",
-      "title": "CDFW/DWR EMP Zooplankton Study Biomass (EDI edi.522 / zooper edi.539)",
+      "title": "Integrated Zooplankton Dataset — EMP Biomass (zooper)",
       "source_type": "EDI",
-      "package_id": "edi.522 (cached)",
-      "url": "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=522",
-      "source_mode": "cached_fallback",
-      "fetched_at": "2026-12-01 20:12 UTC",
+      "package_id": "edi.539.4",
+      "doi": "https://doi.org/10.6073/pasta/8b646dfbeb625e308212a39f1e46f69b",
+      "url": "https://portal.edirepository.org/nis/mapbrowse?packageid=edi.539.4",
+      "source_mode": "live_edi",
+      "fetched_at": "2026-12-01 23:31 UTC",
       "max_year": 2025,
-      "notes": "Loaded from local cache: data/Zoops.RData"
+      "notes": "Queried via zooper::Zoopsynther(Response = 'BPUE') (EMP Micro/Meso/Macro)"
     },
     {
       "stream_id": "deltafish_backbone",
@@ -65,7 +66,7 @@
       "doi": "https://doi.org/10.6073/pasta/ef8da7d07643ecbf008d549c298bb77c",
       "url": "https://portal.edirepository.org/nis/mapbrowse?packageid=edi.1075.3",
       "source_mode": "live_edi",
-      "fetched_at": "2026-12-01 20:12 UTC",
+      "fetched_at": "2026-12-01 23:31 UTC",
       "max_year": 2026,
       "notes": "Primary 10-survey integrated fish backbone; supplemented by upstream EDI if fresher"
     },
@@ -76,7 +77,7 @@
       "package_id": "edi.415.13",
       "url": "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=415",
       "source_mode": "live_edi",
-      "fetched_at": "2026-12-01 20:13 UTC",
+      "fetched_at": "2026-12-01 23:31 UTC",
       "max_year": 2025,
       "notes": "Computed from deltafish (edi.1075)"
     },
@@ -87,7 +88,7 @@
       "package_id": "edi.1951",
       "url": "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=1951",
       "source_mode": "live_cdfw",
-      "fetched_at": "2026-12-01 20:13 UTC",
+      "fetched_at": "2026-12-01 23:31 UTC",
       "max_year": 2025,
       "notes": "Fetched live from CDFW FMWTindices.csv"
     },
@@ -98,7 +99,7 @@
       "package_id": "edi.1413",
       "url": "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=1413",
       "source_mode": "cached_fallback",
-      "fetched_at": "2026-12-01 20:13 UTC",
+      "fetched_at": "2026-12-01 23:31 UTC",
       "max_year": 2025,
       "notes": "Loaded from data/STN/STN_smeltindex.csv (EDI edi.1413 live supplement supported)"
     },
@@ -109,7 +110,7 @@
       "package_id": "edi.535",
       "url": "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=535",
       "source_mode": "cached_fallback",
-      "fetched_at": "2026-12-01 20:13 UTC",
+      "fetched_at": "2026-12-01 23:31 UTC",
       "max_year": 2025,
       "notes": "Loaded from data/20mm.RData (deltafish edi.1075 / edi.535 live supplement supported)"
     },
@@ -120,7 +121,7 @@
       "package_id": "edi.2143",
       "url": "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=2143",
       "source_mode": "cached_fallback",
-      "fetched_at": "2026-12-01 20:13 UTC",
+      "fetched_at": "2026-12-01 23:31 UTC",
       "max_year": 2026,
       "notes": "Loaded from data/BayStudyFish.RData & data/1980_2021_BS_WST_YCI.csv"
     },
@@ -131,7 +132,7 @@
       "package_id": "edi.244",
       "url": "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=244",
       "source_mode": "cached_fallback",
-      "fetched_at": "2026-12-01 20:13 UTC",
+      "fetched_at": "2026-12-01 23:31 UTC",
       "max_year": 2026,
       "notes": "Loaded from data/chippsData.RData & data/seineData.RData (Winter Dec[Y-1] alignment fixed)"
     },
@@ -142,7 +143,7 @@
       "package_id": "edi.233",
       "url": "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=233",
       "source_mode": "cached_fallback",
-      "fetched_at": "2026-12-01 20:13 UTC",
+      "fetched_at": "2026-12-01 23:31 UTC",
       "max_year": 2025,
       "notes": "Loaded from data/ybfmp.RData"
     },
@@ -153,7 +154,7 @@
       "package_id": "edi.527",
       "url": "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=527",
       "source_mode": "cached_fallback",
-      "fetched_at": "2026-12-01 20:13 UTC",
+      "fetched_at": "2026-12-01 23:31 UTC",
       "max_year": 2021,
       "notes": "Survey officially discontinued after 2023; paired with ongoing USFWS EDSM (edi.415)"
     },
@@ -163,7 +164,7 @@
       "source_type": "CDFW",
       "url": "https://iep.ca.gov/Science-Synthesis-Service/Monitoring-Programs/Sturgeon",
       "source_mode": "cached_fallback",
-      "fetched_at": "2026-12-01 20:13 UTC",
+      "fetched_at": "2026-12-01 23:31 UTC",
       "max_year": 2022,
       "notes": "Legacy trammel net series through 2022; CDFW reorganized into Enhanced Sturgeon Life Cycle Monitoring"
     },
@@ -173,7 +174,7 @@
       "source_type": "SacPAS",
       "url": "https://www.cbr.washington.edu/sacramento/data/query_adult_grandtab.html",
       "source_mode": "live_sacpas",
-      "fetched_at": "2026-12-01 20:00 UTC",
+      "fetched_at": "2026-12-01 23:30 UTC",
       "max_year": 2025,
       "notes": "Queried dynamically via SacPAS CSV API (httr, footer-stripped)"
     },
@@ -183,7 +184,7 @@
       "source_type": "SacPAS",
       "url": "https://www.cbr.washington.edu/sacramento/data/query_redbluff_daily.html",
       "source_mode": "live_sacpas",
-      "fetched_at": "2026-12-01 20:00 UTC",
+      "fetched_at": "2026-12-01 23:30 UTC",
       "max_year": 2026,
       "notes": "Queried dynamically for brood years 2004-present (httr, footer-stripped)"
     },
@@ -193,7 +194,7 @@
       "source_type": "EDI / CSTARS",
       "url": "https://portal.edirepository.org/",
       "source_mode": "cached_fallback",
-      "fetched_at": "2026-12-01 20:00 UTC",
+      "fetched_at": "2026-12-01 23:30 UTC",
       "max_year": 2022,
       "notes": "Loaded from data/AquaticVegCoverage_CSTARS_2022.csv (North & Central Delta common footprint; no flights 2009-2013)"
     }

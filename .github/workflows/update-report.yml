@@ -103,6 +103,33 @@ jobs:
         with:
           version: "1.6.42"
 
+      - name: Configure swap space for large deltafish SQLite build
+        run: |
+          if [ -d /mnt ] && [ "$(df -BG --output=avail /mnt | tail -1 | tr -dc '0-9')" -ge 10 ]; then
+            SWAP_PATH="/mnt/swapfile"
+          else
+            SWAP_PATH="/swapfile"
+          fi
+          echo "Allocating 8G swap at ${SWAP_PATH}..."
+          sudo fallocate -l 8G "${SWAP_PATH}" || sudo dd if=/dev/zero of="${SWAP_PATH}" bs=1M count=8192 status=none
+          sudo chmod 600 "${SWAP_PATH}"
+          sudo mkswap "${SWAP_PATH}"
+          sudo swapon "${SWAP_PATH}"
+          free -h
+          df -h
+
+      - name: Cache deltafish SQLite database
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/R/deltafish
+            ~/.cache/deltafish
+            ~/.local/share/R/deltafish
+            ~/.local/share/deltafish
+          key: deltafish-db-${{ runner.os }}-r4.5.1-v1
+          restore-keys: |
+            deltafish-db-${{ runner.os }}-
+
       - name: Run automated data pipeline & render Quarto report
         run: |
           FALLBACK_FLAG=""

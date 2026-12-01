@@ -80,7 +80,12 @@ harmonize_ltmr_fallback <- function(survey_name, edi_id, after_date,
 #' Query deltafish (edi.1075) Primary Backbone (Supports deltafish >= 1.0.0 SQLite & Legacy 0.1.x)
 query_deltafish_backbone <- function(cache_dir = "data/cache", update = TRUE) {
   if (!requireNamespace("deltafish", quietly = TRUE)) {
-    return(NULL)
+    stop(
+      "Package 'deltafish' is required for live fish fetches. ",
+      "Install via pak::pkg_install('Delta-Stewardship-Council/deltafish') ",
+      "(or remotes::install_github('Delta-Stewardship-Council/deltafish')).",
+      call. = FALSE
+    )
   }
 
   # Bridge EDI_KEY -> EDI_API_KEY before deltafish:::check_EDI_cred() runs
@@ -105,6 +110,8 @@ query_deltafish_backbone <- function(cache_dir = "data/cache", update = TRUE) {
         deltafish::clear_cache()
       }
     }
+    # Release any lingering R heap before building the 45M-row SQLite database
+    invisible(gc())
     deltafish::create_fish_db(update = update)
     con  <- deltafish::open_database()
     surv <- deltafish::open_survey(con)
@@ -196,28 +203,30 @@ fetch_fish_all <- function(mode = c("live", "offline"),
       }
     }
 
-    if (nrow(edsm_df) > 0L) {
-      out$edsm_dsm <- edsm_df %>%
-        dplyr::filter(!is.na(Tow_volume), Tow_volume > 0) %>%
-        dplyr::bind_cols(assign_season_year(.$Date)) %>%
-        dplyr::filter(season == "Winter") %>%
-        dplyr::mutate(cpue = (Count / Tow_volume) * 10000) %>%
-        dplyr::group_by(year = season_year) %>%
-        dplyr::summarise(
-          value = mean(cpue, na.rm = TRUE),
-          sd    = stats::sd(cpue, na.rm = TRUE),
-          n     = dplyr::n(),
-          .groups = "drop"
-        ) %>%
-        dplyr::mutate(indicator_id = "edsm_dsm", season = "Winter", region = "Estuary-wide")
-
-      prov_list[["edsm"]] <- make_provenance_row(
-        stream_id = "edsm_dsm", title = "USFWS Enhanced Delta Smelt Monitoring (EDSM)",
-        source_type = "EDI", package_id = if (isTRUE(edsm_chk$is_fresher)) edsm_chk$meta$package_id else dfish$meta$package_id,
-        url = "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=415",
-        source_mode = "live_edi", max_year = max(out$edsm_dsm$year, na.rm = TRUE), notes = edsm_note
-      )
+    if (nrow(edsm_df) == 0L) {
+      stop("Live deltafish query returned 0 EDSM Delta Smelt rows.", call. = FALSE)
     }
+
+    out$edsm_dsm <- edsm_df %>%
+      dplyr::filter(!is.na(Tow_volume), Tow_volume > 0) %>%
+      dplyr::bind_cols(assign_season_year(.$Date)) %>%
+      dplyr::filter(season == "Winter") %>%
+      dplyr::mutate(cpue = (Count / Tow_volume) * 10000) %>%
+      dplyr::group_by(year = season_year) %>%
+      dplyr::summarise(
+        value = mean(cpue, na.rm = TRUE),
+        sd    = stats::sd(cpue, na.rm = TRUE),
+        n     = dplyr::n(),
+        .groups = "drop"
+      ) %>%
+      dplyr::mutate(indicator_id = "edsm_dsm", season = "Winter", region = "Estuary-wide")
+
+    prov_list[["edsm"]] <- make_provenance_row(
+      stream_id = "edsm_dsm", title = "USFWS Enhanced Delta Smelt Monitoring (EDSM)",
+      source_type = "EDI", package_id = if (isTRUE(edsm_chk$is_fresher)) edsm_chk$meta$package_id else dfish$meta$package_id,
+      url = "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=415",
+      source_mode = "live_edi", max_year = max(out$edsm_dsm$year, na.rm = TRUE), notes = edsm_note
+    )
   }
 
   # -------------------------------------------------------------------------
@@ -481,67 +490,69 @@ fetch_fish_all <- function(mode = c("live", "offline"),
   # -------------------------------------------------------------------------
   # 7. Spring Kodiak Trawl (SKT, Legacy 2004-2023 — Discontinued)
   # -------------------------------------------------------------------------
-  if (file.exists("data/SKT/sktData.csv")) {
-    skt_raw <- readr::read_csv("data/SKT/sktData.csv", show_col_types = FALSE)
-    reg_map <- c(
-      setNames(rep("Confluence and West", 15), c("340","405","411","418","501","504","508","513","519","520","602","606","609","610","801")),
-      setNames(rep("Sacramento River System", 9), c("704","706","707","711","712","713","715","716","724")),
-      setNames(rep("San Joaquin River System", 15), c("804","809","812","815","902","906","910","912","914","915","919","920","921","922","923"))
-    )
-    skt_df <- skt_raw %>%
-      dplyr::mutate(
-        SampleDate = as.Date(as.character(SampleDate)),
-        Year = lubridate::year(SampleDate),
-        MeterCounts = dplyr::if_else(MeterEnd < MeterStart, (1000000 - MeterStart) + MeterEnd, MeterEnd - MeterStart),
-        Volume_cubicm = MeterCounts * 0.02687 * 13.95,
-        StationChr = as.character(StationCode)
-      ) %>%
-      dplyr::filter(StationChr %in% names(reg_map), SurveyNumber %in% 1:4) %>%
-      dplyr::mutate(Region = unname(reg_map[StationChr])) %>%
-      dplyr::group_by(Year, SurveyNumber, Region, StationChr, SampleDate, Volume_cubicm) %>%
-      dplyr::summarise(dsm = sum(dplyr::if_else(tolower(CommonName) == "delta smelt", as.numeric(Catch), 0), na.rm = TRUE), .groups = "drop") %>%
-      dplyr::filter(!is.na(Volume_cubicm), Volume_cubicm > 0) %>%
-      dplyr::group_by(Year, SurveyNumber, Region, StationChr) %>%
-      dplyr::summarise(dens = sum(dsm) / sum(Volume_cubicm), .groups = "drop") %>%
-      dplyr::group_by(Year, SurveyNumber, Region) %>%
-      dplyr::summarise(dens = mean(dens, na.rm = TRUE), .groups = "drop") %>%
-      dplyr::group_by(year = as.integer(Year)) %>%
-      dplyr::summarise(value = 10000 * sum(dens, na.rm = TRUE), .groups = "drop") %>%
-      dplyr::filter(year >= 2004L, year <= 2023L) %>%
-      dplyr::mutate(indicator_id = "skt_dsm", season = "Winter", region = "Estuary-wide", sd = NA_real_, n = NA_integer_)
-
-    out$skt_dsm <- skt_df
-    prov_list[["skt"]] <- make_provenance_row(
-      stream_id = "skt_dsm", title = "CDFW Spring Kodiak Trawl — Legacy Delta Smelt Index (Discontinued 2023)",
-      source_type = "EDI", package_id = "edi.527",
-      url = "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=527",
-      source_mode = "cached_fallback", max_year = max(skt_df$year, na.rm = TRUE),
-      notes = "Survey officially discontinued after 2023; paired with ongoing USFWS EDSM (edi.415)"
-    )
+  if (!file.exists("data/SKT/sktData.csv")) {
+    stop("Required fish dataset file is missing: data/SKT/sktData.csv", call. = FALSE)
   }
+  skt_raw <- readr::read_csv("data/SKT/sktData.csv", show_col_types = FALSE)
+  reg_map <- c(
+    setNames(rep("Confluence and West", 15), c("340","405","411","418","501","504","508","513","519","520","602","606","609","610","801")),
+    setNames(rep("Sacramento River System", 9), c("704","706","707","711","712","713","715","716","724")),
+    setNames(rep("San Joaquin River System", 15), c("804","809","812","815","902","906","910","912","914","915","919","920","921","922","923"))
+  )
+  skt_df <- skt_raw %>%
+    dplyr::mutate(
+      SampleDate = as.Date(as.character(SampleDate)),
+      Year = lubridate::year(SampleDate),
+      MeterCounts = dplyr::if_else(MeterEnd < MeterStart, (1000000 - MeterStart) + MeterEnd, MeterEnd - MeterStart),
+      Volume_cubicm = MeterCounts * 0.02687 * 13.95,
+      StationChr = as.character(StationCode)
+    ) %>%
+    dplyr::filter(StationChr %in% names(reg_map), SurveyNumber %in% 1:4) %>%
+    dplyr::mutate(Region = unname(reg_map[StationChr])) %>%
+    dplyr::group_by(Year, SurveyNumber, Region, StationChr, SampleDate, Volume_cubicm) %>%
+    dplyr::summarise(dsm = sum(dplyr::if_else(tolower(CommonName) == "delta smelt", as.numeric(Catch), 0), na.rm = TRUE), .groups = "drop") %>%
+    dplyr::filter(!is.na(Volume_cubicm), Volume_cubicm > 0) %>%
+    dplyr::group_by(Year, SurveyNumber, Region, StationChr) %>%
+    dplyr::summarise(dens = sum(dsm) / sum(Volume_cubicm), .groups = "drop") %>%
+    dplyr::group_by(Year, SurveyNumber, Region) %>%
+    dplyr::summarise(dens = mean(dens, na.rm = TRUE), .groups = "drop") %>%
+    dplyr::group_by(year = as.integer(Year)) %>%
+    dplyr::summarise(value = 10000 * sum(dens, na.rm = TRUE), .groups = "drop") %>%
+    dplyr::filter(year >= 2004L, year <= 2023L) %>%
+    dplyr::mutate(indicator_id = "skt_dsm", season = "Winter", region = "Estuary-wide", sd = NA_real_, n = NA_integer_)
+
+  out$skt_dsm <- skt_df
+  prov_list[["skt"]] <- make_provenance_row(
+    stream_id = "skt_dsm", title = "CDFW Spring Kodiak Trawl — Legacy Delta Smelt Index (Discontinued 2023)",
+    source_type = "EDI", package_id = "edi.527",
+    url = "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=527",
+    source_mode = "cached_fallback", max_year = max(skt_df$year, na.rm = TRUE),
+    notes = "Survey officially discontinued after 2023; paired with ongoing USFWS EDSM (edi.415)"
+  )
 
   # -------------------------------------------------------------------------
   # 8. Adult White Sturgeon Trammel Net (Legacy Fall series; program reorganized)
   # -------------------------------------------------------------------------
-  if (file.exists("data/Trammel_Net_CPUE_05052023.csv")) {
-    wst_raw <- readr::read_csv("data/Trammel_Net_CPUE_05052023.csv", show_col_types = FALSE)
-    out$sturgeon_adult <- wst_raw %>%
-      dplyr::mutate(Month = lubridate::month(as.Date(RelDate))) %>%
-      dplyr::filter(Month %in% c(9L, 10L, 11L)) %>%
-      dplyr::group_by(year = as.integer(RelYear), Month, RelDate) %>%
-      dplyr::summarise(daily = mean(as.numeric(daily_cpue_white), na.rm = TRUE), .groups = "drop") %>%
-      dplyr::group_by(year) %>%
-      dplyr::summarise(value = mean(daily, na.rm = TRUE), sd = stats::sd(daily, na.rm = TRUE), n = dplyr::n(), .groups = "drop") %>%
-      dplyr::mutate(indicator_id = "sturgeon_adult", season = "Fall", region = "Estuary-wide")
-
-    prov_list[["sturgeon"]] <- make_provenance_row(
-      stream_id = "sturgeon_adult", title = "CDFW Adult White Sturgeon Trammel Net Survey (Legacy / Reorganized)",
-      source_type = "CDFW",
-      url = "https://iep.ca.gov/Science-Synthesis-Service/Monitoring-Programs/Sturgeon",
-      source_mode = "cached_fallback", max_year = max(out$sturgeon_adult$year, na.rm = TRUE),
-      notes = "Legacy trammel net series through 2022; CDFW reorganized into Enhanced Sturgeon Life Cycle Monitoring"
-    )
+  if (!file.exists("data/Trammel_Net_CPUE_05052023.csv")) {
+    stop("Required fish dataset file is missing: data/Trammel_Net_CPUE_05052023.csv", call. = FALSE)
   }
+  wst_raw <- readr::read_csv("data/Trammel_Net_CPUE_05052023.csv", show_col_types = FALSE)
+  out$sturgeon_adult <- wst_raw %>%
+    dplyr::mutate(Month = lubridate::month(as.Date(RelDate))) %>%
+    dplyr::filter(Month %in% c(9L, 10L, 11L)) %>%
+    dplyr::group_by(year = as.integer(RelYear), Month, RelDate) %>%
+    dplyr::summarise(daily = mean(as.numeric(daily_cpue_white), na.rm = TRUE), .groups = "drop") %>%
+    dplyr::group_by(year) %>%
+    dplyr::summarise(value = mean(daily, na.rm = TRUE), sd = stats::sd(daily, na.rm = TRUE), n = dplyr::n(), .groups = "drop") %>%
+    dplyr::mutate(indicator_id = "sturgeon_adult", season = "Fall", region = "Estuary-wide")
+
+  prov_list[["sturgeon"]] <- make_provenance_row(
+    stream_id = "sturgeon_adult", title = "CDFW Adult White Sturgeon Trammel Net Survey (Legacy / Reorganized)",
+    source_type = "CDFW",
+    url = "https://iep.ca.gov/Science-Synthesis-Service/Monitoring-Programs/Sturgeon",
+    source_mode = "cached_fallback", max_year = max(out$sturgeon_adult$year, na.rm = TRUE),
+    notes = "Legacy trammel net series through 2022; CDFW reorganized into Enhanced Sturgeon Life Cycle Monitoring"
+  )
 
   all_fish <- dplyr::bind_rows(out)
   list(data = all_fish, provenance = dplyr::bind_rows(prov_list))

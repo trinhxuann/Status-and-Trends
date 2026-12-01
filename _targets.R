@@ -6,10 +6,12 @@
 library(targets)
 
 tar_option_set(
-  packages = c("dplyr", "tidyr", "readr", "lubridate", "stringr", "purrr",
-               "yaml", "jsonlite", "httr", "rvest", "xml2"),
-  format   = "rds",
-  error    = "stop"
+  packages           = c("dplyr", "tidyr", "readr", "lubridate", "stringr", "purrr",
+                         "yaml", "jsonlite", "httr", "rvest", "xml2"),
+  format             = "rds",
+  error              = "stop",
+  memory             = "transient",
+  garbage_collection = TRUE
 )
 
 # Load modular pipeline functions
@@ -68,7 +70,8 @@ list(
       sacpass_res = sacpass_res,
       veg_res     = veg_res,
       config      = config,
-      out_dir     = config$settings$processed_dir
+      out_dir     = config$settings$processed_dir,
+      data_mode   = data_mode
     )
   )
 )

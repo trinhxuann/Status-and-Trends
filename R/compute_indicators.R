@@ -64,7 +64,8 @@ compute_trend_10yr <- function(years, values, min_pts = 5L) {
 #' @param out_dir Directory to write lightweight processed CSV/JSON outputs
 compute_all_indicators <- function(wy_res, dayflow_res, wq_res, zoop_res,
                                    fish_res, sacpass_res, veg_res,
-                                   config, out_dir = "data/processed") {
+                                   config, out_dir = "data/processed",
+                                   data_mode = "live") {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
   wy_df <- wy_res$data
@@ -244,8 +245,17 @@ compute_all_indicators <- function(wy_res, dayflow_res, wq_res, zoop_res,
     }) %>%
     dplyr::ungroup()
 
-  # Run Automated QA/QC Assertions
-  validate_indicators(all_ind, summary_tbl)
+  # Run Automated QA/QC Completeness Assertions (fail-fast before writing outputs)
+  validate_indicators(
+    all_ind     = all_ind,
+    summary_tbl = summary_tbl,
+    wy_df       = wy_df,
+    zoop_detail = zoop_detail,
+    mvi_detail  = mvi_detail,
+    veg_detail  = veg_detail,
+    config      = config,
+    data_mode   = data_mode
+  )
 
   # Combine Provenance Table
   provenance_df <- dplyr::bind_rows(
@@ -287,34 +297,106 @@ compute_all_indicators <- function(wy_res, dayflow_res, wq_res, zoop_res,
   )
 }
 
-#' Automated QA/QC Assertions on Processed Indicator Data
-validate_indicators <- function(all_ind, summary_tbl) {
+#' Automated QA/QC Completeness Assertions on Processed Indicator Data
+#'
+#' Fails fast (throws an error before writing outputs or rendering Quarto) if any
+#' configured indicator, required season, required region, or supporting detail
+#' table is missing or empty.
+validate_indicators <- function(all_ind, summary_tbl, wy_df, zoop_detail,
+                                mvi_detail, veg_detail, config,
+                                data_mode = "live") {
   # 1. No duplicate primary keys
   dups <- all_ind %>%
     dplyr::count(indicator_id, season, region, year) %>%
     dplyr::filter(n > 1L)
   if (nrow(dups) > 0L) {
     stop("QA FAILED: Duplicate (indicator_id, season, region, year) rows detected: ",
-         paste(unique(dups$indicator_id), collapse = ", "))
+         paste(unique(dups$indicator_id), collapse = ", "), call. = FALSE)
   }
 
-  # 2. Core required indicators present
-  required_ids <- c("outflow", "secchi", "temp", "chla", "salinity", "zoop_total",
-                    "fmwt_dsm", "stn_dsm", "tmm_dsm", "djfmp_winter_chinook")
+  # 2. All configured indicators present
+  configured_ids <- names(config$indicators)
+  if (identical(data_mode, "offline")) {
+    required_ids <- setdiff(configured_ids, "edsm_dsm")
+    if (!"edsm_dsm" %in% unique(all_ind$indicator_id)) {
+      message("QA NOTE (offline mode): 'edsm_dsm' has no local offline snapshot and requires live deltafish / EDI edi.415.")
+    }
+  } else {
+    required_ids <- configured_ids
+  }
+
   missing_ids <- setdiff(required_ids, unique(all_ind$indicator_id))
   if (length(missing_ids) > 0L) {
-    stop("QA FAILED: Missing core indicators: ", paste(missing_ids, collapse = ", "))
+    stop("QA FAILED: Missing required indicator(s): ",
+         paste(missing_ids, collapse = ", "), call. = FALSE)
   }
 
-  # 3. Physical sanity checks
+  # 3. Every required indicator covers all configured seasons
+  missing_seasons <- character(0)
+  for (id in required_ids) {
+    exp_seasons <- unlist(config$indicators[[id]]$seasons, use.names = FALSE)
+    obs_seasons <- unique(all_ind$season[all_ind$indicator_id == id])
+    miss <- setdiff(exp_seasons, obs_seasons)
+    if (length(miss) > 0L) {
+      missing_seasons <- c(missing_seasons, paste0(id, " [", paste(miss, collapse = "/"), "]"))
+    }
+  }
+  if (length(missing_seasons) > 0L) {
+    stop("QA FAILED: Missing required indicator-season component(s): ",
+         paste(missing_seasons, collapse = ", "), call. = FALSE)
+  }
+
+  # 4. Every regional indicator covers all configured regions
+  exp_regions <- vapply(config$regions, function(r) as.character(r$id), character(1))
+  missing_regions <- character(0)
+  for (id in required_ids) {
+    if (isTRUE(config$indicators[[id]]$regional)) {
+      obs_regions <- unique(all_ind$region[all_ind$indicator_id == id])
+      miss <- setdiff(exp_regions, obs_regions)
+      if (length(miss) > 0L) {
+        missing_regions <- c(missing_regions, paste0(id, " [", paste(miss, collapse = "/"), "]"))
+      }
+    }
+  }
+  if (length(missing_regions) > 0L) {
+    stop("QA FAILED: Missing required regional component(s): ",
+         paste(missing_regions, collapse = ", "), call. = FALSE)
+  }
+
+  # 5. Supporting detail tables complete and non-empty
+  req_valleys <- c("Sacramento Valley", "San Joaquin Valley")
+  miss_valleys <- setdiff(req_valleys, unique(wy_df$valley))
+  if (nrow(wy_df) == 0L || length(miss_valleys) > 0L) {
+    stop("QA FAILED: Water year index table is incomplete (missing: ",
+         paste(miss_valleys, collapse = ", "), ").", call. = FALSE)
+  }
+
+  req_seasons <- c("Winter", "Spring", "Summer", "Fall")
+  if (nrow(zoop_detail) == 0L ||
+      length(setdiff(req_seasons, unique(zoop_detail$season))) > 0L ||
+      length(setdiff(exp_regions, unique(zoop_detail$region))) > 0L) {
+    stop("QA FAILED: Zooplankton detail table is missing required season(s) or region(s).", call. = FALSE)
+  }
+
+  if (nrow(mvi_detail) == 0L) {
+    stop("QA FAILED: Microcystis detail table is empty.", call. = FALSE)
+  }
+
+  miss_veg <- setdiff(c("Submerged", "Floating"), unique(veg_detail$veg_type))
+  if (nrow(veg_detail) == 0L || length(miss_veg) > 0L) {
+    stop("QA FAILED: Aquatic vegetation detail table is incomplete (missing: ",
+         paste(miss_veg, collapse = ", "), ").", call. = FALSE)
+  }
+
+  # 6. Physical sanity checks
   bad_sal <- all_ind %>% dplyr::filter(indicator_id == "salinity", value < 0 | value > 40)
   if (nrow(bad_sal) > 0L) {
     warning("QA NOTE: Salinity values outside [0, 40] PSU detected (", nrow(bad_sal), " rows).")
   }
 
-  message("QA PASSED: ", nrow(all_ind), " seasonal indicator records across ",
+  message("QA PASSED (", data_mode, " mode): ", nrow(all_ind), " seasonal indicator records across ",
           dplyr::n_distinct(all_ind$indicator_id), " indicators (",
-          nrow(summary_tbl), " series).")
+          nrow(summary_tbl), " series); all required components verified.")
   invisible(TRUE)
 }
 

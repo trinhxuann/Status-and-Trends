@@ -128,26 +128,38 @@ fetch_zooplankton <- function(mode = c("live", "offline"),
                               allow_fallback = (mode == "offline")) {
   mode <- match.arg(mode)
 
-  if (mode == "live" && requireNamespace("zooper", quietly = TRUE)) {
+  if (mode == "live") {
+    if (!requireNamespace("zooper", quietly = TRUE)) {
+      stop(
+        "Package 'zooper' is required for live zooplankton fetches. ",
+        "Install via pak::pkg_install('InteragencyEcologicalProgram/zooper') ",
+        "(or remotes::install_github('InteragencyEcologicalProgram/zooper')).",
+        call. = FALSE
+      )
+    }
+
     live_res <- tryCatch({
-      # Query standardized EMP zooplankton dataset via zooper (EDI edi.539)
+      # Query standardized EMP zooplankton biomass (BPUE) via zooper (EDI edi.539)
       z_raw <- zooper::Zoopsynther(
-        Data_type = "Community",
-        Sources   = "EMP",
+        Data_type  = "Community",
+        Response   = "BPUE",
+        Sources    = "EMP",
         Size_class = c("Micro", "Meso", "Macro")
       )
-      if (!"BPUE" %in% names(z_raw) && "CPUE" %in% names(z_raw)) {
-        stop("zooper output lacks BPUE column; falling back to local biomass conversion.")
+      if (!"BPUE" %in% names(z_raw)) {
+        stop("zooper::Zoopsynther(Response = 'BPUE') did not return a BPUE column.", call. = FALSE)
       }
+      has_class <- "Class" %in% names(z_raw)
       z_clean <- z_raw %>%
         dplyr::filter(!is.na(Longitude), !is.na(Date)) %>%
         dplyr::mutate(
           region = assign_region_lon(Longitude),
           taxon_group = dplyr::case_when(
-            Order == "Calanoida"   ~ "Calanoids",
-            Order == "Cyclopoida"  ~ "Cyclopoids",
-            Order == "Cladocera"   ~ "Cladocerans",
-            Order == "Mysida"      ~ "Mysids",
+            Order == "Calanoida"  ~ "Calanoids",
+            Order == "Cyclopoida" ~ "Cyclopoids",
+            Order %in% c("Cladocera", "Diplostraca", "Anomopoda", "Ctenopoda", "Onychopoda") |
+              (has_class & Class == "Branchiopoda") ~ "Cladocerans",
+            Order == "Mysida"     ~ "Mysids",
             TRUE ~ NA_character_
           )
         ) %>%
@@ -161,6 +173,10 @@ fetch_zooplankton <- function(mode = c("live", "offline"),
           !(season == "Winter" & region %in% c("Suisun", "Delta") & season_year < 1995L)
         )
 
+      if (nrow(z_clean) == 0L) {
+        stop("Live zooper query returned 0 valid BPUE rows after filtering.", call. = FALSE)
+      }
+
       pkg_539 <- edi_latest_revision(539)
       meta_539 <- if (!is.na(pkg_539)) edi_get_package_meta(pkg_539) else list(package_id = "edi.539", doi = NA, portal_url = "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=539")
 
@@ -173,16 +189,19 @@ fetch_zooplankton <- function(mode = c("live", "offline"),
         url         = meta_539$portal_url,
         source_mode = "live_edi",
         max_year    = max(z_clean$season_year, na.rm = TRUE),
-        notes       = "Queried via zooper::Zoopsynther() (EMP Micro/Meso/Macro)"
+        notes       = "Queried via zooper::Zoopsynther(Response = 'BPUE') (EMP Micro/Meso/Macro)"
       )
       list(data = z_clean, provenance = prov)
     }, error = function(e) {
-      message("Live zooper/EDI fetch failed: ", conditionMessage(e))
+      if (!isTRUE(allow_fallback)) {
+        stop("Live zooper/EDI fetch failed: ", conditionMessage(e),
+             "\nRun with --mode=offline or --allow-fallback to use cached data.", call. = FALSE)
+      }
+      message("Live zooper/EDI fetch failed (falling back to cache): ", conditionMessage(e))
       NULL
     })
 
     if (!is.null(live_res)) return(live_res)
-    if (!allow_fallback) stop("Live zooplankton fetch failed and fallback disabled.")
   }
 
   # Offline fallback using committed data/Zoops.RData
