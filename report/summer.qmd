@@ -1,0 +1,128 @@
+---
+title: "Summer Report (June – August)"
+subtitle: "Peak temperatures, harmful algal blooms, invasive weeds, and juvenile pelagic fishes (1966–present)"
+---
+
+```{r setup}
+source("_common.R")
+CURRENT_SEASON <- "Summer"
+```
+
+::: {.callout-tip title="Summer Ecological Synthesis"}
+```{r highlights}
+#| results: asis
+for (b in build_seasonal_highlights(INDICATOR_SUM, WATER_YEARS, CURRENT_SEASON, CONFIG)) {
+  cat("- ", b, "\n", sep = "")
+}
+```
+:::
+
+## Hydrology: Outflow & X2 {#summer-hydro}
+
+```{r}
+#| child: _templates/_hydro_panel.qmd
+```
+
+## Surface Salinity {#summer-salinity}
+
+```{r}
+CURRENT_IND <- "salinity"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Water Clarity (Secchi Depth) {#summer-secchi}
+
+```{r}
+CURRENT_IND <- "secchi"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Water Temperature {#summer-temp}
+
+```{r}
+CURRENT_IND <- "temp"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Chlorophyll-*a* {#summer-chla}
+
+```{r}
+CURRENT_IND <- "chla"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Ecosystem Stressors: HABs & Invasive Aquatic Vegetation {#summer-stressors}
+
+### *Microcystis* Harmful Algal Blooms
+```{r}
+#| results: asis
+emit_html(render_context_card("microcystis"))
+```
+```{r}
+plot_microcystis_stacked(MVI_DETAIL, report_year = REPORT_YEAR)
+```
+```{r}
+#| results: asis
+s_mvi <- dplyr::filter(INDICATOR_SUM, indicator_id == "microcystis", season == "Summer")
+cat(sprintf("<div class='caption-box'>%s</div>\n\n", generate_rich_caption(s_mvi, "percentage of Summer Delta observations with Microcystis present")))
+emit_html(render_citation_drawer("microcystis", "Summer"))
+```
+
+### Invasive Aquatic Vegetation (SAV & FAV)
+```{r}
+#| results: asis
+emit_html(render_context_card("aquatic_veg"))
+```
+```{r}
+s_veg <- dplyr::filter(INDICATOR_SUM, indicator_id == "aquatic_veg", season == "Summer")
+plot_aquatic_veg_stacked(VEG_DETAIL, s_veg, report_year = REPORT_YEAR)
+```
+```{r}
+#| results: asis
+cat(sprintf("<div class='caption-box'>%s</div>\n\n", generate_rich_caption(s_veg, "Delta wetted area occupied by submerged and floating aquatic vegetation")))
+emit_html(render_citation_drawer("aquatic_veg", "Summer"))
+```
+
+## Zooplankton Biomass {#summer-zoop}
+
+```{r}
+#| child: _templates/_zoop_regional.qmd
+```
+
+## Fishes by Ecological Guild {#summer-fish}
+
+### Pelagic Fishes
+
+#### Age-0 Delta Smelt (Summer Townet Survey)
+```{r}
+CURRENT_IND <- "stn_dsm"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+#### Northern Anchovy (San Francisco Bay Study)
+```{r}
+CURRENT_IND <- "baystudy_anchovy"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+### Native Nearshore Fishes
+
+#### Sacramento Pikeminnow (DJFMP Beach Seine)
+```{r}
+CURRENT_IND <- "djfmp_pikeminnow"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```

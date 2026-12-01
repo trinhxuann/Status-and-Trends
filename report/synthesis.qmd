@@ -1,0 +1,122 @@
+---
+title: "Cross-Seasonal & Ecological Synthesis"
+subtitle: "Multi-season physical trajectories, flow–biology linkages, and estuarine regime shifts"
+page-layout: full
+---
+
+```{r setup}
+source("_common.R")
+```
+
+This synthesis page connects patterns across all four seasons to help managers and scientists evaluate **long-term physical shifts** (warming, clearing, salinity intrusion) alongside **hydrologic–biological coupling** (freshwater outflow pulses driving floodplain and pelagic fish recruitment).
+
+## Multi-Season Physical Trajectories (Delta & Estuary-Wide) {#multi-season}
+
+::: {.panel-tabset}
+
+### Net Delta Outflow
+```{r}
+fl_all <- INDICATORS_ALL %>%
+  dplyr::filter(indicator_id == "outflow", year >= 1966L) %>%
+  dplyr::mutate(season = factor(season, levels = c("Winter", "Spring", "Summer", "Fall")))
+
+p_fl <- ggplot2::ggplot(fl_all, ggplot2::aes(x = year, y = value)) +
+  ggplot2::geom_line(color = "#0f3d56", linewidth = 0.65) +
+  ggplot2::geom_smooth(method = "loess", span = 0.45, color = "#00897b", fill = "#00897b", alpha = 0.15, linewidth = 0.7) +
+  ggplot2::facet_wrap(~season, scales = "free_y", ncol = 2) +
+  ggplot2::labs(x = "Year", y = "Net Delta Outflow (1,000 cfs)",
+                subtitle = "Seasonal mean daily outflow with LOESS multi-decadal smoother") +
+  theme_iep_report()
+render_interactive(p_fl, width_svg = 8.5, height_svg = 4.8)
+```
+
+### Water Temperature (Delta)
+```{r}
+tmp_all <- INDICATORS_ALL %>%
+  dplyr::filter(indicator_id == "temp", region == "Delta", year >= 1975L) %>%
+  dplyr::mutate(season = factor(season, levels = c("Winter", "Spring", "Summer", "Fall")))
+
+p_tmp <- ggplot2::ggplot(tmp_all, ggplot2::aes(x = year, y = value)) +
+  ggplot2::geom_ribbon(ggplot2::aes(ymin = q25, ymax = q75), fill = "#e67e22", alpha = 0.14) +
+  ggplot2::geom_line(color = "#b03a2e", linewidth = 0.65) +
+  ggplot2::geom_smooth(method = "lm", color = "#0f3d56", linetype = "dashed", se = TRUE, alpha = 0.15, linewidth = 0.7) +
+  ggplot2::facet_wrap(~season, scales = "free_y", ncol = 2) +
+  ggplot2::labs(x = "Year", y = "Delta Water Temperature (°C)",
+                subtitle = "Linear warming trends across all four seasons (shaded band = inter-station IQR)") +
+  theme_iep_report()
+render_interactive(p_tmp, width_svg = 8.5, height_svg = 4.8)
+```
+
+### Water Clarity / Secchi (Delta)
+```{r}
+sec_all <- INDICATORS_ALL %>%
+  dplyr::filter(indicator_id == "secchi", region == "Delta", year >= 1975L) %>%
+  dplyr::mutate(season = factor(season, levels = c("Winter", "Spring", "Summer", "Fall")))
+
+p_sec <- ggplot2::ggplot(sec_all, ggplot2::aes(x = year, y = value)) +
+  ggplot2::geom_vline(xintercept = 1999, linetype = "dotted", color = "#7f8c8d") +
+  ggplot2::geom_ribbon(ggplot2::aes(ymin = q25, ymax = q75), fill = "#1f78b4", alpha = 0.14) +
+  ggplot2::geom_line(color = "#0f3d56", linewidth = 0.65) +
+  ggplot2::geom_smooth(method = "loess", span = 0.5, color = "#00897b", se = FALSE, linewidth = 0.75) +
+  ggplot2::facet_wrap(~season, scales = "free_y", ncol = 2) +
+  ggplot2::labs(x = "Year", y = "Delta Secchi Depth (cm)",
+                subtitle = "Persistent clearing trend following 1999 sediment supply shift (dotted line)") +
+  theme_iep_report()
+render_interactive(p_sec, width_svg = 8.5, height_svg = 4.8)
+```
+
+### Surface Salinity (Suisun)
+```{r}
+sal_all <- INDICATORS_ALL %>%
+  dplyr::filter(indicator_id == "salinity", region == "Suisun", year >= 1975L) %>%
+  dplyr::mutate(season = factor(season, levels = c("Winter", "Spring", "Summer", "Fall")))
+
+p_sal <- ggplot2::ggplot(sal_all, ggplot2::aes(x = year, y = value)) +
+  ggplot2::geom_ribbon(ggplot2::aes(ymin = q25, ymax = q75), fill = "#00897b", alpha = 0.14) +
+  ggplot2::geom_line(color = "#0f3d56", linewidth = 0.65) +
+  ggplot2::facet_wrap(~season, scales = "free_y", ncol = 2) +
+  ggplot2::labs(x = "Year", y = "Suisun Surface Salinity (PSU)",
+                subtitle = "Low Salinity Zone variability across wet/dry hydrologic cycles") +
+  theme_iep_report()
+render_interactive(p_sal, width_svg = 8.5, height_svg = 4.8)
+```
+
+:::
+
+---
+
+## Flow–Biology Ecological Linkages {#flow-biology}
+
+Freshwater outflow during winter and spring is one of the strongest ecological levers in the San Francisco Estuary, governing floodplain inundation (Yolo Bypass), Low Salinity Zone placement (Suisun Bay), and recruitment of native fishes.
+
+::: {.grid}
+::: {.g-col-12 .g-col-lg-6}
+#### Spring Outflow vs. Yolo Bypass Juvenile Splittail
+```{r}
+plot_flow_biology(INDICATORS_ALL, flow_season = "Spring",
+                  bio_id = "ybfmp_splittail", bio_season = "Spring",
+                  bio_label = "Yolo Splittail CPUE (fish / 1,000 hrs)")
+```
+:::
+
+::: {.g-col-12 .g-col-lg-6}
+#### Spring Outflow vs. Fall Longfin Smelt (FMWT)
+```{r}
+plot_flow_biology(INDICATORS_ALL, flow_season = "Spring",
+                  bio_id = "fmwt_lfs", bio_season = "Fall",
+                  bio_label = "FMWT Longfin Smelt Index")
+```
+:::
+:::
+
+---
+
+## Major Estuarine Regime Shift Timeline {#regime-shifts}
+
+| Era / Event | Approximate Year | Primary Mechanism | Observable Signature in This Report |
+| :--- | :--- | :--- | :--- |
+| **Overbite Clam Invasion (*Potamocorbula amurensis*)** | 1986–1987 | Intense benthic filter-feeding in Suisun Bay | Sharp, sustained collapse in Suisun Chlorophyll-*a* and Mysid/Calanoid zooplankton biomass |
+| **Sediment Supply Depletion** | ~1999 | Hydraulic mining sediment pulse exhausted; upstream dam trapping | Step-change increase in Secchi depth (water clearing) across San Pablo, Suisun, and Delta |
+| **Pelagic Organism Decline (POD)** | ~2002 | Compounding food limitation, water exports, contaminants, clearing & warming | Synchronized decline in Delta Smelt, Longfin Smelt, and Age-0 Striped Bass across FMWT, STN, and 20-mm |
+| **HABs & Invasive Weed Expansion** | 2004–Present | Warmer summers, clear water, low summer outflow | Rising summer *Microcystis* bloom frequency and SAV/FAV wetted area coverage in the Delta |
+| **Monitoring Modernization** | 2017–2023+ | Discontinuation of SKT (2023); adoption of GRTS EDSM & EDI open data | Transition from SKT to USFWS EDSM (`edi.415`); unified `deltafish`/`LTMRdata` (`edi.1075`) integration |

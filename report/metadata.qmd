@@ -1,0 +1,93 @@
+---
+title: "Metadata, Methodology & Data Provenance"
+subtitle: "Automated EDI citations, survey transition notes, and calculation standards"
+page-layout: full
+---
+
+```{r setup}
+source("_common.R")
+```
+
+## Report Overview & Governance
+
+Long-term ecological surveys have been a core function of the **Interagency Ecological Program (IEP)** since the 1970s. This report synthesizes multi-decade time series for hydrology, water quality, lower food web, and fisheries across the San Francisco Bay-Delta Estuary to serve both **water and fisheries managers** (rapid seasonal situational awareness) and **estuarine scientists** (long-term baselines, uncertainty, and reproducible EDI open data).
+
+- **Report Year:** `r REPORT_YEAR`
+- **Last Automated Build:** `r PROVENANCE_JSON$generated_at`
+- **Architecture:** Declarative `{targets}` R pipeline anchored on the **Environmental Data Initiative (EDI)** (`deltafish`/`LTMRdata`, `zooper`, `discretewq`, plus direct survey EDI fallbacks), CNRA Open Data, CDEC, and CBR SacPAS, rendered with Quarto.
+
+---
+
+## Automated Data Provenance & EDI Citations {#provenance}
+
+The table below is generated automatically during each pipeline execution from `data/processed/provenance.json`, recording the exact EDI package revision, DOI, source mode (`live_edi` / `live_cnra` / `live_cdec` / `live_sacpas` vs. `cached_fallback`), and latest observed year for every stream.
+
+```{r provenance-table}
+prov_raw <- dplyr::as_tibble(PROVENANCE_JSON$streams)
+for (col in c("package_id", "doi", "url", "notes")) {
+  if (!col %in% names(prov_raw)) prov_raw[[col]] <- NA_character_
+}
+
+prov <- prov_raw %>%
+  dplyr::transmute(
+    `Data Stream` = title,
+    Repository    = source_type,
+    `Package ID`  = dplyr::if_else(is.na(package_id) | !nzchar(package_id), "—", as.character(package_id)),
+    `Max Year`    = max_year,
+    `Fetch Mode`  = source_mode,
+    `Link / DOI`  = dplyr::if_else(
+      !is.na(doi) & nzchar(doi),
+      sprintf("[DOI](%s)", doi),
+      dplyr::if_else(!is.na(url) & nzchar(url), sprintf("[Portal](%s)", url), "—")
+    ),
+    Notes = dplyr::if_else(is.na(notes), "", as.character(notes))
+  )
+
+knitr::kable(prov)
+```
+
+---
+
+## Standardized Methodological Conventions
+
+### 1. Season & Water Year Definitions
+To eliminate cross-survey calendar mismatches (including historical winter off-by-one discrepancies), every dataset passes through a single standardized date-alignment function (`R/utils_seasons.R`):
+
+- **Winter (`SeasonYear = Y`):** December of calendar year *Y − 1*, plus January and February of year *Y*.
+- **Spring (`SeasonYear = Y`):** March – May of year *Y*.
+- **Summer (`SeasonYear = Y`):** June – August of year *Y*.
+- **Fall (`SeasonYear = Y`):** September – November of year *Y*.
+- **California Water Year (`WY`):** October 1 of year *Y − 1* through September 30 of year *Y*.
+
+Season-specific surveys whose official index windows extend slightly beyond a 3-month quarter (e.g., 20-mm Survey Mar–Jul; FMWT Sep–Dec) retain their official IEP index definitions so reported numbers match agency memos.
+
+### 2. Geographic Synthesis Regions
+Station-level water quality and zooplankton observations are grouped by decimal longitude:
+
+- **San Pablo Bay:** Longitude `< -122.216` (west of Carquinez Strait)
+- **Suisun:** `-122.216 <= Longitude < -121.829` (Carquinez Strait to Collinsville)
+- **Delta:** Longitude `>= -121.829` (east of Collinsville)
+
+### 3. Dual Reference Baselines, Percentiles & Trend Classification
+Because major ecological regime shifts (1987 *Potamocorbula* clam invasion; ~2002 Pelagic Organism Decline) altered estuarine carrying capacity, comparing modern values solely to a 1966–present mean can obscure recent management-relevant changes. Every series reports:
+
+1. **Long-Term Mean (red dashed line):** Arithmetic mean across the full available period of record.
+2. **Recent 15-Year Mean (teal dot-dash line):** Arithmetic mean across the most recent 15 available years.
+3. **Historical Percentile:** Empirical percentile rank (0–100) of the latest value across the entire series.
+4. **Recent-Era Status:** `Above Recent Norm` (`>= +15%`), `Near Recent Norm` (`±15%`), or `Below Recent Norm` (`<= -15%`) relative to the recent 15-year mean.
+5. **10-Year Trend Direction:** Non-parametric Kendall's tau / Theil-Sen direction over the last 10 available years (`Increasing` if `tau >= 0.30`, `Decreasing` if `tau <= -0.30`, otherwise `Stable`).
+
+### 4. Fish Data Integration (`deltafish` Primary + `LTMRdata` EDI Fallback)
+Fish monitoring streams lean on **`deltafish` (`edi.1075`)**—the integrated 10-survey database built by [sbashevkin/LTMRdata](https://github.com/sbashevkin/LTMRdata). Because annual synthesis packages can lag individual survey updates on EDI, `R/fetch_fish.R` automatically inspects the EML `<temporalCoverage>` of each upstream survey package (`edi.244`, `edi.233`, `edi.535`, `edi.1413`, `edi.1951`, `edi.2143`, `edi.415`) and triggers an `LTMRdata`-aligned EDI supplement whenever newer records are available.
+
+### 5. Survey Transitions & Sampling Caveats
+- **Spring Kodiak Trawl (SKT) → USFWS EDSM:** CDFW discontinued SKT after 2023. The Winter chapter retains SKT (`edi.527`, 2004–2023) for historical continuity alongside ongoing **USFWS Enhanced Delta Smelt Monitoring (EDSM, `edi.415`)**.
+- **Adult White Sturgeon Monitoring:** CDFW's legacy trammel net series (through 2022) was reorganized into the **Enhanced Sturgeon Life Cycle Monitoring Program**.
+- **COVID-19 Interruptions:** Pandemic safety restrictions caused partial sampling gaps across several surveys during 2020–2021.
+- **No Provisional Real-Time Sensor Splicing:** This report intentionally uses strictly QA/QC'd published datasets; years pending formal agency publication (e.g., Dayflow prior to October release) are explicitly flagged as missing/pending.
+
+---
+
+## Original Contributors & Acknowledgements
+
+Developed by the **IEP Synthesis Team**, including Rosemary Hartman (CDWR), Nicholas Rasmussen (CDWR), Lara Mitchell (USFWS), JohnFranco Saraceno (CDWR), David Bosworth (CDWR), Jason DuBois (CDFW), Michael Koohafkan (CDWR), Louise Conrad (Delta Science Program), and Sam Bashevkin (Delta Science Program).

@@ -1,0 +1,56 @@
+```{r}
+#| results: asis
+emit_html(render_context_card(CURRENT_IND))
+```
+
+::: {.panel-tabset}
+
+#### Full Record (`r min(INDICATORS_ALL$year[INDICATORS_ALL$indicator_id == CURRENT_IND & INDICATORS_ALL$season == CURRENT_SEASON], na.rm = TRUE)`–`r REPORT_YEAR`)
+
+```{r}
+d_f <- INDICATORS_ALL %>% dplyr::filter(indicator_id == CURRENT_IND, season == CURRENT_SEASON)
+s_f <- INDICATOR_SUM  %>% dplyr::filter(indicator_id == CURRENT_IND, season == CURRENT_SEASON)
+plot_fish_bar(
+  df = d_f, summary_row = s_f,
+  y_label = CONFIG$indicators[[CURRENT_IND]]$units,
+  view = "all", report_year = REPORT_YEAR,
+  show_regime_markers = isTRUE(CONFIG$indicators[[CURRENT_IND]]$show_regime_markers)
+)
+```
+
+#### Recent Era (`r CONFIG$settings$recent_plot_start`–`r REPORT_YEAR`)
+
+```{r}
+plot_fish_bar(
+  df = d_f, summary_row = s_f,
+  y_label = CONFIG$indicators[[CURRENT_IND]]$units,
+  view = "recent", report_year = REPORT_YEAR,
+  recent_start = as.integer(CONFIG$settings$recent_plot_start),
+  show_regime_markers = FALSE
+)
+```
+
+#### Recent Data Table
+
+```{r}
+d_f %>%
+  dplyr::arrange(dplyr::desc(year)) %>%
+  utils::head(15) %>%
+  dplyr::transmute(
+    Year = year,
+    `Water Year Type` = dplyr::if_else(is.na(wy_type), "—", as.character(wy_type)),
+    Value = vapply(value, fmt_val, character(1)),
+    Units = units
+  ) %>%
+  knitr::kable()
+```
+
+:::
+
+```{r}
+#| results: asis
+s_f <- INDICATOR_SUM %>% dplyr::filter(indicator_id == CURRENT_IND, season == CURRENT_SEASON)
+cap <- generate_rich_caption(s_f, label = CONFIG$indicators[[CURRENT_IND]]$title)
+cat(sprintf("<div class='caption-box'>%s</div>\n\n", cap))
+emit_html(render_citation_drawer(CURRENT_IND, CURRENT_SEASON))
+```

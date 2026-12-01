@@ -1,0 +1,55 @@
+project:
+  type: website
+  output-dir: ../docs
+
+website:
+  title: "IEP Seasonal Monitoring Report"
+  description: "Status and trends of hydrology, water quality, lower food web, and fishes in the San Francisco Bay-Delta Estuary."
+  site-url: "https://interagencyecologicalprogram.github.io/Status-and-Trends/"
+  repo-url: "https://github.com/InteragencyEcologicalProgram/Status-and-Trends"
+  page-navigation: true
+  navbar:
+    background: "#0f3d56"
+    foreground: "#ffffff"
+    search: true
+    left:
+      - text: "Overview"
+        href: index.qmd
+      - text: "Spring"
+        href: spring.qmd
+      - text: "Summer"
+        href: summer.qmd
+      - text: "Fall"
+        href: fall.qmd
+      - text: "Winter"
+        href: winter.qmd
+      - text: "Synthesis"
+        href: synthesis.qmd
+      - text: "Metadata & Data"
+        href: metadata.qmd
+    right:
+      - icon: github
+        href: "https://github.com/InteragencyEcologicalProgram/Status-and-Trends"
+        aria-label: "GitHub Repository"
+  page-footer:
+    left: "Interagency Ecological Program (IEP) — San Francisco Bay-Delta Estuary"
+    right: "Built automatically with Quarto & EDI Open Data"
+
+format:
+  html:
+    theme:
+      - cosmo
+      - styles/iep-theme.scss
+    toc: true
+    toc-depth: 3
+    toc-title: "On this page"
+    lightbox: true
+    smooth-scroll: true
+    link-external-newwindow: true
+    code-fold: false
+    embed-resources: false
+
+execute:
+  echo: false
+  warning: false
+  message: false

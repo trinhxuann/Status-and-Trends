@@ -1,0 +1,116 @@
+---
+title: "San Francisco Bay-Delta Estuary: Status & Trends"
+subtitle: "Interagency Ecological Program (IEP) Seasonal Monitoring Report"
+page-layout: full
+---
+
+```{r setup}
+source("_common.R")
+
+latest_sac_wy <- WATER_YEARS %>%
+  dplyr::filter(valley == "Sacramento Valley") %>%
+  dplyr::slice_max(water_year, n = 1)
+
+latest_sj_wy <- WATER_YEARS %>%
+  dplyr::filter(valley == "San Joaquin Valley") %>%
+  dplyr::slice_max(water_year, n = 1)
+
+n_indicators <- dplyr::n_distinct(INDICATORS_ALL$indicator_id)
+n_live_streams <- sum(grepl("^live", PROVENANCE_JSON$streams$source_mode), na.rm = TRUE)
+```
+
+::: {.hero-banner}
+# IEP Seasonal Monitoring Report
+Long-term ecological monitoring of hydrology, water quality, lower food web, and fishes across the **San Francisco Bay-Delta Estuary** (1966–`r REPORT_YEAR`). Designed for rapid situational awareness by water and fisheries managers alongside multi-decade quantitative context for estuarine scientists.
+
+*Last built: `r PROVENANCE_JSON$generated_at` · Data through `r REPORT_YEAR` (strictly QA/QC'd published data streams; pending years are marked explicitly).*
+:::
+
+```{r kpi-cards}
+#| results: asis
+sac_lbl <- if (nrow(latest_sac_wy) > 0) paste0(latest_sac_wy$wy_type[1], " (", fmt_val(latest_sac_wy$index[1]), ")") else "Pending"
+sac_yr  <- if (nrow(latest_sac_wy) > 0) latest_sac_wy$water_year[1] else REPORT_YEAR
+sj_lbl  <- if (nrow(latest_sj_wy) > 0) paste0(latest_sj_wy$wy_type[1], " (", fmt_val(latest_sj_wy$index[1]), ")") else "Pending"
+sj_yr   <- if (nrow(latest_sj_wy) > 0) latest_sj_wy$water_year[1] else REPORT_YEAR
+
+active_fish <- INDICATOR_SUM %>%
+  dplyr::filter(!indicator_id %in% c("outflow","x2","salinity","secchi","temp","chla","zoop_total","microcystis","aquatic_veg"),
+                survey_status == "active")
+n_below <- sum(active_fish$recent_status == "Below Recent Norm", na.rm = TRUE)
+n_above <- sum(active_fish$recent_status == "Above Recent Norm", na.rm = TRUE)
+
+emit_html(htmltools::div(
+  class = "kpi-grid",
+  htmltools::div(class = "kpi-card kpi-blue",
+    htmltools::div(class = "kpi-label", paste("Sacramento Valley WY", sac_yr)),
+    htmltools::div(class = "kpi-value", sac_lbl),
+    htmltools::div(class = "kpi-sub", "40-30-30 Hydrologic Index (CDEC)")
+  ),
+  htmltools::div(class = "kpi-card kpi-teal",
+    htmltools::div(class = "kpi-label", paste("San Joaquin Valley WY", sj_yr)),
+    htmltools::div(class = "kpi-value", sj_lbl),
+    htmltools::div(class = "kpi-sub", "60-20-20 Hydrologic Index (CDEC)")
+  ),
+  htmltools::div(class = "kpi-card kpi-amber",
+    htmltools::div(class = "kpi-label", "Active Fish Indicators vs. 15-Yr Norm"),
+    htmltools::div(class = "kpi-value", paste0(n_above, " Above · ", n_below, " Below")),
+    htmltools::div(class = "kpi-sub", paste("Across", nrow(active_fish), "seasonal fish series"))
+  ),
+  htmltools::div(class = "kpi-card",
+    htmltools::div(class = "kpi-label", "Monitored Ecosystem Indicators"),
+    htmltools::div(class = "kpi-value", paste(n_indicators, "Indicators")),
+    htmltools::div(class = "kpi-sub", "Hydrology, WQ, Food Web, Fishes & HABs")
+  )
+))
+```
+
+## Estuary Status Scorecard {#scorecard}
+
+Use the filterable scorecard below to inspect every indicator's **latest available value**, **historical percentile** (relative to the full multi-decade record), **status relative to the recent 15-year (post-POD) norm**, and **10-year trend direction**. Click any indicator name to jump directly to its seasonal chapter.
+
+```{r scorecard}
+build_scorecard_table(INDICATOR_SUM, CONFIG)
+```
+
+---
+
+## Water Year Hydrologic Context {#water-year}
+
+California's Mediterranean climate drives extreme interannual swings between multi-year droughts and atmospheric-river flood years. Water year type governs Delta outflow, salinity intrusion (X2), floodplain inundation, and native fish recruitment across all four seasons.
+
+```{r wy-plot}
+plot_water_years(WATER_YEARS, start_year = 1966L, report_year = REPORT_YEAR)
+```
+
+---
+
+## Synthesis Regions & Monitoring Network {#estuary-map}
+
+Regional environmental and zooplankton indicators are summarized across three estuarine zones along the salinity gradient: **San Pablo Bay** (west of Carquinez Strait), **Suisun** (Carquinez Strait to Collinsville), and the **Sacramento–San Joaquin Delta** (east of Collinsville). Toggle layers in the upper-right corner of the map to inspect station coverage by monitoring program.
+
+```{r estuary-map}
+plot_estuary_map(repo_path("data", "lookup", "stations_regions.csv"))
+```
+
+---
+
+## How to Read This Report
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4}
+#### Dual Baselines
+Major estuarine regime shifts—the 1987 overbite clam (*Potamocorbula amurensis*) invasion and the ~2002 Pelagic Organism Decline (POD)—shifted carrying capacity permanently. Every chart shows **both** the **full-record mean** (dashed red) and the **recent 15-year mean** (dot-dash teal).
+:::
+::: {.g-col-12 .g-col-md-4}
+#### Interactive Exploration
+Hover over points and bars to inspect exact values, inter-station interquartile ranges (IQR), sample sizes, and Water Year Types. Use the **Full Record / Recent Era / Data Table** tabs on fish sections to examine both historical declines and modern dynamics.
+:::
+::: {.g-col-12 .g-col-md-4}
+#### Open & Reproducible Data
+Every dataset connects programmatically to the **Environmental Data Initiative (EDI)** (anchored on `deltafish`/`LTMRdata`, `zooper`, and `discretewq`), CNRA Open Data, CDEC, and SacPAS. Download plotted CSVs in any section or review exact DOIs on the [Metadata & Data](metadata.html) page.
+:::
+:::
+
+::: {.callout-note appearance="minimal"}
+**Disclaimer:** While substantial efforts are made to ensure the accuracy of these data, complete accuracy of all datasets cannot be guaranteed. Developed by the IEP Synthesis Team. See [Metadata & Data](metadata.html) for survey transition notes (including 2023 SKT discontinuation and transition to USFWS EDSM) and complete EDI citations.
+:::

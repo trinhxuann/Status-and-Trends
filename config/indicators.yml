@@ -1,0 +1,577 @@
+# IEP Status & Trends — Central Indicator & Data Source Registry
+# All data connectors, QA assertions, captions, scorecards, and Quarto templates
+# read from this configuration so there are no hardcoded years or URLs in R code.
+
+settings:
+  report_year: "auto"           # "auto" detects latest available year; set integer to pin
+  start_year_full: 1966         # Standard long-term reporting start year (FMWT inception)
+  recent_window_years: 15       # Window for recent-era baseline & status comparison
+  recent_plot_start: 2004       # Standard start year for zoomed "Recent Era" tab
+  pod_cutoff_year: 2002         # Pelagic Organism Decline (POD) regime shift marker
+  clam_invasion_year: 1987      # Potamocorbula amurensis invasion regime shift marker
+  edi_scope: "edi"
+  cache_dir: "data/cache"
+  processed_dir: "data/processed"
+
+regions:
+  - id: "San Pablo Bay"
+    short: "spl"
+    lon_max: -122.216
+    description: "East of Point San Pablo and west of Carquinez Strait"
+  - id: "Suisun"
+    short: "ss"
+    lon_min: -122.216
+    lon_max: -121.829
+    description: "East of Carquinez Strait to Collinsville (Suisun Bay and Suisun Marsh)"
+  - id: "Delta"
+    short: "dt"
+    lon_min: -121.829
+    description: "Sacramento-San Joaquin Delta east of Collinsville"
+
+seasons:
+  Winter:
+    months: [12, 1, 2]
+    label: "December (prior year) – February"
+    quarter: "Q1"
+  Spring:
+    months: [3, 4, 5]
+    label: "March – May"
+    quarter: "Q2"
+  Summer:
+    months: [6, 7, 8]
+    label: "June – August"
+    quarter: "Q3"
+  Fall:
+    months: [9, 10, 11]
+    label: "September – November"
+    quarter: "Q4"
+
+# Canonical Environmental Data Initiative (EDI) package identifiers
+# Synthesis packages are primary; upstream survey packages provide automatic
+# LTMRdata-aligned supplements whenever an individual survey updates ahead of synthesis.
+edi_packages:
+  synthesis:
+    deltafish:
+      identifier: 1075
+      title: "Fish abundance in the San Francisco Estuary, an integration of 10 monitoring surveys (LTMRdata / deltafish)"
+      package_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=1075"
+    zooper:
+      identifier: 539
+      title: "Integrated Zooplankton Dataset for the San Francisco Estuary (zooper)"
+      package_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=539"
+    discretewq:
+      identifier: 731
+      title: "Integrated Discrete Water Quality Dataset for the San Francisco Estuary (discretewq)"
+      package_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=731"
+  surveys:
+    emp_dwq:
+      identifier: 458
+      title: "DWR Environmental Monitoring Program — Discrete Water Quality"
+      entity_pattern: "(EMP_DWQ|DWQ).*\\.csv$"
+    emp_zoop:
+      identifier: 522
+      title: "CDFW/IEP Environmental Monitoring Program — Zooplankton Study"
+      entity_pattern: "(CB|Pump|Mysid).*\\.csv$"
+    djfmp:
+      identifier: 244
+      title: "USFWS Delta Juvenile Fish Monitoring Program (DJFMP)"
+      entity_pattern: "(trawl|beach_seine|Site_Locations).*\\.csv$"
+    ybfmp:
+      identifier: 233
+      title: "DWR Yolo Bypass Fish Monitoring Program (YBFMP)"
+      entity_pattern: "(integrated_wq_totalcatch|effort|monthly_trap_effort|taxonomy).*\\.csv$"
+    tmm_20mm:
+      identifier: 535
+      title: "CDFW 20-mm Survey"
+      entity_pattern: "(20mm|TMM|Survey).*\\.csv$"
+    stn:
+      identifier: 1413
+      title: "CDFW Summer Townet Survey (STN)"
+      entity_pattern: "(SummerTownet|STN|CatchPerTow).*\\.csv$"
+    fmwt:
+      identifier: 1951
+      title: "CDFW Fall Midwater Trawl (FMWT)"
+      entity_pattern: "(FMWT|Catch).*\\.csv$"
+    bay_study:
+      identifier: 2143
+      title: "CDFW San Francisco Bay Study"
+      entity_pattern: "(BayStudy|Fish|Catch|Station).*\\.csv$"
+    skt:
+      identifier: 527
+      title: "CDFW Spring Kodiak Trawl (SKT, discontinued 2023)"
+      entity_pattern: "(SKT|Catch|Sample).*\\.csv$"
+    edsm:
+      identifier: 415
+      title: "USFWS Enhanced Delta Smelt Monitoring (EDSM)"
+      entity_pattern: "(EDSM|20mm|KDTR|Catch).*\\.csv$"
+    sls:
+      identifier: 534
+      title: "CDFW Smelt Larva Survey (SLS)"
+      entity_pattern: "(SLS|Catch).*\\.csv$"
+
+external_sources:
+  cdec_wsihist:
+    url: "https://cdec.water.ca.gov/reportapp/javareports?name=WSIHIST"
+    title: "CDEC Chronological Reconstructed Sacramento & San Joaquin Valley Water Year Hydrologic Classification Indices"
+  cnra_dayflow:
+    ckan_api: "https://data.cnra.ca.gov/api/3/action/package_show?id=dayflow"
+    title: "DWR Dayflow — Net Delta Outflow Index (NDOI) and X2"
+  cdfw_fmwt_indices:
+    url: "https://filelib.wildlife.ca.gov/Public/TownetFallMidwaterTrawl/FMWT%20Data/FMWTindices.csv"
+    title: "CDFW Official Fall Midwater Trawl Annual Abundance Indices"
+  sacpas_grandtab:
+    base_url: "https://www.cbr.washington.edu/sacramento/data/php/rpt/grandtab_graph.php"
+    title: "CDFW GrandTab Chinook Salmon Adult Escapement (via CBR SacPAS)"
+  sacpas_redbluff:
+    base_url: "https://www.cbr.washington.edu/sacramento/data/php/rpt/redbluff_daily.php"
+    title: "USFWS Red Bluff Diversion Dam Juvenile Chinook Passage (via CBR SacPAS)"
+
+# Complete Indicator Metadata Catalog
+indicators:
+  outflow:
+    title: "Net Delta Outflow"
+    short_title: "Delta Outflow"
+    guild: "Hydrology"
+    seasons: ["Winter", "Spring", "Summer", "Fall"]
+    regional: false
+    units: "1,000 cfs"
+    plot_type: "line"
+    source_program: "DWR Dayflow (CNRA Open Data)"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "Primary driver of estuarine salinity intrusion, floodplain inundation, nutrient transport, and pelagic fish recruitment."
+    ecological_context: "Estimated daily net freshwater flow past Chipps Island from river inflows, precipitation, Delta consumptive use, and SWP/CVP exports. Official annual Dayflow is released after October 1 of each water year."
+    key_reference: "DWR Environmental Planning & Information Branch. Dayflow Program Documentation."
+    citation_url: "https://data.cnra.ca.gov/dataset/dayflow"
+
+  x2:
+    title: "X2 Salinity Isohaline Position"
+    short_title: "X2 Position"
+    guild: "Hydrology"
+    seasons: ["Winter", "Spring", "Summer", "Fall"]
+    regional: false
+    units: "km from Golden Gate"
+    plot_type: "line"
+    source_program: "DWR Dayflow (CNRA Open Data)"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "Regulatory habitat metric (D-1641 & Biological Opinions): lower X2 (seaward, ~60-75 km) expands the Low Salinity Zone into Suisun Bay, benefiting Longfin Smelt and Delta Smelt."
+    ecological_context: "Distance up the axis of the estuary from the Golden Gate Bridge to the 2 PSU bottom isohaline. Higher X2 indicates landward salinity intrusion during dry periods."
+    key_reference: "Jassby et al. (1995). Isohaline position as a habitat indicator for estuarine populations. Ecological Applications 5(1):272-289."
+    citation_url: "https://doi.org/10.2307/1942069"
+
+  salinity:
+    title: "Surface Salinity"
+    short_title: "Salinity"
+    guild: "Water Quality"
+    seasons: ["Winter", "Spring", "Summer", "Fall"]
+    regional: true
+    units: "PSU"
+    plot_type: "line"
+    source_program: "DWR EMP Discrete Water Quality (EDI edi.458 / discretewq edi.731)"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "Defines the Low Salinity Zone (0.5-6 PSU) critical for pelagic smelts, regulates Delta export water quality standards, and shapes phytoplankton/zooplankton community composition."
+    ecological_context: "Derived from surface specific conductance (µS/cm) using the UNESCO PSS-78 practical salinity equation across fixed EMP monitoring stations."
+    key_reference: "Bashevkin et al. (2023). Six decades (1959-2022) of water quality in the upper San Francisco Estuary. Scientific Data 10:157."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=731"
+
+  secchi:
+    title: "Water Clarity (Secchi Depth)"
+    short_title: "Secchi Depth"
+    guild: "Water Quality"
+    seasons: ["Winter", "Spring", "Summer", "Fall"]
+    regional: true
+    units: "cm"
+    plot_type: "line"
+    source_program: "DWR EMP Discrete Water Quality (EDI edi.458 / discretewq edi.731)"
+    survey_status: "active"
+    show_regime_markers: true
+    management_relevance: "Higher Secchi depth means clearer water (lower turbidity). Native fishes such as Delta Smelt rely on turbid water (< ~40-50 cm Secchi) for foraging cover and predator avoidance."
+    ecological_context: "Long-term estuarine clearing accelerated after a 1999 watershed sediment supply threshold and expansion of submerged aquatic vegetation that traps suspended sediment."
+    key_reference: "Schoellhamer, D. H. (2011). Sudden clearing of estuarine waters upon crossing the threshold from transport to supply regulation. Estuaries and Coasts 34(5):885-899."
+    citation_url: "https://doi.org/10.1007/s12237-011-9382-x"
+
+  temp:
+    title: "Water Temperature"
+    short_title: "Water Temp"
+    guild: "Water Quality"
+    seasons: ["Winter", "Spring", "Summer", "Fall"]
+    regional: true
+    units: "°C"
+    plot_type: "line"
+    source_program: "DWR EMP Discrete Water Quality (EDI edi.458 / discretewq edi.731)"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "Temperatures > 20°C constrain Delta Smelt spawning and juvenile salmon migration; sustained > 25°C creates lethal thermal stress and promotes toxic Microcystis blooms."
+    ecological_context: "Estuarine water temperatures exhibit a warming trend over the last five decades, particularly in spring and summer, with warmer inland Delta waters and cooler marine-influenced San Pablo Bay."
+    key_reference: "Bashevkin, S. M., B. Mahardja, and L. R. Brown (2022). Warming in the upper San Francisco Estuary. Limnology & Oceanography."
+    citation_url: "https://doi.org/10.1002/lno.12057"
+
+  chla:
+    title: "Chlorophyll-a (Phytoplankton)"
+    short_title: "Chlorophyll-a"
+    guild: "Water Quality"
+    seasons: ["Winter", "Spring", "Summer", "Fall"]
+    regional: true
+    units: "µg/L"
+    plot_type: "line"
+    source_program: "DWR EMP Discrete Water Quality (EDI edi.458 / discretewq edi.731)"
+    survey_status: "active"
+    show_regime_markers: true
+    management_relevance: "Primary proxy for phytoplankton biomass at the base of the pelagic food web. Low productivity (< 5 µg/L) indicates food-limited conditions for zooplankton and pelagic fishes."
+    ecological_context: "Following the 1986-1987 invasion of the overbite clam (Potamocorbula amurensis), intense benthic grazing drove a persistent collapse in Suisun Bay phytoplankton biomass."
+    key_reference: "Alpine & Cloern (1992). Trophic interactions and direct physical effects control phytoplankton biomass and production in an estuary. Limnology & Oceanography."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=458"
+
+  zoop_total:
+    title: "Zooplankton Biomass"
+    short_title: "Zooplankton"
+    guild: "Lower Food Web"
+    seasons: ["Winter", "Spring", "Summer", "Fall"]
+    regional: true
+    units: "mg C/m³"
+    plot_type: "stacked_area"
+    source_program: "CDFW/DWR EMP Zooplankton Study (zooper edi.539 / edi.522)"
+    survey_status: "active"
+    show_regime_markers: true
+    management_relevance: "Primary food supply for planktivorous and juvenile fishes. Calanoid copepods and mysids provide high-energy prey, whereas small cyclopoid copepods (e.g., Limnoithona) offer lower nutritional value."
+    ecological_context: "Integrates pump (microzooplankton), Clarke-Bumpus net (mesozooplankton), and mysid net (macrozooplankton) samples. Winter monitoring standardized in 1995; San Pablo Bay monitoring began in 1998."
+    key_reference: "Bashevkin et al. (2022). Five decades (1972-2020) of zooplankton monitoring in the upper San Francisco Estuary. PLOS ONE 17(3):e0265402."
+    citation_url: "https://doi.org/10.1371/journal.pone.0265402"
+
+  microcystis:
+    title: "Microcystis Harmful Algal Blooms"
+    short_title: "Microcystis"
+    guild: "Ecosystem Stressors"
+    seasons: ["Summer"]
+    regional: false
+    units: "Relative frequency (Delta)"
+    plot_type: "stacked_bar"
+    source_program: "DWR EMP (edi.458) & CDFW Summer Townet (edi.1413)"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "Produces hepatotoxins (microcystins) that pose health risks to humans, pets, and aquatic food webs, and disrupt Delta recreation and water operations during warm, low-flow summers."
+    ecological_context: "Qualitative 1-5 visual index (Absent to Very High mats/scum) collected across Delta stations since 2007."
+    key_reference: "Lehman et al. (2021). Covariance of Phytoplankton, Bacteria, and Zooplankton Communities Within Microcystis Blooms in San Francisco Estuary. Frontiers in Microbiology."
+    citation_url: "https://doi.org/10.3389/fmicb.2021.632264"
+
+  aquatic_veg:
+    title: "Invasive Aquatic Vegetation (SAV & FAV)"
+    short_title: "Aquatic Vegetation"
+    guild: "Ecosystem Stressors"
+    seasons: ["Summer"]
+    regional: false
+    units: "% wetted area (N. & Central Delta)"
+    plot_type: "stacked_bar"
+    source_program: "UC Davis CSTARS / CDFW Hyperspectral Remote Sensing (EDI)"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "Dense invasive submerged (e.g., Egeria densa) and floating (water hyacinth, water primrose) weeds trap sediment (clearing water), harbor non-native predators, and impede water conveyance."
+    ecological_context: "Estimated from annual airborne hyperspectral imagery across the North and Central Delta (~1/3 of Legal Delta). No flights conducted 2009-2013."
+    key_reference: "Khanna et al. / Rasmussen et al. (2020). Delta Smelt Resiliency Strategy Aquatic Weeds Action Report. IEP."
+    citation_url: "https://portal.edirepository.org/"
+
+  tmm_dsm:
+    title: "Post-Larval Delta Smelt (20-mm Survey)"
+    short_title: "20-mm Delta Smelt"
+    guild: "Pelagic Fishes"
+    seasons: ["Spring"]
+    regional: false
+    units: "Abundance Index"
+    plot_type: "bar"
+    source_program: "CDFW 20-mm Survey (deltafish edi.1075 / edi.535)"
+    survey_status: "active"
+    show_regime_markers: true
+    management_relevance: "Federal & State ESA-listed endemic smelt; spring index tracks early-life survival and entrainment vulnerability during SWP/CVP export operations."
+    ecological_context: "Sum of 4 survey geometric mean CPUEs bracketing when mean Delta Smelt fork length reaches 20 mm across core stations (1995-present)."
+    key_reference: "CDFW 20-mm Survey Index Methodology."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=535"
+
+  tmm_lfs:
+    title: "Post-Larval Longfin Smelt (20-mm Survey)"
+    short_title: "20-mm Longfin Smelt"
+    guild: "Pelagic Fishes"
+    seasons: ["Spring"]
+    regional: false
+    units: "Abundance Index"
+    plot_type: "bar"
+    source_program: "CDFW 20-mm Survey (deltafish edi.1075 / edi.535)"
+    survey_status: "active"
+    show_regime_markers: true
+    management_relevance: "CA & Federal ESA-listed pelagic smelt whose larval recruitment responds strongly to winter-spring freshwater outflow."
+    ecological_context: "Sum of geometric mean CPUE across Surveys 1-4 at core stations. Because Longfin Smelt also spawn downstream in San Pablo/SF Bay, 20-mm captures the upper-estuary fraction."
+    key_reference: "CDFW 20-mm Survey (EDI edi.535)."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=535"
+
+  ybfmp_splittail:
+    title: "Juvenile Sacramento Splittail (Yolo Bypass)"
+    short_title: "Yolo Splittail"
+    guild: "Floodplain Fishes"
+    seasons: ["Spring"]
+    regional: false
+    units: "CPUE (fish / 1,000 trap hrs)"
+    plot_type: "bar"
+    source_program: "DWR Yolo Bypass Fish Monitoring Program (deltafish edi.1075 / edi.233)"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "Native floodplain-spawning minnow serving as a flagship indicator of seasonal Yolo Bypass inundation and floodplain habitat connectivity."
+    ecological_context: "Spring (Mar-May) rotary screw trap catch per 1,000 operational hours at the base of the Yolo Bypass Toe Drain (1998-present)."
+    key_reference: "Kwan et al. (2021). Yolo Bypass Fisheries Monitoring Status and Trends Report. IEP Newsletter 40(2):35-45."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=233"
+
+  grandtab_spring:
+    title: "Adult Spring-Run Chinook Salmon (GrandTab)"
+    short_title: "Spring-Run Chinook"
+    guild: "Salmonids"
+    seasons: ["Spring"]
+    regional: false
+    units: "Adult escapement (fish)"
+    plot_type: "bar"
+    source_program: "CDFW GrandTab via CBR SacPAS"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "ESA-listed Threatened salmon run returning to Sacramento Valley tributaries in spring and oversummering in cold-water pools prior to fall spawning."
+    ecological_context: "Annual Central Valley in-river escapement estimate compiled from redd, carcass, dam passage, and hatchery counts."
+    key_reference: "CDFW Fisheries Branch Anadromous Resource Assessment — GrandTab."
+    citation_url: "https://www.cbr.washington.edu/sacramento/data/query_adult_grandtab.html"
+
+  djfmp_winter_chinook:
+    title: "Juvenile Winter-Run Chinook (Chipps Island)"
+    short_title: "Chipps Winter-Run"
+    guild: "Salmonids"
+    seasons: ["Winter", "Spring"]
+    regional: false
+    units: "CPUE Index (unmarked fish)"
+    plot_type: "bar"
+    source_program: "USFWS DJFMP Chipps Island Trawl (deltafish edi.1075 / edi.244)"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "ESA-listed Endangered Sacramento River Winter-Run Chinook juveniles exiting the Delta at Chipps Island toward San Francisco Bay and the Pacific Ocean."
+    ecological_context: "Mean monthly CPUE (x1,000) of unmarked length-at-date Winter-Run juveniles from standardized Chipps Island midwater trawls (1995-present). Winter season aligns Dec (prior year) + Jan-Feb."
+    key_reference: "Johnson et al. (2017). Science Advancements Key to Increasing Management Value of Life Stage Monitoring Networks for Endangered Winter-Run Chinook. SFEWS 15(3)."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=244"
+
+  stn_dsm:
+    title: "Age-0 Delta Smelt (Summer Townet)"
+    short_title: "STN Delta Smelt"
+    guild: "Pelagic Fishes"
+    seasons: ["Summer"]
+    regional: false
+    units: "Abundance Index"
+    plot_type: "bar"
+    source_program: "CDFW Summer Townet Survey (deltafish edi.1075 / edi.1413)"
+    survey_status: "active"
+    show_regime_markers: true
+    management_relevance: "Longest-running summer pelagic fish index (1959-present); tracks juvenile Delta Smelt survival entering peak summer thermal and food-web stress."
+    ecological_context: "Volume-weighted catch across 31 index stations averaged over Surveys 1-2. Multiple zero-index years have occurred since 2015."
+    key_reference: "Malinich et al. (2021). Status and Trends Report for Pelagic Fishes in the San Francisco Estuary. IEP Newsletter 40(3):75-97."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=1413"
+
+  baystudy_anchovy:
+    title: "Northern Anchovy (Bay Study Summer)"
+    short_title: "Northern Anchovy"
+    guild: "Pelagic Fishes"
+    seasons: ["Summer"]
+    regional: false
+    units: "Mean CPUE (fish / 10,000 m³)"
+    plot_type: "bar"
+    source_program: "CDFW San Francisco Bay Study MWT (deltafish edi.1075 / edi.2143)"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "Key marine/brackish forage fish; abundance in the upper bays often increases during drier, higher-salinity summers and reflects coastal ocean productivity."
+    ecological_context: "Mean summer (Surveys 6-8) midwater trawl CPUE across Series 1 core stations (1980-present; partial survey years 1995, 2014, 2016, 2017 omitted)."
+    key_reference: "CDFW San Francisco Bay Study (EDI edi.2143)."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=2143"
+
+  djfmp_pikeminnow:
+    title: "Sacramento Pikeminnow (Beach Seine)"
+    short_title: "Sac. Pikeminnow"
+    guild: "Nearshore Fishes"
+    seasons: ["Summer"]
+    regional: false
+    units: "CPUE Index (fish / m³)"
+    plot_type: "bar"
+    source_program: "USFWS DJFMP Beach Seine (deltafish edi.1075 / edi.244)"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "Native piscivorous cyprinid indicator of littoral/nearshore habitat quality and native fish assemblage resilience amid invasive weed and centrarchid expansion."
+    ecological_context: "Mean summer (Jun-Aug) monthly beach seine CPUE across Delta and bay regions (excluding Region 1 north of Sacramento; 1995-present)."
+    key_reference: "McKenzie, R. (2021). Delta Juvenile Fish Monitoring Program — Nearshore Fishes Annual Report. IEP Newsletter 40(2):13-24."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=244"
+
+  fmwt_dsm:
+    title: "Delta Smelt (Fall Midwater Trawl)"
+    short_title: "FMWT Delta Smelt"
+    guild: "Pelagic Fishes"
+    seasons: ["Fall"]
+    regional: false
+    units: "Abundance Index"
+    plot_type: "bar"
+    source_program: "CDFW Fall Midwater Trawl (deltafish edi.1075 / edi.1951)"
+    survey_status: "active"
+    show_regime_markers: true
+    management_relevance: "Benchmark fall abundance index for sub-adult Delta Smelt (1967-present) informing winter water operations and species status assessments."
+    ecological_context: "Sum of four monthly (Sep-Dec) volume-weighted indices across 100 core stations (no surveys in 1974 or 1979)."
+    key_reference: "FLOAT-MAST (2021). Synthesis of data and studies relating to Delta Smelt biology in the San Francisco Estuary. IEP."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=1951"
+
+  fmwt_lfs:
+    title: "Longfin Smelt (Fall Midwater Trawl)"
+    short_title: "FMWT Longfin Smelt"
+    guild: "Pelagic Fishes"
+    seasons: ["Fall"]
+    regional: false
+    units: "Abundance Index"
+    plot_type: "bar"
+    source_program: "CDFW Fall Midwater Trawl (deltafish edi.1075 / edi.1951)"
+    survey_status: "active"
+    show_regime_markers: true
+    management_relevance: "Strong positive relationship with winter-spring Delta outflow; key indicator for evaluating estuarine flow management actions."
+    ecological_context: "Sum of four monthly (Sep-Dec) volume-weighted indices across 100 core stations (1967-present)."
+    key_reference: "Malinich et al. (2021). Status and Trends Report for Pelagic Fishes. IEP Newsletter 40(3):75-97."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=1951"
+
+  fmwt_sb0:
+    title: "Age-0 Striped Bass (Fall Midwater Trawl)"
+    short_title: "FMWT Striped Bass"
+    guild: "Pelagic Fishes"
+    seasons: ["Fall"]
+    regional: false
+    units: "Abundance Index"
+    plot_type: "bar"
+    source_program: "CDFW Fall Midwater Trawl (deltafish edi.1075 / edi.1951)"
+    survey_status: "active"
+    show_regime_markers: true
+    management_relevance: "Introduced sportfish whose sharp post-2002 decline alongside native smelts defined the Pelagic Organism Decline (POD)."
+    ecological_context: "Original target species of the FMWT survey (1967-present); age-0 abundance reflects spring-summer pelagic food-web productivity."
+    key_reference: "Sommer et al. (2007). The collapse of pelagic fishes in the upper San Francisco Estuary. Fisheries 32(6):270-277."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=1951"
+
+  fmwt_ashad:
+    title: "American Shad (Fall Midwater Trawl)"
+    short_title: "FMWT American Shad"
+    guild: "Pelagic Fishes"
+    seasons: ["Fall"]
+    regional: false
+    units: "Abundance Index"
+    plot_type: "bar"
+    source_program: "CDFW Fall Midwater Trawl (deltafish edi.1075 / edi.1951)"
+    survey_status: "active"
+    show_regime_markers: true
+    management_relevance: "Anadromous pelagic planktivore that remains relatively resilient compared to native smelts, providing contrast in pelagic food-web dynamics."
+    ecological_context: "Fall (Sep-Dec) FMWT index of juvenile American Shad rearing in the estuary prior to ocean migration."
+    key_reference: "CDFW Fall Midwater Trawl (EDI edi.1951)."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=1951"
+
+  grandtab_fall:
+    title: "Adult Fall-Run Chinook Salmon (GrandTab)"
+    short_title: "Fall-Run Chinook"
+    guild: "Salmonids"
+    seasons: ["Fall"]
+    regional: false
+    units: "Adult escapement (fish)"
+    plot_type: "bar"
+    source_program: "CDFW GrandTab via CBR SacPAS"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "Backbone of California's commercial and recreational ocean salmon fisheries; escapement reflects freshwater rearing conditions 2-3 years prior plus ocean survival."
+    ecological_context: "Annual Central Valley in-river escapement estimate compiled from Sacramento and San Joaquin river systems."
+    key_reference: "CDFW Fisheries Branch — GrandTab."
+    citation_url: "https://www.cbr.washington.edu/sacramento/data/query_adult_grandtab.html"
+
+  sturgeon_adult:
+    title: "Adult White Sturgeon (Trammel Net)"
+    short_title: "Adult White Sturgeon"
+    guild: "Benthic & Anadromous"
+    seasons: ["Fall"]
+    regional: false
+    units: "Mean daily CPUE"
+    plot_type: "bar"
+    source_program: "CDFW Sturgeon Study (reorganized into Enhanced Sturgeon Life Cycle Monitoring)"
+    survey_status: "reorganized"
+    show_regime_markers: false
+    management_relevance: "Long-lived native species of concern (CA ESA candidate following 2022-2023 HAB mortality events) supporting a closely regulated recreational fishery."
+    ecological_context: "Fall (Sep-Nov) standardized trammel net CPUE in San Pablo and Suisun bays (1968-2022 legacy series; CDFW reorganized monitoring under the Enhanced Sturgeon Life Cycle Monitoring Program)."
+    key_reference: "Patton et al. (2020). Estuarine Habitat Use by White Sturgeon. SFEWS 18(4)."
+    citation_url: "https://iep.ca.gov/Science-Synthesis-Service/Monitoring-Programs/Sturgeon"
+
+  edsm_dsm:
+    title: "Winter Delta Smelt (USFWS EDSM)"
+    short_title: "EDSM Delta Smelt"
+    guild: "Pelagic Fishes"
+    seasons: ["Winter"]
+    regional: false
+    units: "Mean CPUE (fish / 10,000 m³)"
+    plot_type: "bar"
+    source_program: "USFWS Enhanced Delta Smelt Monitoring (deltafish edi.1075 / edi.415)"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "Primary ongoing winter-spring adult Delta Smelt monitoring program following CDFW's 2023 discontinuation of the Spring Kodiak Trawl (SKT)."
+    ecological_context: "Generalized random tessellation stratified (GRTS) Kodiak trawl sampling across the upper estuary (2017-present), providing spatially unbiased catch rates even at very low abundance."
+    key_reference: "USFWS Lodi Fish & Wildlife Office — Enhanced Delta Smelt Monitoring Program (EDI edi.415)."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=415"
+
+  skt_dsm:
+    title: "Adult Delta Smelt (Spring Kodiak Trawl — Legacy)"
+    short_title: "SKT Delta Smelt"
+    guild: "Pelagic Fishes"
+    seasons: ["Winter"]
+    regional: false
+    units: "Abundance Index"
+    plot_type: "bar"
+    source_program: "CDFW Spring Kodiak Trawl (EDI edi.527 — Discontinued 2023)"
+    survey_status: "discontinued"
+    show_regime_markers: false
+    management_relevance: "Historical benchmark (2004-2023) for pre-spawning adult Delta Smelt abundance; retained for multi-decade continuity alongside ongoing USFWS EDSM."
+    ecological_context: "Sum of four monthly (Jan-Apr) regional volume-weighted indices across 39 fixed stations. Officially discontinued after 2023."
+    key_reference: "Chorazyczewski, A. (2022). Spring Kodiak Trawl Summary. IEP Newsletter 40(3):11-15."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=527"
+
+  baystudy_lfs_winter:
+    title: "Adult Longfin Smelt (Bay Study Winter)"
+    short_title: "Bay Study Longfin"
+    guild: "Pelagic Fishes"
+    seasons: ["Winter"]
+    regional: false
+    units: "Mean CPUE (fish / 10,000 m³)"
+    plot_type: "bar"
+    source_program: "CDFW San Francisco Bay Study MWT (deltafish edi.1075 / edi.2143)"
+    survey_status: "active"
+    show_regime_markers: true
+    management_relevance: "Tracks spawning-stage Age-1+ Longfin Smelt across San Francisco Bay, San Pablo Bay, Suisun Bay, and the Delta during peak winter spawning."
+    ecological_context: "Mean winter (Surveys 12, 1, 2; Dec aligned with Jan-Feb of following year) midwater trawl CPUE across core stations (1980-present)."
+    key_reference: "CDFW San Francisco Bay Study (EDI edi.2143)."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=2143"
+
+  baystudy_wst_yci:
+    title: "Juvenile White Sturgeon (Bay Study)"
+    short_title: "Bay Study Sturgeon YCI"
+    guild: "Benthic & Anadromous"
+    seasons: ["Winter"]
+    regional: false
+    units: "Year-Class Index (YCI)"
+    plot_type: "bar"
+    source_program: "CDFW San Francisco Bay Study Otter Trawl (deltafish edi.1075 / edi.2143)"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "Strong recruitment pulses occur almost exclusively during Wet water years with sustained spring outflow; tracks future adult cohorts 10-15 years ahead."
+    ecological_context: "Year-Class Index combining Age-0 (year t) and Age-1 (year t+1) otter trawl catch indices (Fish 2010), computed from Bay Study otter trawl data."
+    key_reference: "Fish, M. A. (2010). A White Sturgeon Year-Class Index for the San Francisco Estuary and Its Relation to Delta Outflow. IEP Newsletter 23(2):80-84."
+    citation_url: "https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=2143"
+
+  redbluff_winter_chinook:
+    title: "Juvenile Winter-Run Chinook (Red Bluff Dam)"
+    short_title: "Red Bluff Winter-Run"
+    guild: "Salmonids"
+    seasons: ["Winter"]
+    regional: false
+    units: "Estimated total passage (fish)"
+    plot_type: "bar"
+    source_program: "USFWS Red Bluff Diversion Dam RST (via CBR SacPAS)"
+    survey_status: "active"
+    show_regime_markers: false
+    management_relevance: "Measures upper Sacramento River juvenile production immediately downstream of nearly all Winter-Run Chinook spawning habitat, prior to Delta transit mortality."
+    ecological_context: "Total brood-year juvenile passage estimated from four rotary screw traps at Red Bluff Diversion Dam (2003-present)."
+    key_reference: "USFWS Red Bluff Fish & Wildlife Office — Juvenile Fish Monitoring."
+    citation_url: "https://www.cbr.washington.edu/sacramento/data/query_redbluff_daily.html"

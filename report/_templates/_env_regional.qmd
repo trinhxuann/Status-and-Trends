@@ -1,0 +1,50 @@
+```{r}
+#| results: asis
+emit_html(render_context_card(CURRENT_IND))
+emit_html(render_baseline_legend(include_iqr = TRUE))
+
+reg_df   <- INDICATORS_ALL %>% dplyr::filter(indicator_id == CURRENT_IND, season == CURRENT_SEASON)
+y_lims   <- c(min(c(reg_df$value, reg_df$q25), na.rm = TRUE), max(c(reg_df$value, reg_df$q75), na.rm = TRUE))
+y_lbl    <- paste0(CONFIG$indicators[[CURRENT_IND]]$short_title, " (", CONFIG$indicators[[CURRENT_IND]]$units, ")")
+show_reg <- isTRUE(CONFIG$indicators[[CURRENT_IND]]$show_regime_markers)
+```
+
+::: {.grid}
+::: {.g-col-12 .g-col-lg-4}
+```{r}
+d_spl <- dplyr::filter(reg_df, region == "San Pablo Bay")
+s_spl <- dplyr::filter(INDICATOR_SUM, indicator_id == CURRENT_IND, season == CURRENT_SEASON, region == "San Pablo Bay")
+plot_env_timeseries(d_spl, s_spl, title = "San Pablo Bay", y_label = y_lbl,
+                    start_year = 1975L, report_year = REPORT_YEAR,
+                    show_regime_markers = show_reg, y_limits = y_lims, width_svg = 4.4, height_svg = 3.3)
+```
+<div class="caption-box">`r generate_rich_caption(s_spl, paste("San Pablo Bay", tolower(CONFIG$indicators[[CURRENT_IND]]$short_title)))`</div>
+:::
+
+::: {.g-col-12 .g-col-lg-4}
+```{r}
+d_ss <- dplyr::filter(reg_df, region == "Suisun")
+s_ss <- dplyr::filter(INDICATOR_SUM, indicator_id == CURRENT_IND, season == CURRENT_SEASON, region == "Suisun")
+plot_env_timeseries(d_ss, s_ss, title = "Suisun", y_label = y_lbl,
+                    start_year = 1975L, report_year = REPORT_YEAR,
+                    show_regime_markers = show_reg, y_limits = y_lims, width_svg = 4.4, height_svg = 3.3)
+```
+<div class="caption-box">`r generate_rich_caption(s_ss, paste("Suisun", tolower(CONFIG$indicators[[CURRENT_IND]]$short_title)))`</div>
+:::
+
+::: {.g-col-12 .g-col-lg-4}
+```{r}
+d_dt <- dplyr::filter(reg_df, region == "Delta")
+s_dt <- dplyr::filter(INDICATOR_SUM, indicator_id == CURRENT_IND, season == CURRENT_SEASON, region == "Delta")
+plot_env_timeseries(d_dt, s_dt, title = "Delta", y_label = y_lbl,
+                    start_year = 1975L, report_year = REPORT_YEAR,
+                    show_regime_markers = show_reg, y_limits = y_lims, width_svg = 4.4, height_svg = 3.3)
+```
+<div class="caption-box">`r generate_rich_caption(s_dt, paste("Delta", tolower(CONFIG$indicators[[CURRENT_IND]]$short_title)))`</div>
+:::
+:::
+
+```{r}
+#| results: asis
+emit_html(render_citation_drawer(CURRENT_IND, CURRENT_SEASON))
+```

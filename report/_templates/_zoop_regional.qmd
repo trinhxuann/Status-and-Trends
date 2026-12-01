@@ -1,0 +1,37 @@
+```{r}
+#| results: asis
+emit_html(render_context_card("zoop_total"))
+emit_html(render_baseline_legend(include_iqr = FALSE))
+z_max <- max(INDICATORS_ALL$value[INDICATORS_ALL$indicator_id == "zoop_total" & INDICATORS_ALL$season == CURRENT_SEASON], na.rm = TRUE) * 1.08
+```
+
+::: {.grid}
+::: {.g-col-12 .g-col-lg-4}
+```{r}
+s_z_spl <- dplyr::filter(INDICATOR_SUM, indicator_id == "zoop_total", season == CURRENT_SEASON, region == "San Pablo Bay")
+plot_zoop_stacked(ZOOP_DETAIL, s_z_spl, "San Pablo Bay", CURRENT_SEASON, REPORT_YEAR, y_max = z_max)
+```
+<div class="caption-box">`r generate_rich_caption(s_z_spl, "San Pablo Bay total zooplankton biomass")`</div>
+:::
+
+::: {.g-col-12 .g-col-lg-4}
+```{r}
+s_z_ss <- dplyr::filter(INDICATOR_SUM, indicator_id == "zoop_total", season == CURRENT_SEASON, region == "Suisun")
+plot_zoop_stacked(ZOOP_DETAIL, s_z_ss, "Suisun", CURRENT_SEASON, REPORT_YEAR, y_max = z_max)
+```
+<div class="caption-box">`r generate_rich_caption(s_z_ss, "Suisun total zooplankton biomass")`</div>
+:::
+
+::: {.g-col-12 .g-col-lg-4}
+```{r}
+s_z_dt <- dplyr::filter(INDICATOR_SUM, indicator_id == "zoop_total", season == CURRENT_SEASON, region == "Delta")
+plot_zoop_stacked(ZOOP_DETAIL, s_z_dt, "Delta", CURRENT_SEASON, REPORT_YEAR, y_max = z_max)
+```
+<div class="caption-box">`r generate_rich_caption(s_z_dt, "Delta total zooplankton biomass")`</div>
+:::
+:::
+
+```{r}
+#| results: asis
+emit_html(render_citation_drawer("zoop_total", CURRENT_SEASON))
+```

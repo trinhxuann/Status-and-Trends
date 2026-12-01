@@ -1,0 +1,103 @@
+name: Update IEP Seasonal Monitoring Report
+
+on:
+  schedule:
+    # Quarterly update on the 15th of Jan, Apr, Jul, and Oct at 14:00 UTC
+    - cron: "0 14 15 1,4,7,10 *"
+  workflow_dispatch:
+    inputs:
+      data_mode:
+        description: "Data fetch mode"
+        required: true
+        default: "live"
+        type: choice
+        options:
+          - live
+          - offline
+      deploy_mode:
+        description: "Publish mode (pull_request for SMT review, or direct gh-pages)"
+        required: true
+        default: "pull_request"
+        type: choice
+        options:
+          - pull_request
+          - gh-pages
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+  id-token: write
+
+jobs:
+  build-and-update:
+    runs-on: ubuntu-latest
+    env:
+      EDI_API_KEY: ${{ secrets.EDI_API_KEY }}
+      IEP_DATA_MODE: ${{ github.event.inputs.data_mode || 'live' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.5.1"
+          use-public-rspm: true
+
+      - name: Install system libraries for spatial/xml/curl packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev
+
+      - name: Install R dependencies (CRAN + IEP r-universe)
+        run: |
+          Rscript -e '
+            options(repos = c(
+              ropensci = "https://ropensci.r-universe.dev",
+              iep      = "https://interagencyecologicalprogram.r-universe.dev",
+              dsc      = "https://delta-stewardship-council.r-universe.dev",
+              CRAN     = "https://cloud.r-project.org"
+            ))
+            pkgs <- c(
+              "dplyr", "tidyr", "readr", "lubridate", "stringr", "purrr",
+              "ggplot2", "scales", "yaml", "jsonlite", "xml2", "httr2",
+              "knitr", "rmarkdown", "htmltools", "targets",
+              "ggiraph", "reactable", "leaflet",
+              "EDIutils", "deltafish", "zooper", "discretewq"
+            )
+            missing <- setdiff(pkgs, rownames(installed.packages()))
+            if (length(missing) > 0) install.packages(missing)
+          '
+
+      - name: Setup Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.6.42"
+
+      - name: Run automated data pipeline & render Quarto report
+        run: Rscript scripts/run_pipeline.R --mode=${{ env.IEP_DATA_MODE }}
+
+      - name: Open Pull Request for IEP SMT Review
+        if: ${{ (github.event.inputs.deploy_mode || 'pull_request') == 'pull_request' }}
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "Automated seasonal data update & Quarto report rebuild"
+          branch: "automated/seasonal-report-update"
+          delete-branch: true
+          title: "Automated IEP Seasonal Monitoring Report Update"
+          body: |
+            Automated pipeline execution completed.
+
+            - **Data Mode:** `${{ env.IEP_DATA_MODE }}`
+            - **Provenance Manifest:** `data/processed/provenance.json`
+            - **Rendered Site:** `docs/`
+
+            Please review `data/processed/provenance.json` and the updated seasonal summaries before merging to publish.
+
+      - name: Deploy directly to GitHub Pages (optional)
+        if: ${{ github.event.inputs.deploy_mode == 'gh-pages' }}
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs

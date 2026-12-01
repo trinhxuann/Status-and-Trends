@@ -1,0 +1,1868 @@
+season,region,year,taxon_group,bpue_mg,n
+Fall,Delta,1975,Calanoids,4.9517783127272725,22
+Fall,Delta,1975,Cladocerans,15.127148487552114,22
+Fall,Delta,1975,Cyclopoids,1.5008550260869564,23
+Fall,Delta,1975,Mysids,1.7755653353114522,109
+Fall,Delta,1976,Calanoids,2.2959653183333333,24
+Fall,Delta,1976,Cladocerans,5.072173864437036,24
+Fall,Delta,1976,Cyclopoids,4.9638806,24
+Fall,Delta,1976,Mysids,1.6287548468663389,102
+Fall,Delta,1977,Calanoids,4.926067926,20
+Fall,Delta,1977,Cladocerans,9.869265048015878,20
+Fall,Delta,1977,Cyclopoids,4.2763,24
+Fall,Delta,1977,Mysids,3.0719115197389995,135
+Fall,Delta,1978,Calanoids,1.9515720658333333,24
+Fall,Delta,1978,Cladocerans,8.39639229186953,24
+Fall,Delta,1978,Cyclopoids,0.7263368,24
+Fall,Delta,1978,Mysids,1.8708057648393452,102
+Fall,Delta,1979,Calanoids,7.779516713478261,23
+Fall,Delta,1979,Cladocerans,3.5643263691081946,23
+Fall,Delta,1979,Cyclopoids,0.4983062,24
+Fall,Delta,1979,Mysids,1.4545447318150706,106
+Fall,Delta,1980,Calanoids,5.953197191363636,22
+Fall,Delta,1980,Cladocerans,4.413218750329003,22
+Fall,Delta,1980,Cyclopoids,0.9772450904166666,24
+Fall,Delta,1980,Mysids,9.28183587967059,121
+Fall,Delta,1981,Calanoids,2.3776989854166666,24
+Fall,Delta,1981,Cladocerans,2.3949988471937567,24
+Fall,Delta,1981,Cyclopoids,0.6054143054166666,24
+Fall,Delta,1981,Mysids,1.1517458469455264,94
+Fall,Delta,1982,Calanoids,1.9570173073913042,23
+Fall,Delta,1982,Cladocerans,1.3803911368620363,23
+Fall,Delta,1982,Cyclopoids,0.40879631130434785,23
+Fall,Delta,1982,Mysids,2.5713125244820723,102
+Fall,Delta,1983,Calanoids,0.8918878336363636,22
+Fall,Delta,1983,Cladocerans,0.9176562983439623,22
+Fall,Delta,1983,Cyclopoids,0.2794882295652174,23
+Fall,Delta,1983,Mysids,0.06600449267904739,91
+Fall,Delta,1984,Calanoids,4.408156390869565,23
+Fall,Delta,1984,Cladocerans,3.1624902117837674,23
+Fall,Delta,1984,Cyclopoids,0.8842984195652174,23
+Fall,Delta,1984,Mysids,0.4066480092383128,77
+Fall,Delta,1985,Calanoids,4.188491003913043,23
+Fall,Delta,1985,Cladocerans,3.6902865557328974,23
+Fall,Delta,1985,Cyclopoids,0.7362433469565217,23
+Fall,Delta,1985,Mysids,2.7523943468775807,73
+Fall,Delta,1986,Calanoids,2.3174762945833334,24
+Fall,Delta,1986,Cladocerans,1.3546378144640903,24
+Fall,Delta,1986,Cyclopoids,0.15569942583333332,24
+Fall,Delta,1986,Mysids,1.5715333340296889,97
+Fall,Delta,1987,Calanoids,2.739735196190476,21
+Fall,Delta,1987,Cladocerans,1.8157315725366403,21
+Fall,Delta,1987,Cyclopoids,0.6760888127272727,22
+Fall,Delta,1987,Mysids,0.8869750235893855,79
+Fall,Delta,1988,Calanoids,3.6490065155555556,18
+Fall,Delta,1988,Cladocerans,1.3918111988844573,18
+Fall,Delta,1988,Cyclopoids,0.3116943011111111,18
+Fall,Delta,1988,Mysids,0.42219981320807504,64
+Fall,Delta,1989,Calanoids,5.818267707083333,24
+Fall,Delta,1989,Cladocerans,2.7513806869753896,24
+Fall,Delta,1989,Cyclopoids,0.47617816583333333,24
+Fall,Delta,1989,Mysids,0.49168127944129025,58
+Fall,Delta,1990,Calanoids,5.970616053478261,23
+Fall,Delta,1990,Cladocerans,1.4840893200734864,23
+Fall,Delta,1990,Cyclopoids,0.33417355,24
+Fall,Delta,1990,Mysids,0.23007166311735452,45
+Fall,Delta,1991,Calanoids,6.20938636347826,23
+Fall,Delta,1991,Cladocerans,3.406271111111656,23
+Fall,Delta,1991,Cyclopoids,0.4554864460869565,23
+Fall,Delta,1991,Mysids,0.325258538492118,49
+Fall,Delta,1992,Calanoids,5.220334353913043,23
+Fall,Delta,1992,Cladocerans,4.58259882384215,23
+Fall,Delta,1992,Cyclopoids,0.39169195391304346,23
+Fall,Delta,1992,Mysids,0.11907430503151165,28
+Fall,Delta,1993,Calanoids,3.5279584883333333,24
+Fall,Delta,1993,Cladocerans,0.6647930799002042,24
+Fall,Delta,1993,Cyclopoids,0.7570017079166667,24
+Fall,Delta,1993,Mysids,0.15755819311800673,58
+Fall,Delta,1994,Calanoids,4.614694787142857,21
+Fall,Delta,1994,Cladocerans,1.2151700905794431,21
+Fall,Delta,1994,Cyclopoids,1.1203768200000002,21
+Fall,Delta,1994,Mysids,0.37553724150125145,13
+Fall,Delta,1995,Calanoids,1.6496976695833334,24
+Fall,Delta,1995,Cladocerans,0.27419775708092115,24
+Fall,Delta,1995,Cyclopoids,0.18817793,24
+Fall,Delta,1995,Mysids,0.08641555380442593,11
+Fall,Delta,1996,Calanoids,2.249771874090909,22
+Fall,Delta,1996,Cladocerans,0.31799466013006034,22
+Fall,Delta,1996,Cyclopoids,0.5354406529166666,24
+Fall,Delta,1996,Mysids,0.7147784037304687,14
+Fall,Delta,1997,Calanoids,3.769123776521739,23
+Fall,Delta,1997,Cladocerans,1.354079126906085,23
+Fall,Delta,1997,Cyclopoids,1.9067724141666669,24
+Fall,Delta,1997,Mysids,1.4827808570203556,19
+Fall,Delta,1998,Calanoids,3.83969886625,24
+Fall,Delta,1998,Cladocerans,0.3093148540665229,24
+Fall,Delta,1998,Cyclopoids,0.15790308166666667,24
+Fall,Delta,1998,Mysids,0.7607551744067667,18
+Fall,Delta,1999,Calanoids,2.10204427125,24
+Fall,Delta,1999,Cladocerans,0.2885292924842606,24
+Fall,Delta,1999,Cyclopoids,2.355368315416667,24
+Fall,Delta,1999,Mysids,1.3644353322962743,18
+Fall,Delta,2000,Calanoids,4.061999279166667,24
+Fall,Delta,2000,Cladocerans,0.1938300356681139,24
+Fall,Delta,2000,Cyclopoids,1.7290833991666668,24
+Fall,Delta,2000,Mysids,2.1867890684531672,18
+Fall,Delta,2001,Calanoids,2.495477318333333,24
+Fall,Delta,2001,Cladocerans,0.18666935319550634,24
+Fall,Delta,2001,Cyclopoids,2.1071287041666666,24
+Fall,Delta,2001,Mysids,1.0877551521305402,18
+Fall,Delta,2002,Calanoids,4.555924713636363,22
+Fall,Delta,2002,Cladocerans,1.5191742476509895,22
+Fall,Delta,2002,Cyclopoids,1.8567024527272729,22
+Fall,Delta,2002,Mysids,0.647043837482965,16
+Fall,Delta,2003,Calanoids,3.34164620875,24
+Fall,Delta,2003,Cladocerans,1.8059732141303237,24
+Fall,Delta,2003,Cyclopoids,1.4092062191666668,24
+Fall,Delta,2003,Mysids,0.7437887590902915,15
+Fall,Delta,2004,Calanoids,4.0833876516666665,24
+Fall,Delta,2004,Cladocerans,1.1362622116314172,24
+Fall,Delta,2004,Cyclopoids,1.7414169954166667,24
+Fall,Delta,2004,Mysids,0.5531366126570058,15
+Fall,Delta,2005,Calanoids,2.8635077626086956,23
+Fall,Delta,2005,Cladocerans,0.2894757703800451,23
+Fall,Delta,2005,Cyclopoids,0.6259818679166667,24
+Fall,Delta,2005,Mysids,0.5396582089103148,12
+Fall,Delta,2006,Calanoids,2.14393927375,24
+Fall,Delta,2006,Cladocerans,0.23905590485188344,24
+Fall,Delta,2006,Cyclopoids,0.6547145970833333,24
+Fall,Delta,2006,Mysids,0.6083796399413893,8
+Fall,Delta,2007,Calanoids,2.24714195375,24
+Fall,Delta,2007,Cladocerans,0.541626112148583,24
+Fall,Delta,2007,Cyclopoids,0.6492575308333334,24
+Fall,Delta,2007,Mysids,0.030814278032444267,13
+Fall,Delta,2008,Calanoids,5.093561239583333,24
+Fall,Delta,2008,Cladocerans,1.4530518929228817,24
+Fall,Delta,2008,Cyclopoids,1.7084072629166667,24
+Fall,Delta,2008,Mysids,0.1402488389863631,13
+Fall,Delta,2009,Calanoids,3.9253101845833336,24
+Fall,Delta,2009,Cladocerans,0.9639661038120274,24
+Fall,Delta,2009,Cyclopoids,1.8883645550000001,24
+Fall,Delta,2009,Mysids,0.10906461902905305,11
+Fall,Delta,2010,Calanoids,4.368446378333333,24
+Fall,Delta,2010,Cladocerans,0.6987810448827317,24
+Fall,Delta,2010,Cyclopoids,1.2714708620833335,24
+Fall,Delta,2010,Mysids,0.2527039345772458,9
+Fall,Delta,2011,Calanoids,2.89640976,22
+Fall,Delta,2011,Cladocerans,0.6683875406024505,22
+Fall,Delta,2011,Cyclopoids,0.23921878217391304,23
+Fall,Delta,2011,Mysids,0.452804454756053,7
+Fall,Delta,2012,Calanoids,4.73773318375,24
+Fall,Delta,2012,Cladocerans,1.4164873137090666,24
+Fall,Delta,2012,Cyclopoids,1.6153635750000002,24
+Fall,Delta,2012,Mysids,0.9048147669298151,12
+Fall,Delta,2013,Calanoids,5.071757305833334,24
+Fall,Delta,2013,Cladocerans,1.250152521862763,24
+Fall,Delta,2013,Cyclopoids,1.6529608604166668,24
+Fall,Delta,2013,Mysids,0.08585342202124888,16
+Fall,Delta,2014,Calanoids,8.848244969583332,24
+Fall,Delta,2014,Cladocerans,1.3706886445367072,24
+Fall,Delta,2014,Cyclopoids,2.00339051625,24
+Fall,Delta,2014,Mysids,0.4419383607134624,16
+Fall,Delta,2015,Calanoids,7.35665664625,24
+Fall,Delta,2015,Cladocerans,1.8412007268622093,24
+Fall,Delta,2015,Cyclopoids,2.8789308916666667,24
+Fall,Delta,2015,Mysids,0.24287181917553427,16
+Fall,Delta,2016,Calanoids,6.4784532512499995,24
+Fall,Delta,2016,Cladocerans,1.953684060993142,24
+Fall,Delta,2016,Cyclopoids,2.130440124166667,24
+Fall,Delta,2016,Mysids,1.5960368901529671,16
+Fall,Delta,2017,Calanoids,5.5029221433333335,24
+Fall,Delta,2017,Cladocerans,0.8753911888727856,24
+Fall,Delta,2017,Cyclopoids,0.562622305,24
+Fall,Delta,2017,Mysids,0.52328570363265825,9
+Fall,Delta,2018,Calanoids,6.442523000434782,23
+Fall,Delta,2018,Cladocerans,1.959933907568002,23
+Fall,Delta,2018,Cyclopoids,2.3868668979166667,24
+Fall,Delta,2018,Mysids,0.6770462387172588,13
+Fall,Delta,2019,Calanoids,4.319012243333333,24
+Fall,Delta,2019,Cladocerans,0.9891714689616473,24
+Fall,Delta,2019,Cyclopoids,0.5386529866666667,24
+Fall,Delta,2019,Mysids,0.2963206393182012,10
+Fall,Delta,2020,Calanoids,6.476676880833333,24
+Fall,Delta,2020,Cladocerans,1.9463659107914044,24
+Fall,Delta,2020,Cyclopoids,3.0710188987500002,24
+Fall,Delta,2020,Mysids,0.24288135410610184,14
+Fall,Delta,2021,Calanoids,4.969319998333333,24
+Fall,Delta,2021,Cladocerans,1.195268159186385,24
+Fall,Delta,2021,Cyclopoids,2.8378971833333333,24
+Fall,Delta,2021,Mysids,0.8306061998106062,19
+Fall,Delta,2022,Calanoids,5.788729572499999,24
+Fall,Delta,2022,Cladocerans,3.3083836445773342,24
+Fall,Delta,2022,Cyclopoids,2.1001196891666667,24
+Fall,Delta,2022,Mysids,0.9773686748754774,19
+Fall,Delta,2023,Calanoids,5.689557908710595,24
+Fall,Delta,2023,Cladocerans,1.8039416212134218,24
+Fall,Delta,2023,Cyclopoids,0.573990578388182,24
+Fall,Delta,2023,Mysids,0.5071023242636735,12
+Fall,Delta,2024,Calanoids,4.480381434219699,23
+Fall,Delta,2024,Cladocerans,1.1640435383115013,23
+Fall,Delta,2024,Cyclopoids,1.0885913825576792,24
+Fall,Delta,2024,Mysids,2.1686042744917478,11
+Fall,San Pablo Bay,1998,Calanoids,1.66101314,3
+Fall,San Pablo Bay,1998,Cladocerans,0,3
+Fall,San Pablo Bay,1998,Cyclopoids,0.7517418266666668,3
+Fall,San Pablo Bay,1998,Mysids,0.022383608915045556,2
+Fall,San Pablo Bay,1999,Calanoids,2.5670175066666663,3
+Fall,San Pablo Bay,1999,Cladocerans,0.008515099474766053,3
+Fall,San Pablo Bay,1999,Cyclopoids,0.9466335100000001,3
+Fall,San Pablo Bay,1999,Mysids,2.153767948917161e-4,2
+Fall,San Pablo Bay,2000,Calanoids,1.84252858,3
+Fall,San Pablo Bay,2000,Cladocerans,0,3
+Fall,San Pablo Bay,2000,Cyclopoids,1.2512456366666667,3
+Fall,San Pablo Bay,2000,Mysids,0.006643946738491309,2
+Fall,San Pablo Bay,2001,Calanoids,1.2252258533333333,3
+Fall,San Pablo Bay,2001,Cladocerans,0,3
+Fall,San Pablo Bay,2001,Cyclopoids,0.46884296,3
+Fall,San Pablo Bay,2001,Mysids,0.0976481710227384,1
+Fall,San Pablo Bay,2002,Calanoids,12.681218549999999,3
+Fall,San Pablo Bay,2002,Cladocerans,0,3
+Fall,San Pablo Bay,2002,Cyclopoids,0.6335920500000001,3
+Fall,San Pablo Bay,2002,Mysids,0.01940099081089441,2
+Fall,San Pablo Bay,2003,Calanoids,1.9601508349999999,4
+Fall,San Pablo Bay,2003,Cladocerans,0,4
+Fall,San Pablo Bay,2003,Cyclopoids,0.5765182675,4
+Fall,San Pablo Bay,2004,Calanoids,5.456296355,6
+Fall,San Pablo Bay,2004,Cladocerans,0,6
+Fall,San Pablo Bay,2004,Cyclopoids,0.742470745,6
+Fall,San Pablo Bay,2004,Mysids,0.011364215896678964,3
+Fall,San Pablo Bay,2005,Calanoids,3.3664637383333336,6
+Fall,San Pablo Bay,2005,Cladocerans,0,6
+Fall,San Pablo Bay,2005,Cyclopoids,0.6276364266666666,6
+Fall,San Pablo Bay,2005,Mysids,0.011420075381329485,2
+Fall,San Pablo Bay,2006,Calanoids,1.7627959883333335,6
+Fall,San Pablo Bay,2006,Cladocerans,0.03035098318071466,6
+Fall,San Pablo Bay,2006,Cyclopoids,1.062624745,6
+Fall,San Pablo Bay,2006,Mysids,0.16180960304678313,1
+Fall,San Pablo Bay,2007,Calanoids,5.956480043333333,6
+Fall,San Pablo Bay,2007,Cladocerans,8.482899658304434e-4,6
+Fall,San Pablo Bay,2007,Cyclopoids,0.45056260833333334,6
+Fall,San Pablo Bay,2007,Mysids,0.030079810618964958,3
+Fall,San Pablo Bay,2008,Calanoids,8.766890921666667,6
+Fall,San Pablo Bay,2008,Cladocerans,0.03480003504355777,6
+Fall,San Pablo Bay,2008,Cyclopoids,0.6269529850000001,6
+Fall,San Pablo Bay,2008,Mysids,0.0577631100047383,3
+Fall,San Pablo Bay,2009,Calanoids,8.106950544,5
+Fall,San Pablo Bay,2009,Cladocerans,0.003317389192706887,5
+Fall,San Pablo Bay,2009,Cyclopoids,0.911671036,5
+Fall,San Pablo Bay,2009,Mysids,0.3279838795828874,5
+Fall,San Pablo Bay,2010,Calanoids,2.235452925,6
+Fall,San Pablo Bay,2010,Cladocerans,0,6
+Fall,San Pablo Bay,2010,Cyclopoids,0.5260268650000001,6
+Fall,San Pablo Bay,2010,Mysids,0.02611778291735743,4
+Fall,San Pablo Bay,2011,Calanoids,3.1292486833333335,6
+Fall,San Pablo Bay,2011,Cladocerans,0.051084301509270576,6
+Fall,San Pablo Bay,2011,Cyclopoids,0.454787535,6
+Fall,San Pablo Bay,2011,Mysids,0.06789721846418593,3
+Fall,San Pablo Bay,2012,Calanoids,2.53300715,6
+Fall,San Pablo Bay,2012,Cladocerans,0.004106730115127522,6
+Fall,San Pablo Bay,2012,Cyclopoids,1.2212250883333333,6
+Fall,San Pablo Bay,2012,Mysids,0.027088443616995743,1
+Fall,San Pablo Bay,2013,Calanoids,2.26805204,6
+Fall,San Pablo Bay,2013,Cladocerans,0,6
+Fall,San Pablo Bay,2013,Cyclopoids,0.76785599,6
+Fall,San Pablo Bay,2013,Mysids,0.019571206288827987,5
+Fall,San Pablo Bay,2014,Calanoids,2.060914395,6
+Fall,San Pablo Bay,2014,Cladocerans,0.022269240988104084,6
+Fall,San Pablo Bay,2014,Cyclopoids,1.8706151683333334,6
+Fall,San Pablo Bay,2014,Mysids,0.03987796369325836,2
+Fall,San Pablo Bay,2015,Calanoids,1.98350335,6
+Fall,San Pablo Bay,2015,Cladocerans,1.2773554397016933,6
+Fall,San Pablo Bay,2015,Cyclopoids,0.6038648366666667,6
+Fall,San Pablo Bay,2016,Calanoids,7.887652835,6
+Fall,San Pablo Bay,2016,Cladocerans,0.3806339978976893,6
+Fall,San Pablo Bay,2016,Cyclopoids,5.881155806666667,6
+Fall,San Pablo Bay,2016,Mysids,0.0030072038034742715,4
+Fall,San Pablo Bay,2017,Calanoids,1.6374895033333334,6
+Fall,San Pablo Bay,2017,Cladocerans,0.037661426481567464,6
+Fall,San Pablo Bay,2017,Cyclopoids,3.6846854666666666,6
+Fall,San Pablo Bay,2017,Mysids,0.0026515818512591284,3
+Fall,San Pablo Bay,2018,Calanoids,1.602388726,5
+Fall,San Pablo Bay,2018,Cladocerans,0,5
+Fall,San Pablo Bay,2018,Cyclopoids,2.5467744020000005,5
+Fall,San Pablo Bay,2019,Calanoids,2.5287801283333335,6
+Fall,San Pablo Bay,2019,Cladocerans,0.18096531176196312,6
+Fall,San Pablo Bay,2019,Cyclopoids,5.651523908333333,6
+Fall,San Pablo Bay,2019,Mysids,0.001145660594208417,1
+Fall,San Pablo Bay,2020,Calanoids,4.272764153333333,6
+Fall,San Pablo Bay,2020,Cladocerans,0.20129861693933124,6
+Fall,San Pablo Bay,2020,Cyclopoids,3.907323605,6
+Fall,San Pablo Bay,2020,Mysids,2.600374869361353e-4,1
+Fall,San Pablo Bay,2021,Calanoids,4.8717548,6
+Fall,San Pablo Bay,2021,Cladocerans,0.06265463178518374,6
+Fall,San Pablo Bay,2021,Cyclopoids,0.8876706166666667,6
+Fall,San Pablo Bay,2021,Mysids,0.007578774683862465,6
+Fall,San Pablo Bay,2022,Calanoids,3.7999101116666667,6
+Fall,San Pablo Bay,2022,Cladocerans,0.008435962978367772,6
+Fall,San Pablo Bay,2022,Cyclopoids,1.9564911416666666,6
+Fall,San Pablo Bay,2022,Mysids,0.03348759451017041,4
+Fall,San Pablo Bay,2023,Calanoids,1.9323321668034632,5
+Fall,San Pablo Bay,2023,Cladocerans,0.03326739456111422,5
+Fall,San Pablo Bay,2023,Cyclopoids,0.48557507600000005,5
+Fall,San Pablo Bay,2023,Mysids,0.005459459416423869,2
+Fall,San Pablo Bay,2024,Calanoids,1.9391970446927487,6
+Fall,San Pablo Bay,2024,Cladocerans,0.033793096351407044,6
+Fall,San Pablo Bay,2024,Cyclopoids,2.0285417730521207,6
+Fall,San Pablo Bay,2024,Mysids,0.04905107221805621,3
+Fall,Suisun,1975,Calanoids,5.927915168888889,18
+Fall,Suisun,1975,Cladocerans,0.04554995381202999,18
+Fall,Suisun,1975,Cyclopoids,0.12983413333333332,18
+Fall,Suisun,1975,Mysids,6.766471785331116,110
+Fall,Suisun,1976,Calanoids,8.338106184444445,18
+Fall,Suisun,1976,Cladocerans,0.0045843865167437175,18
+Fall,Suisun,1976,Cyclopoids,0.008308533333333333,18
+Fall,Suisun,1976,Mysids,0.7813257385205675,96
+Fall,Suisun,1977,Calanoids,28.127483726153848,13
+Fall,Suisun,1977,Cladocerans,0,13
+Fall,Suisun,1977,Cyclopoids,0,18
+Fall,Suisun,1977,Mysids,0.5537715920243402,56
+Fall,Suisun,1978,Calanoids,7.944753761111111,18
+Fall,Suisun,1978,Cladocerans,0.004836666666666666,18
+Fall,Suisun,1978,Cyclopoids,0.04827013333333333,18
+Fall,Suisun,1978,Mysids,5.331081157434007,104
+Fall,Suisun,1979,Calanoids,10.997347277777777,18
+Fall,Suisun,1979,Cladocerans,0.002621333333333333,18
+Fall,Suisun,1979,Cyclopoids,0.2304288,18
+Fall,Suisun,1979,Mysids,2.280037473236804,104
+Fall,Suisun,1980,Calanoids,8.32241238277778,18
+Fall,Suisun,1980,Cladocerans,0,18
+Fall,Suisun,1980,Cyclopoids,0.2197739638888889,18
+Fall,Suisun,1980,Mysids,8.333717351603273,104
+Fall,Suisun,1981,Calanoids,12.104868581111111,18
+Fall,Suisun,1981,Cladocerans,0.0023093333333333334,18
+Fall,Suisun,1981,Cyclopoids,0.31872020833333337,18
+Fall,Suisun,1981,Mysids,0.8446882855114982,93
+Fall,Suisun,1982,Calanoids,5.969286915,18
+Fall,Suisun,1982,Cladocerans,0.08290240863745603,18
+Fall,Suisun,1982,Cyclopoids,0.2263887111111111,18
+Fall,Suisun,1982,Mysids,12.23740517975035,103
+Fall,Suisun,1983,Calanoids,10.297491037058823,17
+Fall,Suisun,1983,Cladocerans,0.7782041505460597,17
+Fall,Suisun,1983,Cyclopoids,0.5771296723529412,17
+Fall,Suisun,1983,Mysids,1.8595159914978288,132
+Fall,Suisun,1984,Calanoids,6.718879076666667,18
+Fall,Suisun,1984,Cladocerans,0.23650209800035046,18
+Fall,Suisun,1984,Cyclopoids,0.39644416833333335,18
+Fall,Suisun,1984,Mysids,1.7743684150613028,81
+Fall,Suisun,1985,Calanoids,10.105959381111111,18
+Fall,Suisun,1985,Cladocerans,0.061906,18
+Fall,Suisun,1985,Cyclopoids,0.5014391772222222,18
+Fall,Suisun,1985,Mysids,1.0161754547464996,77
+Fall,Suisun,1986,Calanoids,5.243471990555555,18
+Fall,Suisun,1986,Cladocerans,0.002064833832718209,18
+Fall,Suisun,1986,Cyclopoids,0.0735542,18
+Fall,Suisun,1986,Mysids,3.4739886064839753,83
+Fall,Suisun,1987,Calanoids,0.49155203555555554,18
+Fall,Suisun,1987,Cladocerans,0,18
+Fall,Suisun,1987,Cyclopoids,0.4866203277777778,18
+Fall,Suisun,1987,Mysids,0.5576253349953668,96
+Fall,Suisun,1988,Calanoids,0.84453354875,16
+Fall,Suisun,1988,Cladocerans,0,16
+Fall,Suisun,1988,Cyclopoids,0.467353773125,16
+Fall,Suisun,1988,Mysids,0.23908410868307567,70
+Fall,Suisun,1989,Calanoids,6.309669937058824,17
+Fall,Suisun,1989,Cladocerans,0.026987755992899744,17
+Fall,Suisun,1989,Cyclopoids,0.32117671588235297,17
+Fall,Suisun,1989,Mysids,0.8133942492928722,77
+Fall,Suisun,1990,Calanoids,4.978912272222222,18
+Fall,Suisun,1990,Cladocerans,1.9133333333333334e-4,18
+Fall,Suisun,1990,Cyclopoids,0.6057438233333333,18
+Fall,Suisun,1990,Mysids,0.12874143182384132,75
+Fall,Suisun,1991,Calanoids,1.8833517933333332,18
+Fall,Suisun,1991,Cladocerans,0,18
+Fall,Suisun,1991,Cyclopoids,0.531158915,18
+Fall,Suisun,1991,Mysids,0.18376255759344182,87
+Fall,Suisun,1992,Calanoids,1.7183458655555555,18
+Fall,Suisun,1992,Cladocerans,0,18
+Fall,Suisun,1992,Cyclopoids,1.4247014966666667,18
+Fall,Suisun,1992,Mysids,0.024145845190456715,48
+Fall,Suisun,1993,Calanoids,2.55966979,15
+Fall,Suisun,1993,Cladocerans,0,15
+Fall,Suisun,1993,Cyclopoids,0.9066141706666667,15
+Fall,Suisun,1993,Mysids,0.3933715180000953,73
+Fall,Suisun,1994,Calanoids,1.8820257638888889,18
+Fall,Suisun,1994,Cladocerans,0,18
+Fall,Suisun,1994,Cyclopoids,1.735650151666667,18
+Fall,Suisun,1994,Mysids,0.3243243759833368,16
+Fall,Suisun,1995,Calanoids,3.5184092305882353,17
+Fall,Suisun,1995,Cladocerans,0.0014498348973526667,17
+Fall,Suisun,1995,Cyclopoids,1.0464023405555556,18
+Fall,Suisun,1995,Mysids,0.8866692302789687,17
+Fall,Suisun,1996,Calanoids,2.892704895,18
+Fall,Suisun,1996,Cladocerans,1.6666666666666666e-4,18
+Fall,Suisun,1996,Cyclopoids,0.6743910127777778,18
+Fall,Suisun,1996,Mysids,0.2286890804234965,16
+Fall,Suisun,1997,Calanoids,4.133759528333333,18
+Fall,Suisun,1997,Cladocerans,3.1313318411253603e-4,18
+Fall,Suisun,1997,Cyclopoids,1.6670931166666667,18
+Fall,Suisun,1997,Mysids,0.7560888980506663,17
+Fall,Suisun,1998,Calanoids,3.887715074117647,17
+Fall,Suisun,1998,Cladocerans,0.013094402396167427,17
+Fall,Suisun,1998,Cyclopoids,1.713968255882353,17
+Fall,Suisun,1998,Mysids,4.497514228272443,18
+Fall,Suisun,1999,Calanoids,3.2415868005555555,18
+Fall,Suisun,1999,Cladocerans,2.1e-4,18
+Fall,Suisun,1999,Cyclopoids,4.391765459444445,18
+Fall,Suisun,1999,Mysids,2.7384144449685013,18
+Fall,Suisun,2000,Calanoids,2.395903641111111,18
+Fall,Suisun,2000,Cladocerans,0,18
+Fall,Suisun,2000,Cyclopoids,3.5036601750000003,18
+Fall,Suisun,2000,Mysids,1.7118493926514218,18
+Fall,Suisun,2001,Calanoids,2.3058185172222223,18
+Fall,Suisun,2001,Cladocerans,1.903475228235459e-4,18
+Fall,Suisun,2001,Cyclopoids,2.1461792055555557,18
+Fall,Suisun,2001,Mysids,1.0684627538149651,18
+Fall,Suisun,2002,Calanoids,3.4378873166666666,18
+Fall,Suisun,2002,Cladocerans,0.001832111111111111,18
+Fall,Suisun,2002,Cyclopoids,4.147184847777778,18
+Fall,Suisun,2002,Mysids,1.330837160213983,17
+Fall,Suisun,2003,Calanoids,2.5123403038888887,18
+Fall,Suisun,2003,Cladocerans,0.001799194814122386,18
+Fall,Suisun,2003,Cyclopoids,3.188379173888889,18
+Fall,Suisun,2003,Mysids,0.5716566063230415,18
+Fall,Suisun,2004,Calanoids,2.3525719755555556,18
+Fall,Suisun,2004,Cladocerans,0.004929121560884698,18
+Fall,Suisun,2004,Cyclopoids,3.1141868055555557,18
+Fall,Suisun,2004,Mysids,0.9800623573437488,18
+Fall,Suisun,2005,Calanoids,2.0031178616666665,18
+Fall,Suisun,2005,Cladocerans,7.668600995628311e-4,18
+Fall,Suisun,2005,Cyclopoids,3.1748223744444446,18
+Fall,Suisun,2005,Mysids,0.35895350387733954,18
+Fall,Suisun,2006,Calanoids,1.436158792352941,17
+Fall,Suisun,2006,Cladocerans,0.0017149218168482068,17
+Fall,Suisun,2006,Cyclopoids,3.417543057777778,18
+Fall,Suisun,2006,Mysids,0.3256153835511525,15
+Fall,Suisun,2007,Calanoids,2.4497628733333334,18
+Fall,Suisun,2007,Cladocerans,0.00252107109730658,18
+Fall,Suisun,2007,Cyclopoids,2.9123352383333336,18
+Fall,Suisun,2007,Mysids,0.08799167273260725,18
+Fall,Suisun,2008,Calanoids,2.7924815227777775,18
+Fall,Suisun,2008,Cladocerans,0.0019717894095979,18
+Fall,Suisun,2008,Cyclopoids,3.5231918383333336,18
+Fall,Suisun,2008,Mysids,0.15746049939020185,13
+Fall,Suisun,2009,Calanoids,2.8242273088888887,18
+Fall,Suisun,2009,Cladocerans,0.0013048011421825233,18
+Fall,Suisun,2009,Cyclopoids,3.288362044444445,18
+Fall,Suisun,2009,Mysids,0.08685201397432232,18
+Fall,Suisun,2010,Calanoids,3.1907888044444443,18
+Fall,Suisun,2010,Cladocerans,0,18
+Fall,Suisun,2010,Cyclopoids,3.322347575,18
+Fall,Suisun,2010,Mysids,0.23564013113640614,17
+Fall,Suisun,2011,Calanoids,4.4306231205555555,18
+Fall,Suisun,2011,Cladocerans,1.73e-4,18
+Fall,Suisun,2011,Cyclopoids,3.2044717333333335,18
+Fall,Suisun,2011,Mysids,0.4698966213644146,18
+Fall,Suisun,2012,Calanoids,2.6299735216666664,18
+Fall,Suisun,2012,Cladocerans,0,18
+Fall,Suisun,2012,Cyclopoids,5.94354561,18
+Fall,Suisun,2012,Mysids,0.3811848803259635,16
+Fall,Suisun,2013,Calanoids,2.357051507777778,18
+Fall,Suisun,2013,Cladocerans,1.4481981718655377e-4,18
+Fall,Suisun,2013,Cyclopoids,5.4126770961111115,18
+Fall,Suisun,2013,Mysids,0.17309415436845452,17
+Fall,Suisun,2014,Calanoids,3.011693584444444,18
+Fall,Suisun,2014,Cladocerans,0,18
+Fall,Suisun,2014,Cyclopoids,3.022726023888889,18
+Fall,Suisun,2014,Mysids,0.45800845883448493,15
+Fall,Suisun,2015,Calanoids,3.663065872222222,18
+Fall,Suisun,2015,Cladocerans,0.1300803475361626,18
+Fall,Suisun,2015,Cyclopoids,4.324584271111111,18
+Fall,Suisun,2015,Mysids,0.24011407045324268,14
+Fall,Suisun,2016,Calanoids,2.855479931666667,18
+Fall,Suisun,2016,Cladocerans,0.013097162503820555,18
+Fall,Suisun,2016,Cyclopoids,7.693267977777778,18
+Fall,Suisun,2016,Mysids,1.3474569884869607,18
+Fall,Suisun,2017,Calanoids,2.6210117122222223,18
+Fall,Suisun,2017,Cladocerans,9.930453040906397e-4,18
+Fall,Suisun,2017,Cyclopoids,8.638684182777778,18
+Fall,Suisun,2017,Mysids,5.247092671212295,18
+Fall,Suisun,2018,Calanoids,3.9089124005555553,18
+Fall,Suisun,2018,Cladocerans,7.238888888888889e-4,18
+Fall,Suisun,2018,Cyclopoids,6.709574416666666,18
+Fall,Suisun,2018,Mysids,1.5995193246799488,16
+Fall,Suisun,2019,Calanoids,1.8575136438888888,18
+Fall,Suisun,2019,Cladocerans,0.0032433338165024895,18
+Fall,Suisun,2019,Cyclopoids,8.723435743333335,18
+Fall,Suisun,2019,Mysids,2.249303492035703,18
+Fall,Suisun,2020,Calanoids,4.363672627222222,18
+Fall,Suisun,2020,Cladocerans,2.4989783463195514e-4,18
+Fall,Suisun,2020,Cyclopoids,6.663054885555556,18
+Fall,Suisun,2020,Mysids,1.6438542305500574,17
+Fall,Suisun,2021,Calanoids,4.017043354444445,18
+Fall,Suisun,2021,Cladocerans,0,18
+Fall,Suisun,2021,Cyclopoids,5.320468903888889,18
+Fall,Suisun,2021,Mysids,2.407071605474967,16
+Fall,Suisun,2022,Calanoids,4.786013272777778,18
+Fall,Suisun,2022,Cladocerans,0,18
+Fall,Suisun,2022,Cyclopoids,2.629457828888889,18
+Fall,Suisun,2022,Mysids,2.5496446362751035,18
+Fall,Suisun,2023,Calanoids,3.263046882522759,18
+Fall,Suisun,2023,Cladocerans,0.001777094527652951,18
+Fall,Suisun,2023,Cyclopoids,2.5652628509774313,18
+Fall,Suisun,2023,Mysids,2.095955270312791,18
+Fall,Suisun,2024,Calanoids,2.3496832509288583,18
+Fall,Suisun,2024,Cladocerans,4.975393476341802e-4,18
+Fall,Suisun,2024,Cyclopoids,7.581542124234353,18
+Fall,Suisun,2024,Mysids,3.3356483087937474,18
+Spring,Delta,1975,Calanoids,0.144962904,15
+Spring,Delta,1975,Cladocerans,3.050415567960982,15
+Spring,Delta,1975,Cyclopoids,0.00280448,15
+Spring,Delta,1975,Mysids,1.551463684100717,121
+Spring,Delta,1976,Calanoids,3.330870655,24
+Spring,Delta,1976,Cladocerans,19.448648863887932,24
+Spring,Delta,1976,Cyclopoids,0.9554090000000001,24
+Spring,Delta,1976,Mysids,14.707491426738384,124
+Spring,Delta,1977,Calanoids,3.4089346660869566,23
+Spring,Delta,1977,Cladocerans,1.9209052907453485,23
+Spring,Delta,1977,Cyclopoids,4.4761402,24
+Spring,Delta,1977,Mysids,4.876667056587617,150
+Spring,Delta,1978,Calanoids,0.04613209666666667,24
+Spring,Delta,1978,Cladocerans,1.6635751511241348,24
+Spring,Delta,1978,Cyclopoids,0.9518641999999999,24
+Spring,Delta,1978,Mysids,1.1742964902848345,137
+Spring,Delta,1979,Calanoids,1.5225968415,20
+Spring,Delta,1979,Cladocerans,6.724539812652008,20
+Spring,Delta,1979,Cyclopoids,1.3898192,21
+Spring,Delta,1979,Mysids,1.9649076410077193,142
+Spring,Delta,1980,Calanoids,4.5039754085,20
+Spring,Delta,1980,Cladocerans,14.03837879957687,20
+Spring,Delta,1980,Cyclopoids,5.10763512,20
+Spring,Delta,1980,Mysids,1.692375356551798,123
+Spring,Delta,1981,Calanoids,3.145470575625,16
+Spring,Delta,1981,Cladocerans,4.770125314960774,16
+Spring,Delta,1981,Cyclopoids,2.4599337,16
+Spring,Delta,1981,Mysids,6.5488229444856305,144
+Spring,Delta,1982,Calanoids,0.20107599476190474,21
+Spring,Delta,1982,Cladocerans,0.6419072921997198,21
+Spring,Delta,1982,Cyclopoids,0.3317728,21
+Spring,Delta,1982,Mysids,0.4403955860801219,110
+Spring,Delta,1983,Calanoids,0.12702943,21
+Spring,Delta,1983,Cladocerans,0.6983292296980644,21
+Spring,Delta,1983,Cyclopoids,0.3239741217391304,23
+Spring,Delta,1983,Mysids,0.35759967901204615,85
+Spring,Delta,1984,Calanoids,1.4486105854166667,24
+Spring,Delta,1984,Cladocerans,0.9203925392769223,24
+Spring,Delta,1984,Cyclopoids,0.7802437999999999,24
+Spring,Delta,1984,Mysids,3.561066937525111,130
+Spring,Delta,1985,Calanoids,3.651672120833333,24
+Spring,Delta,1985,Cladocerans,5.807291815543461,24
+Spring,Delta,1985,Cyclopoids,0.4992918,24
+Spring,Delta,1985,Mysids,12.793661196200746,116
+Spring,Delta,1986,Calanoids,1.6297559176923075,13
+Spring,Delta,1986,Cladocerans,2.690908129631061,13
+Spring,Delta,1986,Cyclopoids,0.1647433846153846,13
+Spring,Delta,1986,Mysids,4.671535260875027,72
+Spring,Delta,1987,Calanoids,3.3479884895833334,24
+Spring,Delta,1987,Cladocerans,2.0778141482930765,24
+Spring,Delta,1987,Cyclopoids,0.33529101666666666,24
+Spring,Delta,1987,Mysids,4.796817041135817,126
+Spring,Delta,1988,Calanoids,4.685389616956521,23
+Spring,Delta,1988,Cladocerans,6.7759789449582355,23
+Spring,Delta,1988,Cyclopoids,0.5452944,23
+Spring,Delta,1988,Mysids,2.7590051928842985,98
+Spring,Delta,1989,Calanoids,1.99987316875,24
+Spring,Delta,1989,Cladocerans,5.449539481259265,24
+Spring,Delta,1989,Cyclopoids,0.9320486,24
+Spring,Delta,1989,Mysids,1.3267481224824607,85
+Spring,Delta,1990,Calanoids,2.0620286891666666,24
+Spring,Delta,1990,Cladocerans,3.323469616103631,24
+Spring,Delta,1990,Cyclopoids,0.6553202033333334,24
+Spring,Delta,1990,Mysids,1.146783623934437,94
+Spring,Delta,1991,Calanoids,0.7731185476470588,17
+Spring,Delta,1991,Cladocerans,1.8755811567319047,17
+Spring,Delta,1991,Cyclopoids,0.3675361058823529,17
+Spring,Delta,1991,Mysids,0.7046313467777695,76
+Spring,Delta,1992,Calanoids,4.56696460125,24
+Spring,Delta,1992,Cladocerans,6.586001500713785,24
+Spring,Delta,1992,Cyclopoids,0.4621078,24
+Spring,Delta,1992,Mysids,0.9579369380101054,85
+Spring,Delta,1993,Calanoids,3.5257631563636362,22
+Spring,Delta,1993,Cladocerans,3.5861423941487827,22
+Spring,Delta,1993,Cyclopoids,0.5140712347826086,23
+Spring,Delta,1993,Mysids,0.09682478167322943,52
+Spring,Delta,1994,Calanoids,5.413704750952381,21
+Spring,Delta,1994,Cladocerans,8.79003533085099,21
+Spring,Delta,1994,Cyclopoids,1.1589122566666665,21
+Spring,Delta,1994,Mysids,0.3331586171072612,13
+Spring,Delta,1995,Calanoids,0.6069764476190477,21
+Spring,Delta,1995,Cladocerans,1.3243743796026872,21
+Spring,Delta,1995,Cyclopoids,0.22409886666666665,21
+Spring,Delta,1995,Mysids,0.005871571599774717,3
+Spring,Delta,1996,Calanoids,2.2674739754166664,24
+Spring,Delta,1996,Cladocerans,1.5026360221426727,24
+Spring,Delta,1996,Cyclopoids,0.20060378041666665,24
+Spring,Delta,1996,Mysids,0.39367576139178867,20
+Spring,Delta,1997,Calanoids,2.4373361645833334,24
+Spring,Delta,1997,Cladocerans,1.218982419407595,24
+Spring,Delta,1997,Cyclopoids,0.19556236,24
+Spring,Delta,1997,Mysids,0.3376801180698198,14
+Spring,Delta,1998,Calanoids,0.5087554091666666,24
+Spring,Delta,1998,Cladocerans,0.8714869385587327,24
+Spring,Delta,1998,Cyclopoids,0.9888442958333334,24
+Spring,Delta,1998,Mysids,0.11591993832677262,10
+Spring,Delta,1999,Calanoids,1.674321154347826,23
+Spring,Delta,1999,Cladocerans,1.6000826901803562,23
+Spring,Delta,1999,Cyclopoids,0.4795868456521739,23
+Spring,Delta,1999,Mysids,0.14871375618456434,15
+Spring,Delta,2000,Calanoids,1.380202113478261,23
+Spring,Delta,2000,Cladocerans,2.171097590245518,23
+Spring,Delta,2000,Cyclopoids,0.3336613520833333,24
+Spring,Delta,2000,Mysids,0.977212398815514,16
+Spring,Delta,2001,Calanoids,1.9919349591666666,24
+Spring,Delta,2001,Cladocerans,2.025595465908273,24
+Spring,Delta,2001,Cyclopoids,0.11288718583333333,24
+Spring,Delta,2001,Mysids,1.6230515379443504,16
+Spring,Delta,2002,Calanoids,1.4145937120833332,24
+Spring,Delta,2002,Cladocerans,1.8841769135725646,24
+Spring,Delta,2002,Cyclopoids,0.20585940375,24
+Spring,Delta,2002,Mysids,0.6070170596336745,17
+Spring,Delta,2003,Calanoids,1.3604674929166667,24
+Spring,Delta,2003,Cladocerans,1.8196802262144682,24
+Spring,Delta,2003,Cyclopoids,0.20670010958333332,24
+Spring,Delta,2003,Mysids,0.17160605592094116,11
+Spring,Delta,2004,Calanoids,5.17067255875,24
+Spring,Delta,2004,Cladocerans,3.6611615095289554,24
+Spring,Delta,2004,Cyclopoids,0.2184729575,24
+Spring,Delta,2004,Mysids,1.669113622571991,14
+Spring,Delta,2005,Calanoids,0.884761755,24
+Spring,Delta,2005,Cladocerans,1.3901104079584892,24
+Spring,Delta,2005,Cyclopoids,0.13052806666666666,24
+Spring,Delta,2005,Mysids,0.00803360619651444,12
+Spring,Delta,2006,Calanoids,0.09041124782608695,23
+Spring,Delta,2006,Cladocerans,1.1217349222414283,23
+Spring,Delta,2006,Cyclopoids,0.16134967916666668,24
+Spring,Delta,2006,Mysids,0.0010273338856510868,6
+Spring,Delta,2007,Calanoids,1.6372656170833333,24
+Spring,Delta,2007,Cladocerans,10.515818997111712,24
+Spring,Delta,2007,Cyclopoids,0.5817206033333333,24
+Spring,Delta,2007,Mysids,0.03977942719999428,9
+Spring,Delta,2008,Calanoids,4.435713093333333,24
+Spring,Delta,2008,Cladocerans,3.8511687324308475,24
+Spring,Delta,2008,Cyclopoids,0.20546135458333334,24
+Spring,Delta,2008,Mysids,0.8529412649626391,17
+Spring,Delta,2009,Calanoids,2.3861276166666663,24
+Spring,Delta,2009,Cladocerans,2.1153633643134593,24
+Spring,Delta,2009,Cyclopoids,0.14371535208333333,24
+Spring,Delta,2009,Mysids,0.015512534293881653,9
+Spring,Delta,2010,Calanoids,1.4301788125,24
+Spring,Delta,2010,Cladocerans,1.468719743178772,24
+Spring,Delta,2010,Cyclopoids,0.03460639,24
+Spring,Delta,2010,Mysids,0.0033949626654568464,8
+Spring,Delta,2011,Calanoids,0.5566437516666667,24
+Spring,Delta,2011,Cladocerans,0.7762388613471044,24
+Spring,Delta,2011,Cyclopoids,0.15399608291666667,24
+Spring,Delta,2011,Mysids,8.053031108164344e-4,6
+Spring,Delta,2012,Calanoids,2.518888259583333,24
+Spring,Delta,2012,Cladocerans,0.9520246903641083,24
+Spring,Delta,2012,Cyclopoids,0.21718883958333332,24
+Spring,Delta,2012,Mysids,0.05522752659397132,14
+Spring,Delta,2013,Calanoids,2.5081738658333332,24
+Spring,Delta,2013,Cladocerans,3.102458950094757,24
+Spring,Delta,2013,Cyclopoids,0.5115440954166667,24
+Spring,Delta,2013,Mysids,2.3894691164523367,9
+Spring,Delta,2014,Calanoids,1.9132170099999999,24
+Spring,Delta,2014,Cladocerans,0.7279518132404827,24
+Spring,Delta,2014,Cyclopoids,0.5759928445833334,24
+Spring,Delta,2014,Mysids,0.5009298730413358,12
+Spring,Delta,2015,Calanoids,3.942882995833333,24
+Spring,Delta,2015,Cladocerans,2.6249758223684942,24
+Spring,Delta,2015,Cyclopoids,1.2279240633333335,24
+Spring,Delta,2015,Mysids,1.761467802494794,18
+Spring,Delta,2016,Calanoids,2.7452500175,24
+Spring,Delta,2016,Cladocerans,4.188610741470566,24
+Spring,Delta,2016,Cyclopoids,0.24820908,24
+Spring,Delta,2016,Mysids,1.645811550601124,10
+Spring,Delta,2017,Calanoids,0.8897402560869564,23
+Spring,Delta,2017,Cladocerans,1.550777503255585,23
+Spring,Delta,2017,Cyclopoids,0.21311215916666665,24
+Spring,Delta,2017,Mysids,0.002554456397431338,14
+Spring,Delta,2018,Calanoids,1.4970137579166667,24
+Spring,Delta,2018,Cladocerans,0.5829759356036213,24
+Spring,Delta,2018,Cyclopoids,0.11302714208333332,24
+Spring,Delta,2018,Mysids,0.04403628859690368,6
+Spring,Delta,2019,Calanoids,1.531042220869565,23
+Spring,Delta,2019,Cladocerans,1.4072863290917603,23
+Spring,Delta,2019,Cyclopoids,0.1362907175,24
+Spring,Delta,2019,Mysids,0.0013310194997869815,3
+Spring,Delta,2020,Calanoids,0.43428954875,8
+Spring,Delta,2020,Cladocerans,0.39088770531964756,8
+Spring,Delta,2020,Cyclopoids,0.41274506,8
+Spring,Delta,2020,Mysids,0.14362332006765796,2
+Spring,Delta,2021,Calanoids,2.177016060833333,24
+Spring,Delta,2021,Cladocerans,0.4057570614918482,24
+Spring,Delta,2021,Cyclopoids,0.2789391525,24
+Spring,Delta,2021,Mysids,0.49251415945929156,12
+Spring,Delta,2022,Calanoids,2.77832924375,24
+Spring,Delta,2022,Cladocerans,1.2764376338149106,24
+Spring,Delta,2022,Cyclopoids,0.5662155041666667,24
+Spring,Delta,2022,Mysids,3.0459811756441004,19
+Spring,Delta,2023,Calanoids,0.32623325399014586,24
+Spring,Delta,2023,Cladocerans,0.8916700663367053,24
+Spring,Delta,2023,Cyclopoids,0.12203199235680566,24
+Spring,Delta,2023,Mysids,0.007504202650474771,2
+Spring,Delta,2024,Calanoids,1.5275003000193796,24
+Spring,Delta,2024,Cladocerans,0.27783715262212016,24
+Spring,Delta,2024,Cyclopoids,0.05296306826972426,24
+Spring,Delta,2024,Mysids,0.0058866877787466555,3
+Spring,San Pablo Bay,1998,Calanoids,12.628343823333331,3
+Spring,San Pablo Bay,1998,Cladocerans,0,3
+Spring,San Pablo Bay,1998,Cyclopoids,8.312338603333334,3
+Spring,San Pablo Bay,1998,Mysids,3.6748765069296256,6
+Spring,San Pablo Bay,1999,Calanoids,7.998114966666667,3
+Spring,San Pablo Bay,1999,Cladocerans,0,3
+Spring,San Pablo Bay,1999,Cyclopoids,0.061062399999999996,3
+Spring,San Pablo Bay,1999,Mysids,0.44691917896655503,4
+Spring,San Pablo Bay,2000,Calanoids,26.64383815333333,3
+Spring,San Pablo Bay,2000,Cladocerans,0,3
+Spring,San Pablo Bay,2000,Cyclopoids,0.5670410666666666,3
+Spring,San Pablo Bay,2000,Mysids,0.8326408389678784,5
+Spring,San Pablo Bay,2001,Calanoids,10.282785866666666,3
+Spring,San Pablo Bay,2001,Cladocerans,0,3
+Spring,San Pablo Bay,2001,Cyclopoids,0.11783519999999999,3
+Spring,San Pablo Bay,2001,Mysids,0.0815387431946588,2
+Spring,San Pablo Bay,2002,Calanoids,20.09698514666667,3
+Spring,San Pablo Bay,2002,Cladocerans,0,3
+Spring,San Pablo Bay,2002,Cyclopoids,0.12739449333333333,3
+Spring,San Pablo Bay,2002,Mysids,0.05831004616306516,3
+Spring,San Pablo Bay,2003,Calanoids,12.984566826666667,3
+Spring,San Pablo Bay,2003,Cladocerans,0,3
+Spring,San Pablo Bay,2003,Cyclopoids,0.2786664766666667,3
+Spring,San Pablo Bay,2003,Mysids,0.16477197832214402,4
+Spring,San Pablo Bay,2004,Calanoids,11.9376945675,4
+Spring,San Pablo Bay,2004,Cladocerans,2.415e-4,4
+Spring,San Pablo Bay,2004,Cyclopoids,0.3060087275,4
+Spring,San Pablo Bay,2004,Mysids,0.12132982486381556,5
+Spring,San Pablo Bay,2005,Calanoids,10.679728788333334,6
+Spring,San Pablo Bay,2005,Cladocerans,0,6
+Spring,San Pablo Bay,2005,Cyclopoids,0.24039129333333334,6
+Spring,San Pablo Bay,2005,Mysids,0.030344268304214207,7
+Spring,San Pablo Bay,2006,Calanoids,9.253382436666666,6
+Spring,San Pablo Bay,2006,Cladocerans,0.01227619924217669,6
+Spring,San Pablo Bay,2006,Cyclopoids,1.2772165116666667,6
+Spring,San Pablo Bay,2006,Mysids,0.4386824895101826,9
+Spring,San Pablo Bay,2007,Calanoids,17.67618495,6
+Spring,San Pablo Bay,2007,Cladocerans,7.929999999999999e-4,6
+Spring,San Pablo Bay,2007,Cyclopoids,0.0182952,6
+Spring,San Pablo Bay,2007,Mysids,0.027992713715798548,6
+Spring,San Pablo Bay,2008,Calanoids,7.2683023,6
+Spring,San Pablo Bay,2008,Cladocerans,0,6
+Spring,San Pablo Bay,2008,Cyclopoids,0.027606891666666668,6
+Spring,San Pablo Bay,2008,Mysids,0.710503590483091,6
+Spring,San Pablo Bay,2009,Calanoids,8.373769515000001,6
+Spring,San Pablo Bay,2009,Cladocerans,0,6
+Spring,San Pablo Bay,2009,Cyclopoids,0.021032503333333334,6
+Spring,San Pablo Bay,2009,Mysids,0.37317689189177744,4
+Spring,San Pablo Bay,2010,Calanoids,9.557877483333332,6
+Spring,San Pablo Bay,2010,Cladocerans,0,6
+Spring,San Pablo Bay,2010,Cyclopoids,0.19659928166666668,6
+Spring,San Pablo Bay,2010,Mysids,1.182166835489188,7
+Spring,San Pablo Bay,2011,Calanoids,6.494440828333333,6
+Spring,San Pablo Bay,2011,Cladocerans,0.004060789798468294,6
+Spring,San Pablo Bay,2011,Cyclopoids,0.82577915,6
+Spring,San Pablo Bay,2011,Mysids,1.5058971191181012,9
+Spring,San Pablo Bay,2012,Calanoids,22.378385,6
+Spring,San Pablo Bay,2012,Cladocerans,0,6
+Spring,San Pablo Bay,2012,Cyclopoids,0.14785163166666668,6
+Spring,San Pablo Bay,2012,Mysids,1.7204777297477059,6
+Spring,San Pablo Bay,2013,Calanoids,10.111771515,6
+Spring,San Pablo Bay,2013,Cladocerans,0,6
+Spring,San Pablo Bay,2013,Cyclopoids,0.13142755,6
+Spring,San Pablo Bay,2013,Mysids,0.1225188481189563,6
+Spring,San Pablo Bay,2014,Calanoids,10.038250651666667,6
+Spring,San Pablo Bay,2014,Cladocerans,0,6
+Spring,San Pablo Bay,2014,Cyclopoids,0.15332451166666666,6
+Spring,San Pablo Bay,2014,Mysids,0.17436625073429352,5
+Spring,San Pablo Bay,2015,Calanoids,2.1059669750000003,6
+Spring,San Pablo Bay,2015,Cladocerans,0.00930316842180572,6
+Spring,San Pablo Bay,2015,Cyclopoids,0.311903985,6
+Spring,San Pablo Bay,2015,Mysids,0.046763127733772565,5
+Spring,San Pablo Bay,2016,Calanoids,4.560374086666667,6
+Spring,San Pablo Bay,2016,Cladocerans,0,6
+Spring,San Pablo Bay,2016,Cyclopoids,0.22993097333333334,6
+Spring,San Pablo Bay,2016,Mysids,0.06316837274115555,5
+Spring,San Pablo Bay,2017,Calanoids,2.880676081666667,6
+Spring,San Pablo Bay,2017,Cladocerans,0.06635368143413363,6
+Spring,San Pablo Bay,2017,Cyclopoids,0.8670146783333333,6
+Spring,San Pablo Bay,2017,Mysids,4.123039248684614,9
+Spring,San Pablo Bay,2018,Calanoids,3.1692087266666666,6
+Spring,San Pablo Bay,2018,Cladocerans,0.39609224636547896,6
+Spring,San Pablo Bay,2018,Cyclopoids,0.5467341683333333,6
+Spring,San Pablo Bay,2018,Mysids,0.02533696164963978,6
+Spring,San Pablo Bay,2019,Calanoids,2.6273073666666664,6
+Spring,San Pablo Bay,2019,Cladocerans,0.006949350522705693,6
+Spring,San Pablo Bay,2019,Cyclopoids,5.010041531666666,6
+Spring,San Pablo Bay,2019,Mysids,0.16323310968371005,7
+Spring,San Pablo Bay,2020,Calanoids,8.976439120000002,2
+Spring,San Pablo Bay,2020,Cladocerans,0,2
+Spring,San Pablo Bay,2020,Cyclopoids,0,2
+Spring,San Pablo Bay,2020,Mysids,0.11375108626277117,2
+Spring,San Pablo Bay,2021,Calanoids,3.565549343333333,6
+Spring,San Pablo Bay,2021,Cladocerans,0,6
+Spring,San Pablo Bay,2021,Cyclopoids,0.05133299333333334,6
+Spring,San Pablo Bay,2021,Mysids,0.008750340355199686,4
+Spring,San Pablo Bay,2022,Calanoids,2.460276515,6
+Spring,San Pablo Bay,2022,Cladocerans,0.03795741043097288,6
+Spring,San Pablo Bay,2022,Cyclopoids,0.038894403333333334,6
+Spring,San Pablo Bay,2022,Mysids,0.026279085209112662,2
+Spring,San Pablo Bay,2023,Calanoids,2.063679876496774,6
+Spring,San Pablo Bay,2023,Cladocerans,0.04523216843831028,6
+Spring,San Pablo Bay,2023,Cyclopoids,0.9392158963862679,6
+Spring,San Pablo Bay,2023,Mysids,1.673318820488027,6
+Spring,San Pablo Bay,2024,Calanoids,1.7700042071357127,5
+Spring,San Pablo Bay,2024,Cladocerans,0.03123561662704976,5
+Spring,San Pablo Bay,2024,Cyclopoids,1.495110646976488,5
+Spring,San Pablo Bay,2024,Mysids,0.010694440761693303,3
+Spring,Suisun,1975,Calanoids,7.351035883333333,12
+Spring,Suisun,1975,Cladocerans,0.13279606418476858,12
+Spring,Suisun,1975,Cyclopoids,0,12
+Spring,Suisun,1975,Mysids,13.212434205004543,92
+Spring,Suisun,1976,Calanoids,5.796183493333333,18
+Spring,Suisun,1976,Cladocerans,7.98e-4,18
+Spring,Suisun,1976,Cyclopoids,0.007395733333333332,18
+Spring,Suisun,1976,Mysids,21.46130777113585,110
+Spring,Suisun,1977,Calanoids,10.301916735555555,18
+Spring,Suisun,1977,Cladocerans,0,18
+Spring,Suisun,1977,Cyclopoids,0.04466373333333333,18
+Spring,Suisun,1977,Mysids,1.0439628431842183,90
+Spring,Suisun,1978,Calanoids,8.895586340000001,18
+Spring,Suisun,1978,Cladocerans,0.1332459695851952,18
+Spring,Suisun,1978,Cyclopoids,1.1296021333333333,18
+Spring,Suisun,1978,Mysids,17.30382308865694,129
+Spring,Suisun,1979,Calanoids,9.301399819375,16
+Spring,Suisun,1979,Cladocerans,0.06660179594092579,16
+Spring,Suisun,1979,Cyclopoids,1.1469122823529412,17
+Spring,Suisun,1979,Mysids,9.475975802319786,146
+Spring,Suisun,1980,Calanoids,7.003008252941176,17
+Spring,Suisun,1980,Cladocerans,0.5054818331178339,17
+Spring,Suisun,1980,Cyclopoids,1.9981173333333333,18
+Spring,Suisun,1980,Mysids,27.388489430559716,149
+Spring,Suisun,1981,Calanoids,14.50491459,12
+Spring,Suisun,1981,Cladocerans,0.0040085,12
+Spring,Suisun,1981,Cyclopoids,0.32942,12
+Spring,Suisun,1981,Mysids,7.824607023110308,125
+Spring,Suisun,1982,Calanoids,4.6795239055555555,18
+Spring,Suisun,1982,Cladocerans,0.3484074332421459,18
+Spring,Suisun,1982,Cyclopoids,0.4666816,18
+Spring,Suisun,1982,Mysids,6.0484801900414356,118
+Spring,Suisun,1983,Calanoids,0.2170030738888889,18
+Spring,Suisun,1983,Cladocerans,0.6306050391057554,18
+Spring,Suisun,1983,Cyclopoids,0.2185232,18
+Spring,Suisun,1983,Mysids,3.4240457571819225,124
+Spring,Suisun,1984,Calanoids,4.547201800588235,17
+Spring,Suisun,1984,Cladocerans,0.033867087206382214,17
+Spring,Suisun,1984,Cyclopoids,0.09279331764705882,17
+Spring,Suisun,1984,Mysids,20.758428609932288,131
+Spring,Suisun,1985,Calanoids,2.9881413527777774,18
+Spring,Suisun,1985,Cladocerans,0.009607170083597759,18
+Spring,Suisun,1985,Cyclopoids,0.024845504444444444,18
+Spring,Suisun,1985,Mysids,14.760446973844548,103
+Spring,Suisun,1986,Calanoids,4.796236601333334,15
+Spring,Suisun,1986,Cladocerans,0.4314109602371579,15
+Spring,Suisun,1986,Cyclopoids,0.19545568,15
+Spring,Suisun,1986,Mysids,35.58404460110126,67
+Spring,Suisun,1987,Calanoids,8.362610521176471,17
+Spring,Suisun,1987,Cladocerans,0.002206946335109429,17
+Spring,Suisun,1987,Cyclopoids,0.00656868,17
+Spring,Suisun,1987,Mysids,10.82935636921321,110
+Spring,Suisun,1988,Calanoids,1.3488198233333333,15
+Spring,Suisun,1988,Cladocerans,0,15
+Spring,Suisun,1988,Cyclopoids,0.0034048000000000004,15
+Spring,Suisun,1988,Mysids,5.226959369873768,75
+Spring,Suisun,1989,Calanoids,2.385882091875,16
+Spring,Suisun,1989,Cladocerans,0.032808519866960754,16
+Spring,Suisun,1989,Cyclopoids,0.37605212250000003,16
+Spring,Suisun,1989,Mysids,3.5465995390920133,66
+Spring,Suisun,1990,Calanoids,1.9600048205555556,18
+Spring,Suisun,1990,Cladocerans,0.0012816666666666666,18
+Spring,Suisun,1990,Cyclopoids,0.10944861333333333,18
+Spring,Suisun,1990,Mysids,2.414954885928955,77
+Spring,Suisun,1991,Calanoids,0.940691509375,16
+Spring,Suisun,1991,Cladocerans,0.011270246376685587,16
+Spring,Suisun,1991,Cyclopoids,0.034629,16
+Spring,Suisun,1991,Mysids,5.164782798688544,71
+Spring,Suisun,1992,Calanoids,5.366711280625,16
+Spring,Suisun,1992,Cladocerans,0.0014612499999999999,16
+Spring,Suisun,1992,Cyclopoids,0.049863045,16
+Spring,Suisun,1992,Mysids,2.5656772541608466,86
+Spring,Suisun,1993,Calanoids,3.082923158125,16
+Spring,Suisun,1993,Cladocerans,0.5987213348323188,16
+Spring,Suisun,1993,Cyclopoids,0.29143694124999997,16
+Spring,Suisun,1993,Mysids,4.390941971102826,75
+Spring,Suisun,1994,Calanoids,2.360554933888889,18
+Spring,Suisun,1994,Cladocerans,0.06747295470024138,18
+Spring,Suisun,1994,Cyclopoids,0.07194941055555557,18
+Spring,Suisun,1994,Mysids,0.3444274879147967,18
+Spring,Suisun,1995,Calanoids,1.607523098888889,18
+Spring,Suisun,1995,Cladocerans,0.40794459784171266,18
+Spring,Suisun,1995,Cyclopoids,0.6620293866666667,18
+Spring,Suisun,1995,Mysids,1.1748448192355394,12
+Spring,Suisun,1996,Calanoids,3.430907641111111,18
+Spring,Suisun,1996,Cladocerans,0.07152355691915535,18
+Spring,Suisun,1996,Cyclopoids,0.5556970222222222,18
+Spring,Suisun,1996,Mysids,0.818926374862128,17
+Spring,Suisun,1997,Calanoids,1.522788046111111,18
+Spring,Suisun,1997,Cladocerans,0.015959725897817193,18
+Spring,Suisun,1997,Cyclopoids,0.7945890205555556,18
+Spring,Suisun,1997,Mysids,1.7526355257709778,20
+Spring,Suisun,1998,Calanoids,3.3748440738888883,18
+Spring,Suisun,1998,Cladocerans,0.5149213770121785,18
+Spring,Suisun,1998,Cyclopoids,2.5681310238888893,18
+Spring,Suisun,1998,Mysids,4.216929021084246,22
+Spring,Suisun,1999,Calanoids,2.71100123375,16
+Spring,Suisun,1999,Cladocerans,0.17970470396337582,16
+Spring,Suisun,1999,Cyclopoids,1.309136705625,16
+Spring,Suisun,1999,Mysids,1.407161929881304,18
+Spring,Suisun,2000,Calanoids,2.6197767917647057,17
+Spring,Suisun,2000,Cladocerans,0.160369653645999,17
+Spring,Suisun,2000,Cyclopoids,2.8004622470588236,17
+Spring,Suisun,2000,Mysids,8.092944843433088,20
+Spring,Suisun,2001,Calanoids,2.927986718888889,18
+Spring,Suisun,2001,Cladocerans,0.040015332528645475,18
+Spring,Suisun,2001,Cyclopoids,0.8576983566666667,18
+Spring,Suisun,2001,Mysids,0.7510815583021331,19
+Spring,Suisun,2002,Calanoids,2.4449918872222223,18
+Spring,Suisun,2002,Cladocerans,0.011661380687318146,18
+Spring,Suisun,2002,Cyclopoids,1.8006377977777779,18
+Spring,Suisun,2002,Mysids,2.0466708476765687,20
+Spring,Suisun,2003,Calanoids,8.776833887058825,17
+Spring,Suisun,2003,Cladocerans,0.26179211499642496,17
+Spring,Suisun,2003,Cyclopoids,1.526442099411765,17
+Spring,Suisun,2003,Mysids,1.1991743262567702,19
+Spring,Suisun,2004,Calanoids,2.197729795,18
+Spring,Suisun,2004,Cladocerans,0.0466693705147893,18
+Spring,Suisun,2004,Cyclopoids,0.7886558400000001,18
+Spring,Suisun,2004,Mysids,1.2544721017373992,22
+Spring,Suisun,2005,Calanoids,2.0048012616666666,18
+Spring,Suisun,2005,Cladocerans,0.02107335029391136,18
+Spring,Suisun,2005,Cyclopoids,0.5700230238888889,18
+Spring,Suisun,2005,Mysids,0.7017771234589739,21
+Spring,Suisun,2006,Calanoids,1.815161721111111,18
+Spring,Suisun,2006,Cladocerans,0.32793023919381803,18
+Spring,Suisun,2006,Cyclopoids,1.1066983122222223,18
+Spring,Suisun,2006,Mysids,2.788945891314835,21
+Spring,Suisun,2007,Calanoids,2.2602794688888888,18
+Spring,Suisun,2007,Cladocerans,0.026716937691119515,18
+Spring,Suisun,2007,Cyclopoids,0.6752053583333333,18
+Spring,Suisun,2007,Mysids,0.2706949801759709,14
+Spring,Suisun,2008,Calanoids,3.252936042222222,18
+Spring,Suisun,2008,Cladocerans,0.0069841267143250394,18
+Spring,Suisun,2008,Cyclopoids,1.889020385,18
+Spring,Suisun,2008,Mysids,4.919064516575627,19
+Spring,Suisun,2009,Calanoids,2.0609360916666666,18
+Spring,Suisun,2009,Cladocerans,0.018932264854655774,18
+Spring,Suisun,2009,Cyclopoids,1.0568798683333334,18
+Spring,Suisun,2009,Mysids,0.2839346522267667,19
+Spring,Suisun,2010,Calanoids,2.5926832388235295,17
+Spring,Suisun,2010,Cladocerans,0.04572371390359753,17
+Spring,Suisun,2010,Cyclopoids,0.2579235477777778,18
+Spring,Suisun,2010,Mysids,1.2057930398379915,20
+Spring,Suisun,2011,Calanoids,2.5950182066666665,18
+Spring,Suisun,2011,Cladocerans,0.39123467319556476,18
+Spring,Suisun,2011,Cyclopoids,0.2930555094444445,18
+Spring,Suisun,2011,Mysids,0.6771388103683825,20
+Spring,Suisun,2012,Calanoids,2.8653298088888888,18
+Spring,Suisun,2012,Cladocerans,0.020036760136403976,18
+Spring,Suisun,2012,Cyclopoids,1.5489966061111111,18
+Spring,Suisun,2012,Mysids,0.9255309034846257,20
+Spring,Suisun,2013,Calanoids,1.7280972733333333,18
+Spring,Suisun,2013,Cladocerans,0.0032471862627781603,18
+Spring,Suisun,2013,Cyclopoids,4.033020437777778,18
+Spring,Suisun,2013,Mysids,2.7935165819679084,18
+Spring,Suisun,2014,Calanoids,2.677288586111111,18
+Spring,Suisun,2014,Cladocerans,0.00172122723440611,18
+Spring,Suisun,2014,Cyclopoids,3.3331490183333337,18
+Spring,Suisun,2014,Mysids,1.4493735563279897,17
+Spring,Suisun,2015,Calanoids,2.1305789466666667,18
+Spring,Suisun,2015,Cladocerans,0.0012790690683200988,18
+Spring,Suisun,2015,Cyclopoids,4.45952048,18
+Spring,Suisun,2015,Mysids,4.185831435872985,15
+Spring,Suisun,2016,Calanoids,3.3873069194444443,18
+Spring,Suisun,2016,Cladocerans,0.013311171289108886,18
+Spring,Suisun,2016,Cyclopoids,2.230437088888889,18
+Spring,Suisun,2016,Mysids,7.572864284488078,19
+Spring,Suisun,2017,Calanoids,3.694060206666667,18
+Spring,Suisun,2017,Cladocerans,0.8967041243307802,18
+Spring,Suisun,2017,Cyclopoids,0.6688630238888889,18
+Spring,Suisun,2017,Mysids,5.807289510474777,21
+Spring,Suisun,2018,Calanoids,3.151430841666667,18
+Spring,Suisun,2018,Cladocerans,0.1414007484466994,18
+Spring,Suisun,2018,Cyclopoids,1.525549242777778,18
+Spring,Suisun,2018,Mysids,2.036933705207552,18
+Spring,Suisun,2019,Calanoids,2.4111016899999997,18
+Spring,Suisun,2019,Cladocerans,0.27800847741883666,18
+Spring,Suisun,2019,Cyclopoids,1.6642794427777778,18
+Spring,Suisun,2019,Mysids,2.820494879330285,18
+Spring,Suisun,2020,Calanoids,1.826477075,6
+Spring,Suisun,2020,Cladocerans,0.08857135154209789,6
+Spring,Suisun,2020,Cyclopoids,2.3164435316666667,6
+Spring,Suisun,2020,Mysids,0.6560536826790966,6
+Spring,Suisun,2021,Calanoids,2.5902606427777775,18
+Spring,Suisun,2021,Cladocerans,4.3111111111111106e-4,18
+Spring,Suisun,2021,Cyclopoids,3.6567117338888893,18
+Spring,Suisun,2021,Mysids,4.524824708721473,18
+Spring,Suisun,2022,Calanoids,4.441162836666667,18
+Spring,Suisun,2022,Cladocerans,0,18
+Spring,Suisun,2022,Cyclopoids,2.9559931683333334,18
+Spring,Suisun,2022,Mysids,7.006676558991023,17
+Spring,Suisun,2023,Calanoids,3.6250405537280463,18
+Spring,Suisun,2023,Cladocerans,0.7000159467067538,18
+Spring,Suisun,2023,Cyclopoids,0.4315693571273999,18
+Spring,Suisun,2023,Mysids,6.053863789107657,17
+Spring,Suisun,2024,Calanoids,4.014069779688899,18
+Spring,Suisun,2024,Cladocerans,0.05603655988756983,18
+Spring,Suisun,2024,Cyclopoids,0.7327320278585945,18
+Spring,Suisun,2024,Mysids,1.2454432611218496,17
+Summer,Delta,1975,Calanoids,1.8426343957894737,19
+Summer,Delta,1975,Cladocerans,21.02038743036364,19
+Summer,Delta,1975,Cyclopoids,3.1657264799999996,20
+Summer,Delta,1975,Mysids,3.6307738312508997,143
+Summer,Delta,1976,Calanoids,5.786378205,24
+Summer,Delta,1976,Cladocerans,3.268405769584187,24
+Summer,Delta,1976,Cyclopoids,0.8008335999999999,24
+Summer,Delta,1976,Mysids,5.439535599062366,141
+Summer,Delta,1977,Calanoids,5.952213213913043,23
+Summer,Delta,1977,Cladocerans,3.2090993923925035,23
+Summer,Delta,1977,Cyclopoids,0.6966484,24
+Summer,Delta,1977,Mysids,4.653163552443789,199
+Summer,Delta,1978,Calanoids,4.011069196521739,23
+Summer,Delta,1978,Cladocerans,10.69447686636405,23
+Summer,Delta,1978,Cyclopoids,2.5816019478260865,23
+Summer,Delta,1978,Mysids,4.201293421985911,163
+Summer,Delta,1979,Calanoids,13.180521358571427,21
+Summer,Delta,1979,Cladocerans,6.136438306463408,21
+Summer,Delta,1979,Cyclopoids,0.131536,21
+Summer,Delta,1979,Mysids,3.0814923461951316,137
+Summer,Delta,1980,Calanoids,10.504762359583333,24
+Summer,Delta,1980,Cladocerans,5.460738189366684,24
+Summer,Delta,1980,Cyclopoids,1.6311302,24
+Summer,Delta,1980,Mysids,2.54202269440175,159
+Summer,Delta,1981,Calanoids,4.503543988695652,23
+Summer,Delta,1981,Cladocerans,6.0422059817044,23
+Summer,Delta,1981,Cyclopoids,1.5374838558333332,24
+Summer,Delta,1981,Mysids,5.449808786094077,146
+Summer,Delta,1982,Calanoids,8.63297921125,24
+Summer,Delta,1982,Cladocerans,2.3003756928104147,24
+Summer,Delta,1982,Cyclopoids,0.6851637041666667,24
+Summer,Delta,1982,Mysids,19.750475344364464,151
+Summer,Delta,1983,Calanoids,1.8424270769565216,23
+Summer,Delta,1983,Cladocerans,4.4386425920438,23
+Summer,Delta,1983,Cyclopoids,0.2589922543478261,23
+Summer,Delta,1983,Mysids,2.113828469777674,138
+Summer,Delta,1984,Calanoids,10.577265972916665,24
+Summer,Delta,1984,Cladocerans,6.256533310054673,24
+Summer,Delta,1984,Cyclopoids,1.0080445870833332,24
+Summer,Delta,1984,Mysids,14.4281494872375,136
+Summer,Delta,1985,Calanoids,5.299800847916666,24
+Summer,Delta,1985,Cladocerans,12.277057345264318,24
+Summer,Delta,1985,Cyclopoids,1.4019051841666668,24
+Summer,Delta,1985,Mysids,9.834741280021767,113
+Summer,Delta,1986,Calanoids,8.984220578695652,23
+Summer,Delta,1986,Cladocerans,7.097008204350967,23
+Summer,Delta,1986,Cyclopoids,0.48692843956521736,23
+Summer,Delta,1986,Mysids,23.987094331697385,125
+Summer,Delta,1987,Calanoids,5.981347262173913,23
+Summer,Delta,1987,Cladocerans,3.8135933199001215,23
+Summer,Delta,1987,Cyclopoids,1.0949181386956521,23
+Summer,Delta,1987,Mysids,2.6182818468992277,116
+Summer,Delta,1988,Calanoids,6.4079196445,20
+Summer,Delta,1988,Cladocerans,3.6631603059380144,20
+Summer,Delta,1988,Cyclopoids,1.571707004,20
+Summer,Delta,1988,Mysids,4.634858838963273,91
+Summer,Delta,1989,Calanoids,14.377140247391305,23
+Summer,Delta,1989,Cladocerans,2.8019447278555445,23
+Summer,Delta,1989,Cyclopoids,0.3090978556521739,23
+Summer,Delta,1989,Mysids,3.0010241974629484,94
+Summer,Delta,1990,Calanoids,8.855673152916667,24
+Summer,Delta,1990,Cladocerans,1.7970499003370277,24
+Summer,Delta,1990,Cyclopoids,0.30512405375,24
+Summer,Delta,1990,Mysids,0.472864623750788,88
+Summer,Delta,1991,Calanoids,6.903178133043478,23
+Summer,Delta,1991,Cladocerans,3.0259413033812255,23
+Summer,Delta,1991,Cyclopoids,0.2566294747826087,23
+Summer,Delta,1991,Mysids,1.1921337398629408,93
+Summer,Delta,1992,Calanoids,6.7198731125,24
+Summer,Delta,1992,Cladocerans,2.8642688671398573,24
+Summer,Delta,1992,Cyclopoids,0.10058374083333334,24
+Summer,Delta,1992,Mysids,0.4391752832425624,73
+Summer,Delta,1993,Calanoids,8.782339351904762,21
+Summer,Delta,1993,Cladocerans,4.171262978904297,21
+Summer,Delta,1993,Cyclopoids,0.18519310363636365,22
+Summer,Delta,1993,Mysids,0.6723976030988756,68
+Summer,Delta,1994,Calanoids,7.916172233499999,20
+Summer,Delta,1994,Cladocerans,2.6064856592916184,20
+Summer,Delta,1994,Cyclopoids,1.5268393005,20
+Summer,Delta,1994,Mysids,3.4717412704660267,15
+Summer,Delta,1995,Calanoids,3.783600708,20
+Summer,Delta,1995,Cladocerans,2.6148725205108447,20
+Summer,Delta,1995,Cyclopoids,0.32836615,20
+Summer,Delta,1995,Mysids,0.17593790457472214,9
+Summer,Delta,1996,Calanoids,3.0375072920833333,24
+Summer,Delta,1996,Cladocerans,1.3183781821960812,24
+Summer,Delta,1996,Cyclopoids,0.50376809375,24
+Summer,Delta,1996,Mysids,0.637147393312148,17
+Summer,Delta,1997,Calanoids,5.223135867391305,23
+Summer,Delta,1997,Cladocerans,1.3849292847958339,23
+Summer,Delta,1997,Cyclopoids,0.7404976182608696,23
+Summer,Delta,1997,Mysids,0.7749967782916295,17
+Summer,Delta,1998,Calanoids,6.8797663975,24
+Summer,Delta,1998,Cladocerans,0.8562331206082169,24
+Summer,Delta,1998,Cyclopoids,0.03984412833333333,24
+Summer,Delta,1998,Mysids,0.11761496186311775,19
+Summer,Delta,1999,Calanoids,6.262118277083333,24
+Summer,Delta,1999,Cladocerans,5.673105084787199,24
+Summer,Delta,1999,Cyclopoids,0.42993808375,24
+Summer,Delta,1999,Mysids,0.8439343177920335,19
+Summer,Delta,2000,Calanoids,6.59554949375,24
+Summer,Delta,2000,Cladocerans,6.552020311631238,24
+Summer,Delta,2000,Cyclopoids,0.41101278083333337,24
+Summer,Delta,2000,Mysids,4.896492848646505,22
+Summer,Delta,2001,Calanoids,3.5067881039130433,23
+Summer,Delta,2001,Cladocerans,1.7369272216466114,23
+Summer,Delta,2001,Cyclopoids,1.9095943583333335,24
+Summer,Delta,2001,Mysids,0.7765493826502935,22
+Summer,Delta,2002,Calanoids,7.6503695191666665,24
+Summer,Delta,2002,Cladocerans,5.26312448660098,24
+Summer,Delta,2002,Cyclopoids,1.5068918116,25
+Summer,Delta,2002,Mysids,1.4148603376649753,19
+Summer,Delta,2003,Calanoids,5.59326150125,24
+Summer,Delta,2003,Cladocerans,3.651148511233386,24
+Summer,Delta,2003,Cyclopoids,0.7570343341666667,24
+Summer,Delta,2003,Mysids,0.4193825348356926,15
+Summer,Delta,2004,Calanoids,6.293437245217391,23
+Summer,Delta,2004,Cladocerans,6.66848952290708,23
+Summer,Delta,2004,Cyclopoids,1.183888367826087,23
+Summer,Delta,2004,Mysids,0.931002667086312,21
+Summer,Delta,2005,Calanoids,8.091118699583333,24
+Summer,Delta,2005,Cladocerans,1.5006816908751748,24
+Summer,Delta,2005,Cyclopoids,0.9818403204166667,24
+Summer,Delta,2005,Mysids,1.007160763277737,18
+Summer,Delta,2006,Calanoids,5.506003304347826,23
+Summer,Delta,2006,Cladocerans,1.4063020027940116,23
+Summer,Delta,2006,Cyclopoids,0.7285290725,24
+Summer,Delta,2006,Mysids,0.3586571297728425,20
+Summer,Delta,2007,Calanoids,5.690430932083333,24
+Summer,Delta,2007,Cladocerans,2.7395319520990355,24
+Summer,Delta,2007,Cyclopoids,0.8592968387500001,24
+Summer,Delta,2007,Mysids,0.2011850894617657,24
+Summer,Delta,2008,Calanoids,6.2864681466666665,24
+Summer,Delta,2008,Cladocerans,0.9897430044692407,24
+Summer,Delta,2008,Cyclopoids,1.4134202337500001,24
+Summer,Delta,2008,Mysids,0.6929489731839658,22
+Summer,Delta,2009,Calanoids,5.5682560325,24
+Summer,Delta,2009,Cladocerans,1.4982576308826805,24
+Summer,Delta,2009,Cyclopoids,0.6557503925,24
+Summer,Delta,2009,Mysids,0.4481542198874262,12
+Summer,Delta,2010,Calanoids,6.460257792499999,24
+Summer,Delta,2010,Cladocerans,3.2651506481418076,24
+Summer,Delta,2010,Cyclopoids,0.38094652458333333,24
+Summer,Delta,2010,Mysids,1.54396270365412,17
+Summer,Delta,2011,Calanoids,6.1526925441666664,24
+Summer,Delta,2011,Cladocerans,0.7970767885566159,24
+Summer,Delta,2011,Cyclopoids,0.07402371958333333,24
+Summer,Delta,2011,Mysids,0.029002614469596146,14
+Summer,Delta,2012,Calanoids,7.111186963333333,24
+Summer,Delta,2012,Cladocerans,1.8340747558973183,24
+Summer,Delta,2012,Cyclopoids,0.7368376079166666,24
+Summer,Delta,2012,Mysids,0.7449902527318896,15
+Summer,Delta,2013,Calanoids,4.9818116620833335,24
+Summer,Delta,2013,Cladocerans,0.8792704113748754,24
+Summer,Delta,2013,Cyclopoids,1.2000096295833333,24
+Summer,Delta,2013,Mysids,0.5523143631220849,12
+Summer,Delta,2014,Calanoids,7.430341070833333,24
+Summer,Delta,2014,Cladocerans,4.525738784490238,24
+Summer,Delta,2014,Cyclopoids,3.6675298950000004,24
+Summer,Delta,2014,Mysids,1.3617848603018847,19
+Summer,Delta,2015,Calanoids,5.073454735789474,19
+Summer,Delta,2015,Cladocerans,9.504467777023159,19
+Summer,Delta,2015,Cyclopoids,3.796290337368421,19
+Summer,Delta,2015,Mysids,0.37679907603768215,15
+Summer,Delta,2016,Calanoids,9.285561540454545,22
+Summer,Delta,2016,Cladocerans,9.845547895145636,22
+Summer,Delta,2016,Cyclopoids,1.1539145100000001,24
+Summer,Delta,2016,Mysids,4.400989785795159,19
+Summer,Delta,2017,Calanoids,10.02900453125,24
+Summer,Delta,2017,Cladocerans,5.314749401861699,24
+Summer,Delta,2017,Cyclopoids,0.41024487291666667,24
+Summer,Delta,2017,Mysids,2.6641433992268686,18
+Summer,Delta,2018,Calanoids,6.9777494720833335,24
+Summer,Delta,2018,Cladocerans,7.698434058842132,24
+Summer,Delta,2018,Cyclopoids,0.9980758958333334,24
+Summer,Delta,2018,Mysids,1.6878292147115728,14
+Summer,Delta,2019,Calanoids,7.815486289583332,24
+Summer,Delta,2019,Cladocerans,2.1860143112830936,24
+Summer,Delta,2019,Cyclopoids,0.74581724875,24
+Summer,Delta,2019,Mysids,0.38459248473865293,13
+Summer,Delta,2020,Calanoids,6.412144499583333,24
+Summer,Delta,2020,Cladocerans,8.465942339946434,24
+Summer,Delta,2020,Cyclopoids,1.2026607470833333,24
+Summer,Delta,2020,Mysids,0.9020567235128331,9
+Summer,Delta,2021,Calanoids,7.7058008566666665,24
+Summer,Delta,2021,Cladocerans,3.63842877496988,24
+Summer,Delta,2021,Cyclopoids,3.3321594045833334,24
+Summer,Delta,2021,Mysids,1.0554458374324525,19
+Summer,Delta,2022,Calanoids,4.655469695833333,24
+Summer,Delta,2022,Cladocerans,4.873226643301857,24
+Summer,Delta,2022,Cyclopoids,2.3879080675,24
+Summer,Delta,2022,Mysids,1.3016004298636379,17
+Summer,Delta,2023,Calanoids,8.043611349642186,24
+Summer,Delta,2023,Cladocerans,1.9531662710491744,24
+Summer,Delta,2023,Cyclopoids,0.5629821464873663,24
+Summer,Delta,2023,Mysids,2.358711501572433,10
+Summer,Delta,2024,Calanoids,5.783823885296924,24
+Summer,Delta,2024,Cladocerans,4.521097920987246,24
+Summer,Delta,2024,Cyclopoids,0.5011218812518955,24
+Summer,Delta,2024,Mysids,2.361926725382367,8
+Summer,San Pablo Bay,1998,Calanoids,5.88837259,3
+Summer,San Pablo Bay,1998,Cladocerans,0,3
+Summer,San Pablo Bay,1998,Cyclopoids,3.950953073333334,3
+Summer,San Pablo Bay,1998,Mysids,1.0408286484707372,4
+Summer,San Pablo Bay,1999,Calanoids,9.23468703,3
+Summer,San Pablo Bay,1999,Cladocerans,0.02804397217753461,3
+Summer,San Pablo Bay,1999,Cyclopoids,0.7111607533333333,3
+Summer,San Pablo Bay,1999,Mysids,0.21815591967107445,3
+Summer,San Pablo Bay,2000,Calanoids,2.00381625,3
+Summer,San Pablo Bay,2000,Cladocerans,0,3
+Summer,San Pablo Bay,2000,Cyclopoids,0.18711911,3
+Summer,San Pablo Bay,2001,Calanoids,1.5669367466666668,3
+Summer,San Pablo Bay,2001,Cladocerans,0,3
+Summer,San Pablo Bay,2001,Cyclopoids,1.7104970433333333,3
+Summer,San Pablo Bay,2002,Calanoids,4.28018696,3
+Summer,San Pablo Bay,2002,Cladocerans,0,3
+Summer,San Pablo Bay,2002,Cyclopoids,0.15462352750000002,4
+Summer,San Pablo Bay,2002,Mysids,0.003877202374107612,1
+Summer,San Pablo Bay,2003,Calanoids,1.9827354666666666,3
+Summer,San Pablo Bay,2003,Cladocerans,0,3
+Summer,San Pablo Bay,2003,Cyclopoids,1.1053018300000002,3
+Summer,San Pablo Bay,2004,Calanoids,1.7579014783333333,6
+Summer,San Pablo Bay,2004,Cladocerans,0,6
+Summer,San Pablo Bay,2004,Cyclopoids,0.25202739166666666,6
+Summer,San Pablo Bay,2004,Mysids,0.025951309077203354,4
+Summer,San Pablo Bay,2005,Calanoids,1.6584870133333336,6
+Summer,San Pablo Bay,2005,Cladocerans,0,6
+Summer,San Pablo Bay,2005,Cyclopoids,1.5660014500000001,6
+Summer,San Pablo Bay,2005,Mysids,0.8332280964048501,1
+Summer,San Pablo Bay,2006,Calanoids,4.829237443333334,6
+Summer,San Pablo Bay,2006,Cladocerans,0,6
+Summer,San Pablo Bay,2006,Cyclopoids,1.88279668,6
+Summer,San Pablo Bay,2006,Mysids,0.46787186504941775,5
+Summer,San Pablo Bay,2007,Calanoids,8.581277088333334,6
+Summer,San Pablo Bay,2007,Cladocerans,1.8654817364040276e-4,6
+Summer,San Pablo Bay,2007,Cyclopoids,0.20721628000000003,6
+Summer,San Pablo Bay,2007,Mysids,0.01174217640409194,3
+Summer,San Pablo Bay,2008,Calanoids,1.3917426666666666,6
+Summer,San Pablo Bay,2008,Cladocerans,0,6
+Summer,San Pablo Bay,2008,Cyclopoids,0.32761199333333335,6
+Summer,San Pablo Bay,2008,Mysids,0.019781739356369447,1
+Summer,San Pablo Bay,2009,Calanoids,6.343868133333333,6
+Summer,San Pablo Bay,2009,Cladocerans,3.905668078832231e-4,6
+Summer,San Pablo Bay,2009,Cyclopoids,2.1790223933333337,6
+Summer,San Pablo Bay,2009,Mysids,0.09594726645658919,2
+Summer,San Pablo Bay,2010,Calanoids,3.6537381583333333,6
+Summer,San Pablo Bay,2010,Cladocerans,0,6
+Summer,San Pablo Bay,2010,Cyclopoids,0.6270130166666666,6
+Summer,San Pablo Bay,2010,Mysids,0.13778443488157474,6
+Summer,San Pablo Bay,2011,Calanoids,2.9474936133333336,6
+Summer,San Pablo Bay,2011,Cladocerans,0,6
+Summer,San Pablo Bay,2011,Cyclopoids,2.18559012,6
+Summer,San Pablo Bay,2011,Mysids,0.39297340531178787,7
+Summer,San Pablo Bay,2012,Calanoids,5.348193546666667,6
+Summer,San Pablo Bay,2012,Cladocerans,0,6
+Summer,San Pablo Bay,2012,Cyclopoids,0.43448269500000003,6
+Summer,San Pablo Bay,2012,Mysids,0.20544323775021228,5
+Summer,San Pablo Bay,2013,Calanoids,6.112329223333333,6
+Summer,San Pablo Bay,2013,Cladocerans,0,6
+Summer,San Pablo Bay,2013,Cyclopoids,1.2873926483333333,6
+Summer,San Pablo Bay,2013,Mysids,0.006156794656823761,4
+Summer,San Pablo Bay,2014,Calanoids,4.341200335,6
+Summer,San Pablo Bay,2014,Cladocerans,0,6
+Summer,San Pablo Bay,2014,Cyclopoids,1.48741253,6
+Summer,San Pablo Bay,2014,Mysids,0.19026419392505792,3
+Summer,San Pablo Bay,2015,Calanoids,4.7099399725,4
+Summer,San Pablo Bay,2015,Cladocerans,0,4
+Summer,San Pablo Bay,2015,Cyclopoids,2.0899694600000003,4
+Summer,San Pablo Bay,2015,Mysids,0.43106640063863716,3
+Summer,San Pablo Bay,2016,Calanoids,2.6709572583333334,6
+Summer,San Pablo Bay,2016,Cladocerans,0.0013533333333333331,6
+Summer,San Pablo Bay,2016,Cyclopoids,3.676351,6
+Summer,San Pablo Bay,2016,Mysids,0.4095387697014709,4
+Summer,San Pablo Bay,2017,Calanoids,2.6844099183333334,6
+Summer,San Pablo Bay,2017,Cladocerans,0,6
+Summer,San Pablo Bay,2017,Cyclopoids,2.2193042866666666,6
+Summer,San Pablo Bay,2017,Mysids,0.060343145575396474,4
+Summer,San Pablo Bay,2018,Calanoids,3.8248949866666666,6
+Summer,San Pablo Bay,2018,Cladocerans,0.0027377509125934073,6
+Summer,San Pablo Bay,2018,Cyclopoids,6.048366296666667,6
+Summer,San Pablo Bay,2018,Mysids,0.0893454020125384,5
+Summer,San Pablo Bay,2019,Calanoids,1.9288759283333334,6
+Summer,San Pablo Bay,2019,Cladocerans,0.025999272502685137,6
+Summer,San Pablo Bay,2019,Cyclopoids,3.615249686666667,6
+Summer,San Pablo Bay,2019,Mysids,0.246783849568784,5
+Summer,San Pablo Bay,2020,Calanoids,2.389597993333333,6
+Summer,San Pablo Bay,2020,Cladocerans,0.21997077198284218,6
+Summer,San Pablo Bay,2020,Cyclopoids,6.955060461666667,6
+Summer,San Pablo Bay,2020,Mysids,0.05433245471377286,1
+Summer,San Pablo Bay,2021,Calanoids,9.017342363333334,6
+Summer,San Pablo Bay,2021,Cladocerans,0,6
+Summer,San Pablo Bay,2021,Cyclopoids,0.9385423916666668,6
+Summer,San Pablo Bay,2021,Mysids,0.1294143029193643,6
+Summer,San Pablo Bay,2022,Calanoids,7.298776398333334,6
+Summer,San Pablo Bay,2022,Cladocerans,0,6
+Summer,San Pablo Bay,2022,Cyclopoids,0.7255221266666667,6
+Summer,San Pablo Bay,2022,Mysids,0.025922776100819122,5
+Summer,San Pablo Bay,2023,Calanoids,3.4079695608586675,6
+Summer,San Pablo Bay,2023,Cladocerans,0.050256537865028594,6
+Summer,San Pablo Bay,2023,Cyclopoids,1.6846156633333336,6
+Summer,San Pablo Bay,2023,Mysids,0.1331250037562049,7
+Summer,San Pablo Bay,2024,Calanoids,2.439137236646395,6
+Summer,San Pablo Bay,2024,Cladocerans,0.022759849828531017,6
+Summer,San Pablo Bay,2024,Cyclopoids,0.3450533766505456,6
+Summer,San Pablo Bay,2024,Mysids,0.06574256708085226,5
+Summer,Suisun,1975,Calanoids,7.339811994666667,15
+Summer,Suisun,1975,Cladocerans,0.03113137370203365,15
+Summer,Suisun,1975,Cyclopoids,0.09785999999999999,16
+Summer,Suisun,1975,Mysids,23.96210555251364,129
+Summer,Suisun,1976,Calanoids,12.287328271111111,18
+Summer,Suisun,1976,Cladocerans,3.56e-4,18
+Summer,Suisun,1976,Cyclopoids,0.010182666666666666,18
+Summer,Suisun,1976,Mysids,15.092777694303809,131
+Summer,Suisun,1977,Calanoids,17.034759282222222,18
+Summer,Suisun,1977,Cladocerans,0.0666005626429204,18
+Summer,Suisun,1977,Cyclopoids,0,18
+Summer,Suisun,1977,Mysids,1.4729551616565149,75
+Summer,Suisun,1978,Calanoids,19.496827671111113,18
+Summer,Suisun,1978,Cladocerans,0.02478646141652742,18
+Summer,Suisun,1978,Cyclopoids,0.11145679999999998,18
+Summer,Suisun,1978,Mysids,13.054350733252807,138
+Summer,Suisun,1979,Calanoids,10.581912245625,16
+Summer,Suisun,1979,Cladocerans,0.016655,16
+Summer,Suisun,1979,Cyclopoids,0.102648,18
+Summer,Suisun,1979,Mysids,9.892589596129968,125
+Summer,Suisun,1980,Calanoids,13.17672408111111,18
+Summer,Suisun,1980,Cladocerans,0.2754531052149423,18
+Summer,Suisun,1980,Cyclopoids,0.2822344,18
+Summer,Suisun,1980,Mysids,12.223585189077465,142
+Summer,Suisun,1981,Calanoids,7.349798827777778,18
+Summer,Suisun,1981,Cladocerans,0,18
+Summer,Suisun,1981,Cyclopoids,0.03573766388888889,18
+Summer,Suisun,1981,Mysids,13.515216271444427,133
+Summer,Suisun,1982,Calanoids,13.440037916470589,17
+Summer,Suisun,1982,Cladocerans,0.05253247058823529,17
+Summer,Suisun,1982,Cyclopoids,0.2485447382352941,17
+Summer,Suisun,1982,Mysids,45.44407999894177,159
+Summer,Suisun,1983,Calanoids,9.86347744352941,17
+Summer,Suisun,1983,Cladocerans,1.5539550399545985,17
+Summer,Suisun,1983,Cyclopoids,0.16918807705882352,17
+Summer,Suisun,1983,Mysids,7.121533147898694,124
+Summer,Suisun,1984,Calanoids,10.28350391388889,18
+Summer,Suisun,1984,Cladocerans,0.07367875037841189,18
+Summer,Suisun,1984,Cyclopoids,0.022868004444444444,18
+Summer,Suisun,1984,Mysids,10.309685027679857,126
+Summer,Suisun,1985,Calanoids,7.934065066666666,18
+Summer,Suisun,1985,Cladocerans,0.002219333333333333,18
+Summer,Suisun,1985,Cyclopoids,0.4282208405555556,18
+Summer,Suisun,1985,Mysids,16.312542663159586,99
+Summer,Suisun,1986,Calanoids,10.587516915,18
+Summer,Suisun,1986,Cladocerans,0.08301485291606163,18
+Summer,Suisun,1986,Cyclopoids,0.11705830499999999,18
+Summer,Suisun,1986,Mysids,43.01350296790172,114
+Summer,Suisun,1987,Calanoids,4.5080201650000005,18
+Summer,Suisun,1987,Cladocerans,0,18
+Summer,Suisun,1987,Cyclopoids,0.4330347138888889,18
+Summer,Suisun,1987,Mysids,3.7993105488739043,84
+Summer,Suisun,1988,Calanoids,0.7807147125,12
+Summer,Suisun,1988,Cladocerans,0,12
+Summer,Suisun,1988,Cyclopoids,0.4868362375,12
+Summer,Suisun,1988,Mysids,4.00715691811423,68
+Summer,Suisun,1989,Calanoids,7.832424587499999,16
+Summer,Suisun,1989,Cladocerans,8.489999999999999e-4,16
+Summer,Suisun,1989,Cyclopoids,0.10803912125000001,16
+Summer,Suisun,1989,Mysids,5.50210641094223,91
+Summer,Suisun,1990,Calanoids,4.739774974117647,17
+Summer,Suisun,1990,Cladocerans,0,17
+Summer,Suisun,1990,Cyclopoids,0.46857687705882356,17
+Summer,Suisun,1990,Mysids,2.012537552394924,103
+Summer,Suisun,1991,Calanoids,3.827149984285714,14
+Summer,Suisun,1991,Cladocerans,0,14
+Summer,Suisun,1991,Cyclopoids,0.35241451714285715,14
+Summer,Suisun,1991,Mysids,3.903739552216094,82
+Summer,Suisun,1992,Calanoids,4.216556890555555,18
+Summer,Suisun,1992,Cladocerans,0,18
+Summer,Suisun,1992,Cyclopoids,0.42464543,18
+Summer,Suisun,1992,Mysids,0.591664374131897,94
+Summer,Suisun,1993,Calanoids,8.236002593076922,13
+Summer,Suisun,1993,Cladocerans,0.09904586830312584,13
+Summer,Suisun,1993,Cyclopoids,0.08348251384615385,13
+Summer,Suisun,1993,Mysids,8.468016747844773,110
+Summer,Suisun,1994,Calanoids,1.5245174277777778,18
+Summer,Suisun,1994,Cladocerans,5.041156264965672e-4,18
+Summer,Suisun,1994,Cyclopoids,2.808624520555556,18
+Summer,Suisun,1994,Mysids,3.1367999824760577,18
+Summer,Suisun,1995,Calanoids,6.002241647777778,18
+Summer,Suisun,1995,Cladocerans,0.08955990363295245,18
+Summer,Suisun,1995,Cyclopoids,1.7975067483333336,18
+Summer,Suisun,1995,Mysids,1.348314892980071,17
+Summer,Suisun,1996,Calanoids,3.6590141766666666,18
+Summer,Suisun,1996,Cladocerans,0.0026736666666666666,18
+Summer,Suisun,1996,Cyclopoids,1.7584149533333335,18
+Summer,Suisun,1996,Mysids,2.1295521549687,18
+Summer,Suisun,1997,Calanoids,3.353706423529412,17
+Summer,Suisun,1997,Cladocerans,2.4390400261483953e-4,17
+Summer,Suisun,1997,Cyclopoids,2.9326869370588238,17
+Summer,Suisun,1997,Mysids,4.3159006317075574,17
+Summer,Suisun,1998,Calanoids,6.12704797,18
+Summer,Suisun,1998,Cladocerans,0.40128317740934516,18
+Summer,Suisun,1998,Cyclopoids,2.0907460433333336,18
+Summer,Suisun,1998,Mysids,1.2343117528757594,23
+Summer,Suisun,1999,Calanoids,5.610357003333333,18
+Summer,Suisun,1999,Cladocerans,0.004698874827178963,18
+Summer,Suisun,1999,Cyclopoids,3.2188189955555555,18
+Summer,Suisun,1999,Mysids,10.5381401229804,18
+Summer,Suisun,2000,Calanoids,3.933507774117647,17
+Summer,Suisun,2000,Cladocerans,7.632941176470587e-4,17
+Summer,Suisun,2000,Cyclopoids,2.0654975705882355,17
+Summer,Suisun,2000,Mysids,9.381710674940948,18
+Summer,Suisun,2001,Calanoids,1.2922747844444444,18
+Summer,Suisun,2001,Cladocerans,4.4166666666666665e-4,18
+Summer,Suisun,2001,Cyclopoids,2.6492366033333337,18
+Summer,Suisun,2001,Mysids,1.7490072277090194,18
+Summer,Suisun,2002,Calanoids,1.707882988235294,17
+Summer,Suisun,2002,Cladocerans,0.0021788235294117647,17
+Summer,Suisun,2002,Cyclopoids,4.8490386050000005,18
+Summer,Suisun,2002,Mysids,2.8388995391079797,17
+Summer,Suisun,2003,Calanoids,3.8620002666666666,15
+Summer,Suisun,2003,Cladocerans,0.0016596,15
+Summer,Suisun,2003,Cyclopoids,5.035257945000001,16
+Summer,Suisun,2003,Mysids,4.580603498687404,19
+Summer,Suisun,2004,Calanoids,1.6352186955555554,18
+Summer,Suisun,2004,Cladocerans,0.016689582688974008,18
+Summer,Suisun,2004,Cyclopoids,3.778327069444445,18
+Summer,Suisun,2004,Mysids,1.6254754817131671,18
+Summer,Suisun,2005,Calanoids,2.9391847877777777,18
+Summer,Suisun,2005,Cladocerans,0.0051757208856208,18
+Summer,Suisun,2005,Cyclopoids,3.762076222777778,18
+Summer,Suisun,2005,Mysids,2.24370240466236,19
+Summer,Suisun,2006,Calanoids,9.06737963611111,18
+Summer,Suisun,2006,Cladocerans,0.02223460619304121,18
+Summer,Suisun,2006,Cyclopoids,6.5450294638888895,18
+Summer,Suisun,2006,Mysids,4.101629240828992,21
+Summer,Suisun,2007,Calanoids,1.7420889327777778,18
+Summer,Suisun,2007,Cladocerans,0.010431749123313695,18
+Summer,Suisun,2007,Cyclopoids,4.462676286111111,18
+Summer,Suisun,2007,Mysids,1.3116675958093416,17
+Summer,Suisun,2008,Calanoids,2.139859925,18
+Summer,Suisun,2008,Cladocerans,0.01026988888888889,18
+Summer,Suisun,2008,Cyclopoids,5.856008513333333,18
+Summer,Suisun,2008,Mysids,3.1754425004719624,17
+Summer,Suisun,2009,Calanoids,2.316391727777778,18
+Summer,Suisun,2009,Cladocerans,0.0015924959323587403,18
+Summer,Suisun,2009,Cyclopoids,5.3411651522222225,18
+Summer,Suisun,2009,Mysids,0.9206716184313257,14
+Summer,Suisun,2010,Calanoids,3.6934399438888885,18
+Summer,Suisun,2010,Cladocerans,0.002463,18
+Summer,Suisun,2010,Cyclopoids,2.762308712777778,18
+Summer,Suisun,2010,Mysids,6.026047602271573,20
+Summer,Suisun,2011,Calanoids,7.522580078888889,18
+Summer,Suisun,2011,Cladocerans,0.1498469214030712,18
+Summer,Suisun,2011,Cyclopoids,1.4839479516666667,18
+Summer,Suisun,2011,Mysids,1.1016577219578652,20
+Summer,Suisun,2012,Calanoids,2.4280664311764704,17
+Summer,Suisun,2012,Cladocerans,5.111764705882353e-4,17
+Summer,Suisun,2012,Cyclopoids,7.218159912777779,18
+Summer,Suisun,2012,Mysids,3.9160171438297047,18
+Summer,Suisun,2013,Calanoids,1.7111762216666666,18
+Summer,Suisun,2013,Cladocerans,1.65e-4,18
+Summer,Suisun,2013,Cyclopoids,5.186262597222222,18
+Summer,Suisun,2013,Mysids,1.8646809539677027,17
+Summer,Suisun,2014,Calanoids,2.313287382777778,18
+Summer,Suisun,2014,Cladocerans,2.207061591294543e-4,18
+Summer,Suisun,2014,Cyclopoids,6.486507664444445,18
+Summer,Suisun,2014,Mysids,1.4542871749310138,15
+Summer,Suisun,2015,Calanoids,2.6654171646666667,15
+Summer,Suisun,2015,Cladocerans,0,15
+Summer,Suisun,2015,Cyclopoids,8.885832345333334,15
+Summer,Suisun,2015,Mysids,1.6123283824511243,14
+Summer,Suisun,2016,Calanoids,3.3388751761111113,18
+Summer,Suisun,2016,Cladocerans,5.25e-4,18
+Summer,Suisun,2016,Cyclopoids,8.372285367222222,18
+Summer,Suisun,2016,Mysids,6.512537287025977,16
+Summer,Suisun,2017,Calanoids,15.474205555000001,16
+Summer,Suisun,2017,Cladocerans,0.12033039496884942,16
+Summer,Suisun,2017,Cyclopoids,12.467430555000002,16
+Summer,Suisun,2017,Mysids,16.675029834850406,16
+Summer,Suisun,2018,Calanoids,3.395136855,18
+Summer,Suisun,2018,Cladocerans,0.0011376776208085074,18
+Summer,Suisun,2018,Cyclopoids,8.10830345777778,18
+Summer,Suisun,2018,Mysids,5.74056012584504,16
+Summer,Suisun,2019,Calanoids,7.210299865555556,18
+Summer,Suisun,2019,Cladocerans,0.05556653148789835,18
+Summer,Suisun,2019,Cyclopoids,7.432876670555556,18
+Summer,Suisun,2019,Mysids,5.000346117153306,21
+Summer,Suisun,2020,Calanoids,5.505964523888888,18
+Summer,Suisun,2020,Cladocerans,1.3833333333333333e-4,18
+Summer,Suisun,2020,Cyclopoids,10.266586250555557,18
+Summer,Suisun,2020,Mysids,2.8508615963738935,17
+Summer,Suisun,2021,Calanoids,4.192271446111111,18
+Summer,Suisun,2021,Cladocerans,0,18
+Summer,Suisun,2021,Cyclopoids,7.961246023888889,18
+Summer,Suisun,2021,Mysids,8.868949313468912,18
+Summer,Suisun,2022,Calanoids,4.743337522777778,18
+Summer,Suisun,2022,Cladocerans,0.011493352852565237,18
+Summer,Suisun,2022,Cyclopoids,7.585949872222223,18
+Summer,Suisun,2022,Mysids,8.146409419034162,18
+Summer,Suisun,2023,Calanoids,7.609557255257456,18
+Summer,Suisun,2023,Cladocerans,0.04002948311477972,18
+Summer,Suisun,2023,Cyclopoids,4.910104758718049,18
+Summer,Suisun,2023,Mysids,5.427730002682039,18
+Summer,Suisun,2024,Calanoids,4.756583571575936,18
+Summer,Suisun,2024,Cladocerans,0.007861698386090505,18
+Summer,Suisun,2024,Cyclopoids,7.76268694622046,18
+Summer,Suisun,2024,Mysids,11.944508494505104,18
+Winter,Delta,1995,Calanoids,0.28195633619047616,21
+Winter,Delta,1995,Cladocerans,0.37239966531318386,21
+Winter,Delta,1995,Cyclopoids,0.14143183666666667,21
+Winter,Delta,1995,Mysids,0.05445444795850097,3
+Winter,Delta,1996,Calanoids,0.22134286541666667,24
+Winter,Delta,1996,Cladocerans,0.43160603450524687,24
+Winter,Delta,1996,Cyclopoids,0.1451887208333333,24
+Winter,Delta,1996,Mysids,0.016217105967912766,13
+Winter,Delta,1997,Calanoids,0.0617156,24
+Winter,Delta,1997,Cladocerans,0.37558529594245044,24
+Winter,Delta,1997,Cyclopoids,0.10875199999999999,24
+Winter,Delta,1997,Mysids,1.8476564966328534e-4,2
+Winter,Delta,1998,Calanoids,0.23397588826086957,23
+Winter,Delta,1998,Cladocerans,0.7550433537955119,23
+Winter,Delta,1998,Cyclopoids,0.1228383625,24
+Winter,Delta,1998,Mysids,0.11289967326568129,11
+Winter,Delta,1999,Calanoids,0.48368063875,24
+Winter,Delta,1999,Cladocerans,0.29462833434047725,24
+Winter,Delta,1999,Cyclopoids,0.09655751,24
+Winter,Delta,1999,Mysids,0.03195806661690492,5
+Winter,Delta,2000,Calanoids,0.22403316041666665,24
+Winter,Delta,2000,Cladocerans,0.5128067630467029,24
+Winter,Delta,2000,Cyclopoids,0.25374890041666665,24
+Winter,Delta,2000,Mysids,0.19181047559258044,10
+Winter,Delta,2001,Calanoids,0.16907432130434782,23
+Winter,Delta,2001,Cladocerans,0.1120213429182865,23
+Winter,Delta,2001,Cyclopoids,0.30986161458333333,24
+Winter,Delta,2001,Mysids,0.05554305304266489,12
+Winter,Delta,2002,Calanoids,0.26269448208333335,24
+Winter,Delta,2002,Cladocerans,0.3302368633696847,24
+Winter,Delta,2002,Cyclopoids,0.17359277833333334,24
+Winter,Delta,2002,Mysids,0.10129590619495014,14
+Winter,Delta,2003,Calanoids,0.76385577625,24
+Winter,Delta,2003,Cladocerans,0.5126203658046036,24
+Winter,Delta,2003,Cyclopoids,0.33271281458333335,24
+Winter,Delta,2003,Mysids,0.1307998939143736,10
+Winter,Delta,2004,Calanoids,0.39969840125,24
+Winter,Delta,2004,Cladocerans,0.6171135678361371,24
+Winter,Delta,2004,Cyclopoids,0.11405242916666666,24
+Winter,Delta,2004,Mysids,0.01788253542243977,11
+Winter,Delta,2005,Calanoids,0.38604972,24
+Winter,Delta,2005,Cladocerans,0.40983559315461765,24
+Winter,Delta,2005,Cyclopoids,0.08736498458333333,24
+Winter,Delta,2005,Mysids,0.02717921947554954,10
+Winter,Delta,2006,Calanoids,0.18232992041666668,24
+Winter,Delta,2006,Cladocerans,0.6610827398733511,24
+Winter,Delta,2006,Cyclopoids,0.09064777458333334,24
+Winter,Delta,2006,Mysids,0.004934619702247117,4
+Winter,Delta,2007,Calanoids,0.22033752541666665,24
+Winter,Delta,2007,Cladocerans,0.25425143400829786,24
+Winter,Delta,2007,Cyclopoids,0.27398492041666667,24
+Winter,Delta,2007,Mysids,0.0025117475321023057,9
+Winter,Delta,2008,Calanoids,0.2958243233333333,24
+Winter,Delta,2008,Cladocerans,0.29965141837783216,24
+Winter,Delta,2008,Cyclopoids,0.18647855041666667,24
+Winter,Delta,2008,Mysids,0.1310337612735954,10
+Winter,Delta,2009,Calanoids,0.6432684504166667,24
+Winter,Delta,2009,Cladocerans,0.8926307819309459,24
+Winter,Delta,2009,Cyclopoids,0.22406200541666668,24
+Winter,Delta,2009,Mysids,0.03496731362077041,9
+Winter,Delta,2010,Calanoids,0.6109395920833333,24
+Winter,Delta,2010,Cladocerans,0.19384432290842293,24
+Winter,Delta,2010,Cyclopoids,0.145169675,24
+Winter,Delta,2010,Mysids,0.06784344273976993,7
+Winter,Delta,2011,Calanoids,0.19491179083333332,24
+Winter,Delta,2011,Cladocerans,0.16291209677720211,24
+Winter,Delta,2011,Cyclopoids,0.15365795375,24
+Winter,Delta,2011,Mysids,0.028335139980356805,6
+Winter,Delta,2012,Calanoids,0.7491255204166666,24
+Winter,Delta,2012,Cladocerans,0.14850914410298033,24
+Winter,Delta,2012,Cyclopoids,0.35773969583333337,24
+Winter,Delta,2012,Mysids,0.15811294749072533,13
+Winter,Delta,2013,Calanoids,0.21303328875,24
+Winter,Delta,2013,Cladocerans,0.12528317597420247,24
+Winter,Delta,2013,Cyclopoids,0.19136065083333334,24
+Winter,Delta,2013,Mysids,0.03239573598339085,12
+Winter,Delta,2014,Calanoids,1.2012865195833333,24
+Winter,Delta,2014,Cladocerans,0.1204902485764667,24
+Winter,Delta,2014,Cyclopoids,0.397231695,24
+Winter,Delta,2014,Mysids,0.13659453314842274,11
+Winter,Delta,2015,Calanoids,0.33508167916666665,24
+Winter,Delta,2015,Cladocerans,0.2914945893486171,24
+Winter,Delta,2015,Cyclopoids,0.18506042041666668,24
+Winter,Delta,2015,Mysids,0.1745427821369709,12
+Winter,Delta,2016,Calanoids,1.9071589904166666,24
+Winter,Delta,2016,Cladocerans,0.9590256085931783,24
+Winter,Delta,2016,Cyclopoids,0.5458230166666667,24
+Winter,Delta,2016,Mysids,0.6040726604457608,8
+Winter,Delta,2017,Calanoids,0.5071422856521739,23
+Winter,Delta,2017,Cladocerans,0.680766888325028,23
+Winter,Delta,2017,Cyclopoids,0.4469295220833333,24
+Winter,Delta,2017,Mysids,0.22941735273197558,11
+Winter,Delta,2018,Calanoids,0.7230693025,24
+Winter,Delta,2018,Cladocerans,0.1529624964777396,24
+Winter,Delta,2018,Cyclopoids,0.22804306875,24
+Winter,Delta,2018,Mysids,0.9237451330568638,8
+Winter,Delta,2019,Calanoids,0.614735175652174,23
+Winter,Delta,2019,Cladocerans,0.31631397810168566,23
+Winter,Delta,2019,Cyclopoids,0.3212339473913044,23
+Winter,Delta,2019,Mysids,0.18913121324539842,6
+Winter,Delta,2020,Calanoids,0.8373784545833333,24
+Winter,Delta,2020,Cladocerans,0.32201277872361606,24
+Winter,Delta,2020,Cyclopoids,0.33271833,24
+Winter,Delta,2020,Mysids,0.1498353715879735,9
+Winter,Delta,2021,Calanoids,1.52680814,3
+Winter,Delta,2021,Cladocerans,0.15555737507744546,3
+Winter,Delta,2021,Cyclopoids,0.2936718166666667,3
+Winter,Delta,2021,Mysids,0.11218749243739051,2
+Winter,Delta,2022,Calanoids,0.38807386125,24
+Winter,Delta,2022,Cladocerans,0.22528860751768603,24
+Winter,Delta,2022,Cyclopoids,0.28975491416666666,24
+Winter,Delta,2022,Mysids,0.20745277393312878,13
+Winter,Delta,2023,Calanoids,0.6934513540600489,24
+Winter,Delta,2023,Cladocerans,0.5345089909840988,24
+Winter,Delta,2023,Cyclopoids,0.2576677685557372,24
+Winter,Delta,2023,Mysids,0.5149550013148755,6
+Winter,Delta,2024,Calanoids,1.7598750590706451,23
+Winter,Delta,2024,Cladocerans,0.18421515768775343,23
+Winter,Delta,2024,Cyclopoids,0.1349523992094246,24
+Winter,Delta,2024,Mysids,0.05689119098578031,9
+Winter,Delta,2025,Calanoids,1.169743897333896,8
+Winter,Delta,2025,Cladocerans,0.16866180848612303,8
+Winter,Delta,2025,Cyclopoids,0.4319470854156297,8
+Winter,Delta,2025,Mysids,0.45737207060454443,5
+Winter,San Pablo Bay,1998,Mysids,0.0637747164836348,1
+Winter,San Pablo Bay,1999,Calanoids,6.26901387,3
+Winter,San Pablo Bay,1999,Cladocerans,0,3
+Winter,San Pablo Bay,1999,Cyclopoids,0.10523519999999999,3
+Winter,San Pablo Bay,1999,Mysids,0.9576246030510953,4
+Winter,San Pablo Bay,2000,Calanoids,12.478487213333333,3
+Winter,San Pablo Bay,2000,Cladocerans,0,3
+Winter,San Pablo Bay,2000,Cyclopoids,0.22415731333333336,3
+Winter,San Pablo Bay,2000,Mysids,0.08873751894958423,4
+Winter,San Pablo Bay,2001,Calanoids,6.140416746666667,3
+Winter,San Pablo Bay,2001,Cladocerans,0.0020639160888262474,3
+Winter,San Pablo Bay,2001,Cyclopoids,0.0445734,3
+Winter,San Pablo Bay,2001,Mysids,0.4188700130652254,3
+Winter,San Pablo Bay,2002,Calanoids,5.445721783333333,3
+Winter,San Pablo Bay,2002,Cladocerans,0.012878890488569134,3
+Winter,San Pablo Bay,2002,Cyclopoids,0.42662115,3
+Winter,San Pablo Bay,2002,Mysids,0.6870600375348435,4
+Winter,San Pablo Bay,2003,Calanoids,11.880372453333333,3
+Winter,San Pablo Bay,2003,Cladocerans,0,3
+Winter,San Pablo Bay,2003,Cyclopoids,0.24204611,3
+Winter,San Pablo Bay,2003,Mysids,0.09376813496971706,4
+Winter,San Pablo Bay,2004,Calanoids,6.799462733333334,3
+Winter,San Pablo Bay,2004,Cladocerans,0.006412706186508213,3
+Winter,San Pablo Bay,2004,Cyclopoids,0.15178809333333335,3
+Winter,San Pablo Bay,2004,Mysids,0.19167896415054833,4
+Winter,San Pablo Bay,2005,Calanoids,8.168978126666666,6
+Winter,San Pablo Bay,2005,Cladocerans,0.02124720021592457,6
+Winter,San Pablo Bay,2005,Cyclopoids,0.0209091,6
+Winter,San Pablo Bay,2005,Mysids,0.0626500802071876,6
+Winter,San Pablo Bay,2006,Calanoids,7.9272080449999995,6
+Winter,San Pablo Bay,2006,Cladocerans,8.819966021481467e-4,6
+Winter,San Pablo Bay,2006,Cyclopoids,0.021340095000000003,6
+Winter,San Pablo Bay,2006,Mysids,0.04259724950119953,6
+Winter,San Pablo Bay,2007,Calanoids,4.466371556666666,6
+Winter,San Pablo Bay,2007,Cladocerans,0.004090906417324327,6
+Winter,San Pablo Bay,2007,Cyclopoids,0.14473047833333336,6
+Winter,San Pablo Bay,2007,Mysids,0.02956833577480578,5
+Winter,San Pablo Bay,2008,Calanoids,6.9281904249999995,6
+Winter,San Pablo Bay,2008,Cladocerans,2.7947983505951596e-4,6
+Winter,San Pablo Bay,2008,Cyclopoids,0.040979435,6
+Winter,San Pablo Bay,2008,Mysids,0.24502216798165283,6
+Winter,San Pablo Bay,2009,Calanoids,11.799729728333332,6
+Winter,San Pablo Bay,2009,Cladocerans,0.0093621209093694,6
+Winter,San Pablo Bay,2009,Cyclopoids,0.04218918666666667,6
+Winter,San Pablo Bay,2009,Mysids,0.44271584282273974,6
+Winter,San Pablo Bay,2010,Calanoids,12.672916998333333,6
+Winter,San Pablo Bay,2010,Cladocerans,0.0011133333333333331,6
+Winter,San Pablo Bay,2010,Cyclopoids,0.011017571666666667,6
+Winter,San Pablo Bay,2010,Mysids,1.9242519736353045,7
+Winter,San Pablo Bay,2011,Calanoids,7.867165470000001,6
+Winter,San Pablo Bay,2011,Cladocerans,0.0010025570568027993,6
+Winter,San Pablo Bay,2011,Cyclopoids,0.06857324333333334,6
+Winter,San Pablo Bay,2011,Mysids,1.1148622323073658,6
+Winter,San Pablo Bay,2012,Calanoids,13.035312016666667,6
+Winter,San Pablo Bay,2012,Cladocerans,7.328226319470067e-4,6
+Winter,San Pablo Bay,2012,Cyclopoids,0.05339712666666667,6
+Winter,San Pablo Bay,2012,Mysids,1.1313469975580195,6
+Winter,San Pablo Bay,2013,Calanoids,5.017572948333333,6
+Winter,San Pablo Bay,2013,Cladocerans,0,6
+Winter,San Pablo Bay,2013,Cyclopoids,0.1429181516666667,6
+Winter,San Pablo Bay,2013,Mysids,0.07233514782273648,6
+Winter,San Pablo Bay,2014,Calanoids,5.437724355,6
+Winter,San Pablo Bay,2014,Cladocerans,0,6
+Winter,San Pablo Bay,2014,Cyclopoids,0.04034284666666667,6
+Winter,San Pablo Bay,2014,Mysids,0.143076204347395,6
+Winter,San Pablo Bay,2015,Calanoids,3.4032382033333333,6
+Winter,San Pablo Bay,2015,Cladocerans,0.0024099014477402154,6
+Winter,San Pablo Bay,2015,Cyclopoids,0.21755594,6
+Winter,San Pablo Bay,2015,Mysids,0.08202782668020228,7
+Winter,San Pablo Bay,2016,Calanoids,2.0265594233333335,6
+Winter,San Pablo Bay,2016,Cladocerans,0.07534861569369888,6
+Winter,San Pablo Bay,2016,Cyclopoids,0.012714788333333333,6
+Winter,San Pablo Bay,2016,Mysids,0.09603766427726691,5
+Winter,San Pablo Bay,2017,Calanoids,3.178541376666667,6
+Winter,San Pablo Bay,2017,Cladocerans,0.10573870218281405,6
+Winter,San Pablo Bay,2017,Cyclopoids,0.39831952833333334,6
+Winter,San Pablo Bay,2017,Mysids,0.6528444019319478,8
+Winter,San Pablo Bay,2018,Calanoids,5.424796368333333,6
+Winter,San Pablo Bay,2018,Cladocerans,0.05318738454453698,6
+Winter,San Pablo Bay,2018,Cyclopoids,0.23819265833333336,6
+Winter,San Pablo Bay,2018,Mysids,0.03282562583143776,4
+Winter,San Pablo Bay,2019,Calanoids,3.4461736366666664,6
+Winter,San Pablo Bay,2019,Cladocerans,0.20103247347047212,6
+Winter,San Pablo Bay,2019,Cyclopoids,0.3095583966666667,6
+Winter,San Pablo Bay,2019,Mysids,0.1576292042705206,7
+Winter,San Pablo Bay,2020,Calanoids,11.373040205,6
+Winter,San Pablo Bay,2020,Cladocerans,0.0039653072799042035,6
+Winter,San Pablo Bay,2020,Cyclopoids,0.5335470933333334,6
+Winter,San Pablo Bay,2020,Mysids,0.17973392404588096,6
+Winter,San Pablo Bay,2022,Calanoids,3.134095116666667,6
+Winter,San Pablo Bay,2022,Cladocerans,0.06249933282049422,6
+Winter,San Pablo Bay,2022,Cyclopoids,0.039753351666666666,6
+Winter,San Pablo Bay,2022,Mysids,0.03497151401647315,4
+Winter,San Pablo Bay,2023,Calanoids,5.2440207186634495,6
+Winter,San Pablo Bay,2023,Cladocerans,0.008288928678681598,6
+Winter,San Pablo Bay,2023,Cyclopoids,0.030115798713989582,6
+Winter,San Pablo Bay,2023,Mysids,0.08810001389440626,8
+Winter,San Pablo Bay,2024,Calanoids,4.792939549008292,6
+Winter,San Pablo Bay,2024,Cladocerans,0.06252639309514274,6
+Winter,San Pablo Bay,2024,Cyclopoids,0.029574797052340274,6
+Winter,San Pablo Bay,2024,Mysids,0.09458773766192939,7
+Winter,San Pablo Bay,2025,Calanoids,4.1576940476525746,2
+Winter,San Pablo Bay,2025,Cladocerans,0.001999181686905974,2
+Winter,San Pablo Bay,2025,Cyclopoids,0.01072698636848239,2
+Winter,San Pablo Bay,2025,Mysids,0.08880238935200412,2
+Winter,Suisun,1995,Calanoids,1.1280284255555555,18
+Winter,Suisun,1995,Cladocerans,0.1865148690323842,18
+Winter,Suisun,1995,Cyclopoids,0.159513905,18
+Winter,Suisun,1995,Mysids,0.2700681073310852,10
+Winter,Suisun,1996,Calanoids,0.8044352358823529,17
+Winter,Suisun,1996,Cladocerans,0.21275822676870285,17
+Winter,Suisun,1996,Cyclopoids,0.2154587823529412,17
+Winter,Suisun,1996,Mysids,0.07189057064302486,12
+Winter,Suisun,1997,Calanoids,0.3328617617647059,17
+Winter,Suisun,1997,Cladocerans,0.29860935031941704,17
+Winter,Suisun,1997,Cyclopoids,0.09042748235294117,17
+Winter,Suisun,1997,Mysids,0.18535821513485456,12
+Winter,Suisun,1998,Calanoids,0.7379489005882353,17
+Winter,Suisun,1998,Cladocerans,0.37480294112444823,17
+Winter,Suisun,1998,Cyclopoids,0.2904058361111111,18
+Winter,Suisun,1998,Mysids,0.3104097886924726,13
+Winter,Suisun,1999,Calanoids,1.4022936683333331,18
+Winter,Suisun,1999,Cladocerans,0.19760918967226254,18
+Winter,Suisun,1999,Cyclopoids,0.29404749944444447,18
+Winter,Suisun,1999,Mysids,1.346214187867107,19
+Winter,Suisun,2000,Calanoids,1.3287941261111111,18
+Winter,Suisun,2000,Cladocerans,0.31957495465329183,18
+Winter,Suisun,2000,Cyclopoids,0.7181773294444445,18
+Winter,Suisun,2000,Mysids,1.5133627123835156,18
+Winter,Suisun,2001,Calanoids,1.8316091455555557,18
+Winter,Suisun,2001,Cladocerans,0.010544056244369882,18
+Winter,Suisun,2001,Cyclopoids,0.5662011650000001,18
+Winter,Suisun,2001,Mysids,0.15067193506207613,17
+Winter,Suisun,2002,Calanoids,0.6367693982352941,17
+Winter,Suisun,2002,Cladocerans,0.0804292583387643,17
+Winter,Suisun,2002,Cyclopoids,0.6943417682352941,17
+Winter,Suisun,2002,Mysids,0.7950027374437896,19
+Winter,Suisun,2003,Calanoids,3.6495278133333335,18
+Winter,Suisun,2003,Cladocerans,0.09707763866292629,18
+Winter,Suisun,2003,Cyclopoids,0.5728356622222223,18
+Winter,Suisun,2003,Mysids,0.3072703305435932,20
+Winter,Suisun,2004,Calanoids,1.3268735458823528,17
+Winter,Suisun,2004,Cladocerans,0.19288327036256014,17
+Winter,Suisun,2004,Cyclopoids,0.4210015847058824,17
+Winter,Suisun,2004,Mysids,0.23714884291497298,18
+Winter,Suisun,2005,Calanoids,2.0740675688888888,18
+Winter,Suisun,2005,Cladocerans,0.030533093787263682,18
+Winter,Suisun,2005,Cyclopoids,0.17666828666666667,18
+Winter,Suisun,2005,Mysids,0.37246816194791044,18
+Winter,Suisun,2006,Calanoids,2.0477596133333336,18
+Winter,Suisun,2006,Cladocerans,0.3642956103695137,18
+Winter,Suisun,2006,Cyclopoids,0.5918741461111111,18
+Winter,Suisun,2006,Mysids,0.48767931158854366,18
+Winter,Suisun,2007,Calanoids,0.7218432394444444,18
+Winter,Suisun,2007,Cladocerans,0.038089814334558554,18
+Winter,Suisun,2007,Cyclopoids,0.5295291711111112,18
+Winter,Suisun,2007,Mysids,0.02646557254808072,14
+Winter,Suisun,2008,Calanoids,2.641100633333333,18
+Winter,Suisun,2008,Cladocerans,0.04526087060812466,18
+Winter,Suisun,2008,Cyclopoids,0.5939339466666667,18
+Winter,Suisun,2008,Mysids,0.8529676420397112,19
+Winter,Suisun,2009,Calanoids,1.7304170022222223,18
+Winter,Suisun,2009,Cladocerans,0.008553135988041126,18
+Winter,Suisun,2009,Cyclopoids,0.3858663316666667,18
+Winter,Suisun,2009,Mysids,0.3347023442978333,19
+Winter,Suisun,2010,Calanoids,3.4236859083333333,18
+Winter,Suisun,2010,Cladocerans,0.10027938886226176,18
+Winter,Suisun,2010,Cyclopoids,0.40054507500000003,18
+Winter,Suisun,2010,Mysids,1.0213773228931107,17
+Winter,Suisun,2011,Calanoids,1.652861446666667,18
+Winter,Suisun,2011,Cladocerans,0.019775169504068216,18
+Winter,Suisun,2011,Cyclopoids,0.7501608622222223,18
+Winter,Suisun,2011,Mysids,0.46547611135867967,19
+Winter,Suisun,2012,Calanoids,1.704773997222222,18
+Winter,Suisun,2012,Cladocerans,0.0256913621747271,18
+Winter,Suisun,2012,Cyclopoids,1.2292379772222222,18
+Winter,Suisun,2012,Mysids,0.679320210679473,18
+Winter,Suisun,2013,Calanoids,0.9246963472222223,18
+Winter,Suisun,2013,Cladocerans,0.010401696685291522,18
+Winter,Suisun,2013,Cyclopoids,1.8371215155555556,18
+Winter,Suisun,2013,Mysids,1.0303789017647078,18
+Winter,Suisun,2014,Calanoids,1.6609427777777777,18
+Winter,Suisun,2014,Cladocerans,0.0018509723113165895,18
+Winter,Suisun,2014,Cyclopoids,2.149858250555556,18
+Winter,Suisun,2014,Mysids,0.1882033952406854,18
+Winter,Suisun,2015,Calanoids,1.1817399005555556,18
+Winter,Suisun,2015,Cladocerans,0.02568807722183214,18
+Winter,Suisun,2015,Cyclopoids,1.640896913888889,18
+Winter,Suisun,2015,Mysids,0.16608263174799992,19
+Winter,Suisun,2016,Calanoids,1.8964524338888888,18
+Winter,Suisun,2016,Cladocerans,0.046946711497751335,18
+Winter,Suisun,2016,Cyclopoids,1.3961941094444446,18
+Winter,Suisun,2016,Mysids,0.4043519054098857,16
+Winter,Suisun,2017,Calanoids,1.201264053888889,18
+Winter,Suisun,2017,Cladocerans,0.30579614681922057,18
+Winter,Suisun,2017,Cyclopoids,1.4275787444444445,18
+Winter,Suisun,2017,Mysids,0.5091052572889923,16
+Winter,Suisun,2018,Calanoids,1.0673261805555556,18
+Winter,Suisun,2018,Cladocerans,0.010692793542441986,18
+Winter,Suisun,2018,Cyclopoids,2.6221565794444444,18
+Winter,Suisun,2018,Mysids,0.40759182673407596,17
+Winter,Suisun,2019,Calanoids,1.0809900311111111,18
+Winter,Suisun,2019,Cladocerans,0.6095816604379989,18
+Winter,Suisun,2019,Cyclopoids,2.1900033983333334,18
+Winter,Suisun,2019,Mysids,0.11056847179439182,14
+Winter,Suisun,2020,Calanoids,1.6240530566666667,18
+Winter,Suisun,2020,Cladocerans,0.023337204948307735,18
+Winter,Suisun,2020,Cyclopoids,1.8043592644444446,18
+Winter,Suisun,2020,Mysids,0.6760930243859087,18
+Winter,Suisun,2022,Calanoids,1.5749927166666666,18
+Winter,Suisun,2022,Cladocerans,0.015805798096935345,18
+Winter,Suisun,2022,Cyclopoids,1.566583686111111,18
+Winter,Suisun,2022,Mysids,1.0915494825875534,18
+Winter,Suisun,2023,Calanoids,2.9959016928973385,18
+Winter,Suisun,2023,Cladocerans,0.24160118533593128,18
+Winter,Suisun,2023,Cyclopoids,0.438573219058378,18
+Winter,Suisun,2023,Mysids,0.8215988765656917,19
+Winter,Suisun,2024,Calanoids,2.056626223565989,18
+Winter,Suisun,2024,Cladocerans,0.03017551056097434,18
+Winter,Suisun,2024,Cyclopoids,1.2626610437627268,18
+Winter,Suisun,2024,Mysids,0.2508107983492845,20
+Winter,Suisun,2025,Calanoids,1.3677291100418134,6
+Winter,Suisun,2025,Cladocerans,2.119268442602076e-4,6
+Winter,Suisun,2025,Cyclopoids,1.5424646369217867,6
+Winter,Suisun,2025,Mysids,0.6589657321176469,6

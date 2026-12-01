@@ -1,0 +1,114 @@
+---
+title: "Spring Report (March – May)"
+subtitle: "Snowmelt outflow, floodplain recruitment, and larval smelt dynamics (1966–present)"
+---
+
+```{r setup}
+source("_common.R")
+CURRENT_SEASON <- "Spring"
+```
+
+::: {.callout-tip title="Spring Ecological Synthesis"}
+```{r highlights}
+#| results: asis
+for (b in build_seasonal_highlights(INDICATOR_SUM, WATER_YEARS, CURRENT_SEASON, CONFIG)) {
+  cat("- ", b, "\n", sep = "")
+}
+```
+:::
+
+## Hydrology: Outflow & X2 {#spring-hydro}
+
+```{r}
+#| child: _templates/_hydro_panel.qmd
+```
+
+## Surface Salinity {#spring-salinity}
+
+```{r}
+CURRENT_IND <- "salinity"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Water Clarity (Secchi Depth) {#spring-secchi}
+
+```{r}
+CURRENT_IND <- "secchi"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Water Temperature {#spring-temp}
+
+```{r}
+CURRENT_IND <- "temp"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Chlorophyll-*a* {#spring-chla}
+
+```{r}
+CURRENT_IND <- "chla"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Zooplankton Biomass {#spring-zoop}
+
+```{r}
+#| child: _templates/_zoop_regional.qmd
+```
+
+## Fishes by Ecological Guild {#spring-fish}
+
+### Pelagic Smelts — 20-mm Survey
+
+#### Post-Larval Delta Smelt
+```{r}
+CURRENT_IND <- "tmm_dsm"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+#### Post-Larval Longfin Smelt
+```{r}
+CURRENT_IND <- "tmm_lfs"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+### Floodplain Fishes — Yolo Bypass
+
+#### Juvenile Sacramento Splittail
+```{r}
+CURRENT_IND <- "ybfmp_splittail"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+### Salmonids — Migration & Escapement
+
+#### Adult Spring-Run Chinook Salmon (GrandTab)
+```{r}
+CURRENT_IND <- "grandtab_spring"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+#### Juvenile Winter-Run Chinook Salmon (Chipps Island Trawl)
+```{r}
+CURRENT_IND <- "djfmp_winter_chinook"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```

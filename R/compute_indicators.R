@@ -1,0 +1,321 @@
+# R/compute_indicators.R
+# Aggregates all fetched streams into standardized seasonal indicator tables,
+# computes dual Long-Term + Recent-Era (15-year / post-POD) statistics,
+# empirical percentiles, non-parametric 10-year trend directions, and runs QA assertions.
+
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(tidyr)
+  library(readr)
+  library(lubridate)
+  library(jsonlite)
+})
+
+#' Compute Non-Parametric 10-Year Trend Direction (Theil-Sen / Kendall Tau)
+compute_trend_10yr <- function(years, values, min_pts = 5L) {
+  df <- dplyr::tibble(x = as.numeric(years), y = as.numeric(values)) %>%
+    dplyr::filter(!is.na(x), !is.na(y)) %>%
+    dplyr::arrange(x)
+  if (nrow(df) < min_pts) return(list(slope = NA_real_, direction = "Insufficient data"))
+
+  max_y <- max(df$x)
+  sub <- df %>% dplyr::filter(x >= (max_y - 9))
+  if (nrow(sub) < min_pts) sub <- utils::tail(df, min_pts)
+
+  # All pairwise slopes (Theil-Sen median slope)
+  n <- nrow(sub)
+  slopes <- c()
+  concord <- 0
+  discord <- 0
+  for (i in seq_len(n - 1L)) {
+    for (j in (i + 1L):n) {
+      dx <- sub$x[j] - sub$x[i]
+      dy <- sub$y[j] - sub$y[i]
+      if (dx > 0) {
+        slopes <- c(slopes, dy / dx)
+        if (dy > 0) concord <- concord + 1 else if (dy < 0) discord <- discord + 1
+      }
+    }
+  }
+  sen_slope <- stats::median(slopes, na.rm = TRUE)
+  denom <- concord + discord
+  tau <- if (denom > 0) (concord - discord) / denom else 0
+
+  # Classify direction conservatively using Kendall's tau magnitude
+  dir_lbl <- dplyr::case_when(
+    is.na(tau)  ~ "Insufficient data",
+    tau >= 0.30 ~ "Increasing",
+    tau <= -0.30 ~ "Decreasing",
+    TRUE ~ "Stable"
+  )
+  list(slope = sen_slope, direction = dir_lbl)
+}
+
+#' Build All Standardized Indicator Tables & Run Automated QA/QC
+#'
+#' @param wy_res Output of fetch_water_year_indices()
+#' @param dayflow_res Output of fetch_dayflow()
+#' @param wq_res Output of fetch_water_quality()
+#' @param zoop_res Output of fetch_zooplankton()
+#' @param fish_res Output of fetch_fish_all()
+#' @param sacpass_res Output of fetch_sacpass()
+#' @param veg_res Output of fetch_aquatic_veg()
+#' @param config Parsed config/indicators.yml list
+#' @param out_dir Directory to write lightweight processed CSV/JSON outputs
+compute_all_indicators <- function(wy_res, dayflow_res, wq_res, zoop_res,
+                                   fish_res, sacpass_res, veg_res,
+                                   config, out_dir = "data/processed") {
+  dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+
+  wy_df <- wy_res$data
+  sac_wy <- wy_df %>%
+    dplyr::filter(valley == "Sacramento Valley") %>%
+    dplyr::select(year = water_year, wy_index = index, wy_type) %>%
+    dplyr::distinct(year, .keep_all = TRUE)
+
+  # 1. Hydrology: Net Delta Outflow (1,000 cfs) & X2 (km)
+  df_seas <- dayflow_res$data %>%
+    dplyr::bind_cols(assign_season_year(.$date))
+
+  outflow_ind <- df_seas %>%
+    dplyr::filter(!is.na(out_cfs)) %>%
+    dplyr::group_by(season = as.character(season), year = season_year) %>%
+    dplyr::summarise(
+      value = mean(out_cfs, na.rm = TRUE) / 1000.0,
+      sd    = stats::sd(out_cfs / 1000.0, na.rm = TRUE),
+      q25   = stats::quantile(out_cfs / 1000.0, 0.25, na.rm = TRUE, names = FALSE),
+      q75   = stats::quantile(out_cfs / 1000.0, 0.75, na.rm = TRUE, names = FALSE),
+      n     = dplyr::n(),
+      .groups = "drop"
+    ) %>%
+    dplyr::mutate(indicator_id = "outflow", region = "Estuary-wide")
+
+  x2_ind <- df_seas %>%
+    dplyr::filter(!is.na(x2_km)) %>%
+    dplyr::group_by(season = as.character(season), year = season_year) %>%
+    dplyr::summarise(
+      value = mean(x2_km, na.rm = TRUE),
+      sd    = stats::sd(x2_km, na.rm = TRUE),
+      q25   = stats::quantile(x2_km, 0.25, na.rm = TRUE, names = FALSE),
+      q75   = stats::quantile(x2_km, 0.75, na.rm = TRUE, names = FALSE),
+      n     = dplyr::n(),
+      .groups = "drop"
+    ) %>%
+    dplyr::mutate(indicator_id = "x2", region = "Estuary-wide")
+
+  # 2. Water Quality (Regional: secchi, temp, chla, salinity)
+  wq_ind <- wq_res$data %>%
+    dplyr::filter(indicator_id %in% c("secchi", "temp", "chla", "salinity"),
+                  season_year >= 1975L) %>%
+    dplyr::group_by(indicator_id, season = as.character(season), region = as.character(region), year = season_year) %>%
+    dplyr::summarise(
+      value = mean(value, na.rm = TRUE),
+      sd    = stats::sd(value, na.rm = TRUE),
+      q25   = stats::quantile(value, 0.25, na.rm = TRUE, names = FALSE),
+      q75   = stats::quantile(value, 0.75, na.rm = TRUE, names = FALSE),
+      n     = dplyr::n(),
+      .groups = "drop"
+    )
+
+  # 3. Microcystis (Summer Delta severity proportions + composite high-bloom index)
+  mvi_raw <- wq_res$data %>%
+    dplyr::filter(indicator_id == "mvi", as.character(season) == "Summer",
+                  as.character(region) == "Delta", season_year >= 2007L) %>%
+    dplyr::mutate(sev_num = as.integer(round(value))) %>%
+    dplyr::filter(sev_num %in% 1:5)
+
+  mvi_detail <- mvi_raw %>%
+    dplyr::group_by(year = season_year) %>%
+    dplyr::mutate(n_total = dplyr::n()) %>%
+    dplyr::group_by(year, n_total, sev_num) %>%
+    dplyr::summarise(n_sev = dplyr::n(), .groups = "drop") %>%
+    dplyr::mutate(
+      severity = factor(dplyr::case_when(
+        sev_num == 1L ~ "Absent",
+        sev_num == 2L ~ "Low",
+        sev_num == 3L ~ "Medium",
+        sev_num == 4L ~ "High",
+        sev_num == 5L ~ "Very High"
+      ), levels = c("Very High", "High", "Medium", "Low", "Absent")),
+      frequency = n_sev / n_total
+    )
+
+  # Composite indicator for scorecard: fraction of Summer Delta observations with Microcystis present (MVI >= 2)
+  mvi_ind <- mvi_detail %>%
+    dplyr::group_by(year, n = n_total) %>%
+    dplyr::summarise(value = sum(frequency[severity != "Absent"], na.rm = TRUE) * 100, .groups = "drop") %>%
+    dplyr::mutate(indicator_id = "microcystis", season = "Summer", region = "Delta",
+                  sd = NA_real_, q25 = NA_real_, q75 = NA_real_)
+
+  # 4. Zooplankton (Regional stacked taxon detail + total biomass summary)
+  zoop_detail <- zoop_res$data %>%
+    dplyr::group_by(season = as.character(season), region = as.character(region),
+                    year = season_year, taxon_group) %>%
+    dplyr::summarise(bpue_mg = mean(bpue_mg, na.rm = TRUE), n = dplyr::n(), .groups = "drop")
+
+  zoop_ind <- zoop_detail %>%
+    dplyr::group_by(season, region, year) %>%
+    dplyr::summarise(value = sum(bpue_mg, na.rm = TRUE), n = max(n, na.rm = TRUE), .groups = "drop") %>%
+    dplyr::mutate(indicator_id = "zoop_total", sd = NA_real_, q25 = NA_real_, q75 = NA_real_)
+
+  # 5. Aquatic Vegetation (Detail SAV/FAV + total % wetted area)
+  veg_detail <- veg_res$data
+  veg_ind <- veg_detail %>%
+    dplyr::group_by(year) %>%
+    dplyr::summarise(value = sum(value, na.rm = TRUE), .groups = "drop") %>%
+    dplyr::mutate(indicator_id = "aquatic_veg", season = "Summer", region = "Delta",
+                  sd = NA_real_, q25 = NA_real_, q75 = NA_real_, n = NA_integer_)
+
+  # 6. Fishes & Salmonids
+  fish_salmon <- dplyr::bind_rows(fish_res$data, sacpass_res$data) %>%
+    dplyr::mutate(q25 = NA_real_, q75 = NA_real_)
+
+  # Combine all scalar indicators
+  all_ind <- dplyr::bind_rows(
+    outflow_ind, x2_ind, wq_ind, mvi_ind, zoop_ind, veg_ind, fish_salmon
+  )
+
+  # Auto-detect report year (or use config override)
+  report_year <- detect_report_year(all_ind$year, override = config$settings$report_year)
+
+  # Truncate to report_year & attach Water Year classification + units/metadata
+  units_map <- vapply(config$indicators, function(x) as.character(x$units %||% ""), character(1))
+  status_map <- vapply(config$indicators, function(x) as.character(x$survey_status %||% "active"), character(1))
+
+  all_ind <- all_ind %>%
+    dplyr::filter(!is.na(year), year <= report_year, !is.na(value)) %>%
+    dplyr::left_join(sac_wy, by = "year") %>%
+    dplyr::mutate(
+      units = unname(units_map[indicator_id]),
+      survey_status = unname(status_map[indicator_id])
+    ) %>%
+    dplyr::arrange(indicator_id, season, region, year)
+
+  # Compute per-series summary table (Dual Long-Term + Recent 15-Year Baselines, Percentiles, 10-Yr Trend)
+  recent_win <- as.integer(config$settings$recent_window_years %||% 15L)
+
+  summary_tbl <- all_ind %>%
+    dplyr::group_by(indicator_id, season, region, units, survey_status) %>%
+    dplyr::group_modify(function(df, keys) {
+      df <- dplyr::arrange(df, year)
+      max_yr <- max(df$year)
+      min_yr <- min(df$year)
+      latest_val <- df$value[df$year == max_yr][1]
+
+      lt_mean   <- mean(df$value, na.rm = TRUE)
+      lt_median <- stats::median(df$value, na.rm = TRUE)
+      lt_sd     <- stats::sd(df$value, na.rm = TRUE)
+
+      rec_df <- dplyr::filter(df, year >= (max_yr - recent_win + 1L))
+      rec_mean   <- mean(rec_df$value, na.rm = TRUE)
+      rec_median <- stats::median(rec_df$value, na.rm = TRUE)
+
+      # Empirical percentile (0-100)
+      pct_rank <- round(mean(df$value <= latest_val, na.rm = TRUE) * 100, 1)
+      rec_pct_diff <- if (!is.na(rec_mean) && rec_mean != 0) ((latest_val - rec_mean) / abs(rec_mean)) * 100 else NA_real_
+
+      recent_status <- dplyr::case_when(
+        keys$survey_status == "discontinued" ~ "Discontinued",
+        is.na(rec_pct_diff) ~ "No recent baseline",
+        rec_pct_diff >= 15  ~ "Above Recent Norm",
+        rec_pct_diff <= -15 ~ "Below Recent Norm",
+        TRUE                ~ "Near Recent Norm"
+      )
+
+      tr <- compute_trend_10yr(df$year, df$value)
+
+      dplyr::tibble(
+        start_year       = as.integer(min_yr),
+        latest_year      = as.integer(max_yr),
+        n_years          = nrow(df),
+        latest_value     = latest_val,
+        lt_mean          = lt_mean,
+        lt_median        = lt_median,
+        lt_sd            = lt_sd,
+        recent_mean      = rec_mean,
+        recent_median    = rec_median,
+        hist_percentile  = pct_rank,
+        recent_pct_diff  = round(rec_pct_diff, 1),
+        recent_status    = recent_status,
+        trend_10yr_slope = tr$slope,
+        trend_direction  = tr$direction,
+        is_current       = (max_yr >= report_year)
+      )
+    }) %>%
+    dplyr::ungroup()
+
+  # Run Automated QA/QC Assertions
+  validate_indicators(all_ind, summary_tbl)
+
+  # Combine Provenance Table
+  provenance_df <- dplyr::bind_rows(
+    wy_res$provenance,
+    dayflow_res$provenance,
+    wq_res$provenance,
+    zoop_res$provenance,
+    fish_res$provenance,
+    sacpass_res$provenance,
+    veg_res$provenance
+  )
+
+  # Write lightweight tidy artifacts for Quarto & 1-click user CSV downloads
+  readr::write_csv(all_ind,       file.path(out_dir, "indicators_all.csv"))
+  readr::write_csv(summary_tbl,   file.path(out_dir, "indicator_summary.csv"))
+  readr::write_csv(wy_df,         file.path(out_dir, "water_years.csv"))
+  readr::write_csv(zoop_detail,   file.path(out_dir, "zooplankton_detail.csv"))
+  readr::write_csv(mvi_detail,    file.path(out_dir, "microcystis_detail.csv"))
+  readr::write_csv(veg_detail,    file.path(out_dir, "aquatic_veg_detail.csv"))
+  jsonlite::write_json(
+    list(
+      report_year = report_year,
+      generated_at = format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"),
+      streams = provenance_df
+    ),
+    path = file.path(out_dir, "provenance.json"),
+    pretty = TRUE, auto_unbox = TRUE
+  )
+
+  list(
+    report_year    = report_year,
+    indicators_all = all_ind,
+    summary        = summary_tbl,
+    water_years    = wy_df,
+    zoop_detail    = zoop_detail,
+    mvi_detail     = mvi_detail,
+    veg_detail     = veg_detail,
+    provenance     = provenance_df
+  )
+}
+
+#' Automated QA/QC Assertions on Processed Indicator Data
+validate_indicators <- function(all_ind, summary_tbl) {
+  # 1. No duplicate primary keys
+  dups <- all_ind %>%
+    dplyr::count(indicator_id, season, region, year) %>%
+    dplyr::filter(n > 1L)
+  if (nrow(dups) > 0L) {
+    stop("QA FAILED: Duplicate (indicator_id, season, region, year) rows detected: ",
+         paste(unique(dups$indicator_id), collapse = ", "))
+  }
+
+  # 2. Core required indicators present
+  required_ids <- c("outflow", "secchi", "temp", "chla", "salinity", "zoop_total",
+                    "fmwt_dsm", "stn_dsm", "tmm_dsm", "djfmp_winter_chinook")
+  missing_ids <- setdiff(required_ids, unique(all_ind$indicator_id))
+  if (length(missing_ids) > 0L) {
+    stop("QA FAILED: Missing core indicators: ", paste(missing_ids, collapse = ", "))
+  }
+
+  # 3. Physical sanity checks
+  bad_sal <- all_ind %>% dplyr::filter(indicator_id == "salinity", value < 0 | value > 40)
+  if (nrow(bad_sal) > 0L) {
+    warning("QA NOTE: Salinity values outside [0, 40] PSU detected (", nrow(bad_sal), " rows).")
+  }
+
+  message("QA PASSED: ", nrow(all_ind), " seasonal indicator records across ",
+          dplyr::n_distinct(all_ind$indicator_id), " indicators (",
+          nrow(summary_tbl), " series).")
+  invisible(TRUE)
+}
+
+`%||%` <- function(a, b) if (!is.null(a)) a else b

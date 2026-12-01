@@ -1,0 +1,34 @@
+```{r}
+#| results: asis
+emit_html(render_context_card("outflow"))
+emit_html(render_baseline_legend(include_iqr = TRUE))
+```
+
+::: {.grid}
+::: {.g-col-12 .g-col-lg-6}
+```{r}
+d_fl <- INDICATORS_ALL %>% dplyr::filter(indicator_id == "outflow", season == CURRENT_SEASON)
+s_fl <- INDICATOR_SUM  %>% dplyr::filter(indicator_id == "outflow", season == CURRENT_SEASON)
+plot_env_timeseries(d_fl, s_fl, title = paste(CURRENT_SEASON, "Net Delta Outflow"),
+                    y_label = "Outflow (1,000 cfs)", start_year = 1966L, report_year = REPORT_YEAR,
+                    width_svg = 5.6, height_svg = 3.5)
+```
+<div class="caption-box">`r generate_rich_caption(s_fl, paste(CURRENT_SEASON, "net Delta outflow"))`</div>
+:::
+
+::: {.g-col-12 .g-col-lg-6}
+```{r}
+d_x2 <- INDICATORS_ALL %>% dplyr::filter(indicator_id == "x2", season == CURRENT_SEASON)
+s_x2 <- INDICATOR_SUM  %>% dplyr::filter(indicator_id == "x2", season == CURRENT_SEASON)
+plot_env_timeseries(d_x2, s_x2, title = paste(CURRENT_SEASON, "X2 Salinity Position"),
+                    y_label = "X2 (km from Golden Gate)", start_year = 1966L, report_year = REPORT_YEAR,
+                    width_svg = 5.6, height_svg = 3.5)
+```
+<div class="caption-box">`r generate_rich_caption(s_x2, paste(CURRENT_SEASON, "X2 position"))`</div>
+:::
+:::
+
+```{r}
+#| results: asis
+emit_html(render_citation_drawer("outflow", CURRENT_SEASON))
+```

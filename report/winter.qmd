@@ -1,0 +1,143 @@
+---
+title: "Winter Report (December – February)"
+subtitle: "Winter storm runoff, spawning smelts, and juvenile Winter-Run Chinook outmigration (1966–present)"
+---
+
+```{r setup}
+source("_common.R")
+CURRENT_SEASON <- "Winter"
+```
+
+::: {.callout-note appearance="minimal"}
+**Winter Year Convention:** Winter of year *Y* encompasses **December of year *Y − 1*** together with **January and February of year *Y*** across all hydrological, water quality, zooplankton, and fish indicators.
+:::
+
+::: {.callout-tip title="Winter Ecological Synthesis"}
+```{r highlights}
+#| results: asis
+for (b in build_seasonal_highlights(INDICATOR_SUM, WATER_YEARS, CURRENT_SEASON, CONFIG)) {
+  cat("- ", b, "\n", sep = "")
+}
+```
+:::
+
+## Hydrology: Outflow & X2 {#winter-hydro}
+
+```{r}
+#| child: _templates/_hydro_panel.qmd
+```
+
+## Surface Salinity {#winter-salinity}
+
+```{r}
+CURRENT_IND <- "salinity"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Water Clarity (Secchi Depth) {#winter-secchi}
+
+```{r}
+CURRENT_IND <- "secchi"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Water Temperature {#winter-temp}
+
+```{r}
+CURRENT_IND <- "temp"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Chlorophyll-*a* {#winter-chla}
+
+```{r}
+CURRENT_IND <- "chla"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Zooplankton Biomass {#winter-zoop}
+
+```{r}
+#| child: _templates/_zoop_regional.qmd
+```
+
+## Fishes by Ecological Guild {#winter-fish}
+
+### Pelagic Smelts — Survey Transition (SKT → USFWS EDSM)
+
+::: {.callout-important title="Adult Delta Smelt Survey Transition"}
+CDFW officially **discontinued the Spring Kodiak Trawl (SKT)** after the 2023 season. Ongoing winter–spring monitoring of adult Delta Smelt now relies on the **USFWS Enhanced Delta Smelt Monitoring (EDSM)** program (EDI `edi.415` / `deltafish` `edi.1075`). Both series are tracked here to preserve multi-decade historical continuity.
+:::
+
+```{r check-edsm}
+has_edsm <- any(INDICATORS_ALL$indicator_id == "edsm_dsm" & INDICATORS_ALL$season == "Winter")
+```
+
+#### Winter Delta Smelt — USFWS EDSM (Active, 2017–Present)
+```{r edsm-block}
+#| results: asis
+emit_html(render_context_card("edsm_dsm"))
+if (!has_edsm) {
+  cat("\n::: {.callout-note}\nRun the pipeline in live EDI mode (`Rscript scripts/run_pipeline.R --mode=live`) to populate the USFWS EDSM (`edi.415` / `deltafish` `edi.1075`) winter Delta Smelt time series.\n:::\n")
+}
+```
+```{r edsm-plot}
+if (has_edsm) {
+  d_edsm <- dplyr::filter(INDICATORS_ALL, indicator_id == "edsm_dsm", season == "Winter")
+  s_edsm <- dplyr::filter(INDICATOR_SUM,  indicator_id == "edsm_dsm", season == "Winter")
+  plot_fish_bar(d_edsm, s_edsm, y_label = CONFIG$indicators$edsm_dsm$units,
+                view = "recent", report_year = REPORT_YEAR, recent_start = 2017L, show_regime_markers = FALSE)
+}
+```
+
+#### Adult Delta Smelt — Spring Kodiak Trawl (Legacy, 2004–2023)
+```{r}
+CURRENT_IND <- "skt_dsm"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+#### Adult Longfin Smelt (San Francisco Bay Study)
+```{r}
+CURRENT_IND <- "baystudy_lfs_winter"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+### Salmonids — Upper River & Delta Outmigration
+
+#### Juvenile Winter-Run Chinook Passage (Red Bluff Diversion Dam)
+```{r}
+CURRENT_IND <- "redbluff_winter_chinook"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+#### Juvenile Winter-Run Chinook Index (Chipps Island Trawl)
+```{r}
+CURRENT_IND <- "djfmp_winter_chinook"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+### Benthic Fishes
+
+#### Juvenile White Sturgeon Year-Class Index (Bay Study Otter Trawl)
+```{r}
+CURRENT_IND <- "baystudy_wst_yci"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```

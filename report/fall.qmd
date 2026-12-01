@@ -1,0 +1,120 @@
+---
+title: "Fall Report (September – November)"
+subtitle: "Pelagic fish recruitment indices, Fall-Run Chinook returns, and salinity management (1966–present)"
+---
+
+```{r setup}
+source("_common.R")
+CURRENT_SEASON <- "Fall"
+```
+
+::: {.callout-tip title="Fall Ecological Synthesis"}
+```{r highlights}
+#| results: asis
+for (b in build_seasonal_highlights(INDICATOR_SUM, WATER_YEARS, CURRENT_SEASON, CONFIG)) {
+  cat("- ", b, "\n", sep = "")
+}
+```
+:::
+
+## Hydrology: Outflow & X2 {#fall-hydro}
+
+```{r}
+#| child: _templates/_hydro_panel.qmd
+```
+
+## Surface Salinity {#fall-salinity}
+
+```{r}
+CURRENT_IND <- "salinity"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Water Clarity (Secchi Depth) {#fall-secchi}
+
+```{r}
+CURRENT_IND <- "secchi"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Water Temperature {#fall-temp}
+
+```{r}
+CURRENT_IND <- "temp"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Chlorophyll-*a* {#fall-chla}
+
+```{r}
+CURRENT_IND <- "chla"
+```
+```{r}
+#| child: _templates/_env_regional.qmd
+```
+
+## Zooplankton Biomass {#fall-zoop}
+
+```{r}
+#| child: _templates/_zoop_regional.qmd
+```
+
+## Fishes by Ecological Guild {#fall-fish}
+
+### Pelagic Fishes — Fall Midwater Trawl (FMWT)
+
+#### Delta Smelt
+```{r}
+CURRENT_IND <- "fmwt_dsm"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+#### Longfin Smelt
+```{r}
+CURRENT_IND <- "fmwt_lfs"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+#### Age-0 Striped Bass
+```{r}
+CURRENT_IND <- "fmwt_sb0"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+#### American Shad
+```{r}
+CURRENT_IND <- "fmwt_ashad"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+### Salmonids & Benthic Fishes
+
+#### Adult Fall-Run Chinook Salmon (GrandTab)
+```{r}
+CURRENT_IND <- "grandtab_fall"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
+
+#### Adult White Sturgeon (CDFW Trammel Net — Legacy / Reorganized)
+```{r}
+CURRENT_IND <- "sturgeon_adult"
+```
+```{r}
+#| child: _templates/_fish_guild.qmd
+```
