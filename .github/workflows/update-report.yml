@@ -14,6 +14,11 @@ on:
         options:
           - live
           - offline
+      allow_fallback:
+        description: "Allow cached fallback if a live upstream source is temporarily unavailable"
+        required: false
+        default: false
+        type: boolean
       deploy_mode:
         description: "Publish mode (pull_request for SMT review, or direct gh-pages)"
         required: true
@@ -35,6 +40,7 @@ jobs:
     env:
       EDI_API_KEY: ${{ secrets.EDI_API_KEY }}
       IEP_DATA_MODE: ${{ github.event.inputs.data_mode || 'live' }}
+      IEP_ALLOW_FALLBACK: ${{ inputs.allow_fallback == true && 'true' || 'false' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -45,29 +51,51 @@ jobs:
           r-version: "4.5.1"
           use-public-rspm: true
 
-      - name: Install system libraries for spatial/xml/curl packages
+      - name: Install system libraries for spatial/xml/curl/sqlite packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev
+          sudo apt-get install -y \
+            libcurl4-openssl-dev \
+            libssl-dev \
+            libxml2-dev \
+            libfontconfig1-dev \
+            libharfbuzz-dev \
+            libfribidi-dev \
+            libudunits2-dev \
+            libgdal-dev \
+            libgeos-dev \
+            libproj-dev \
+            libsqlite3-dev
 
-      - name: Install R dependencies (CRAN + IEP r-universe)
+      - name: Install R dependencies (RSPM binaries + IEP GitHub packages)
+        env:
+          GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
         run: |
           Rscript -e '
-            options(repos = c(
-              ropensci = "https://ropensci.r-universe.dev",
-              iep      = "https://interagencyecologicalprogram.r-universe.dev",
-              dsc      = "https://delta-stewardship-council.r-universe.dev",
-              CRAN     = "https://cloud.r-project.org"
-            ))
-            pkgs <- c(
+            if (!requireNamespace("pak", quietly = TRUE)) {
+              install.packages("pak")
+            }
+
+            core_pkgs <- c(
               "dplyr", "tidyr", "readr", "lubridate", "stringr", "purrr",
-              "ggplot2", "scales", "yaml", "jsonlite", "xml2", "httr2",
+              "ggplot2", "scales", "yaml", "jsonlite", "xml2", "httr", "rvest",
               "knitr", "rmarkdown", "htmltools", "targets",
-              "ggiraph", "reactable", "leaflet",
-              "EDIutils", "deltafish", "zooper", "discretewq"
+              "ggiraph", "reactable", "leaflet", "EDIutils"
             )
-            missing <- setdiff(pkgs, rownames(installed.packages()))
-            if (length(missing) > 0) install.packages(missing)
+            iep_github_pkgs <- c(
+              "Delta-Stewardship-Council/deltafish",
+              "InteragencyEcologicalProgram/zooper",
+              "InteragencyEcologicalProgram/discretewq"
+            )
+
+            pak::pkg_install(core_pkgs, ask = FALSE)
+            pak::pkg_install(iep_github_pkgs, ask = FALSE)
+
+            missing <- core_pkgs[!vapply(core_pkgs, requireNamespace, logical(1), quietly = TRUE)]
+            if (length(missing) > 0L) {
+              stop("Failed to install required R packages: ", paste(missing, collapse = ", "), call. = FALSE)
+            }
+            message("All required R packages verified successfully.")
           '
 
       - name: Setup Quarto
@@ -76,7 +104,12 @@ jobs:
           version: "1.6.42"
 
       - name: Run automated data pipeline & render Quarto report
-        run: Rscript scripts/run_pipeline.R --mode=${{ env.IEP_DATA_MODE }}
+        run: |
+          FALLBACK_FLAG=""
+          if [ "${IEP_ALLOW_FALLBACK}" = "true" ]; then
+            FALLBACK_FLAG="--allow-fallback"
+          fi
+          Rscript scripts/run_pipeline.R --mode=${IEP_DATA_MODE} ${FALLBACK_FLAG}
 
       - name: Open Pull Request for IEP SMT Review
         if: ${{ (github.event.inputs.deploy_mode || 'pull_request') == 'pull_request' }}
