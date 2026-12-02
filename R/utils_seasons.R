@@ -124,16 +124,18 @@ make_provenance_row <- function(stream_id, title, source_type, package_id = NA_c
                                 doi = NA_character_, url = NA_character_,
                                 source_mode = "live", max_year = NA_integer_,
                                 notes = NA_character_) {
+  as_chr1 <- function(x) if (is.null(x) || length(x) == 0L) NA_character_ else as.character(x[1])
+  as_int1 <- function(x) if (is.null(x) || length(x) == 0L) NA_integer_ else as.integer(x[1])
   dplyr::tibble(
-    stream_id   = as.character(stream_id),
-    title       = as.character(title),
-    source_type = as.character(source_type),
-    package_id  = as.character(package_id),
-    doi         = as.character(doi),
-    url         = as.character(url),
-    source_mode = as.character(source_mode),
+    stream_id   = as_chr1(stream_id),
+    title       = as_chr1(title),
+    source_type = as_chr1(source_type),
+    package_id  = as_chr1(package_id),
+    doi         = as_chr1(doi),
+    url         = as_chr1(url),
+    source_mode = as_chr1(source_mode),
     fetched_at  = format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC"),
-    max_year    = as.integer(max_year),
-    notes       = as.character(notes)
+    max_year    = as_int1(max_year),
+    notes       = as_chr1(notes)
   )
 }

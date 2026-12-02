@@ -208,9 +208,9 @@ fetch_aquatic_veg <- function(mode = c("live", "offline"),
     title       = "UC Davis CSTARS / CDFW Delta Hyperspectral Aquatic Vegetation Coverage (SAV & FAV)",
     source_type = "EDI / CSTARS",
     url         = "https://portal.edirepository.org/",
-    source_mode = "cached_fallback",
+    source_mode = "static_published",
     max_year    = max(veg_long$year, na.rm = TRUE),
-    notes       = paste("Loaded from", fallback_csv, "(North & Central Delta common footprint; no flights 2009-2013)")
+    notes       = paste("Periodic published hyperspectral release:", fallback_csv, "(North & Central Delta common footprint; no flights 2009-2013)")
   )
 
   list(data = veg_long, provenance = prov)

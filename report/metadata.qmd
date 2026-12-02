@@ -14,13 +14,13 @@ Long-term ecological surveys have been a core function of the **Interagency Ecol
 
 - **Report Year:** `r REPORT_YEAR`
 - **Last Automated Build:** `r PROVENANCE_JSON$generated_at`
-- **Architecture:** Declarative `{targets}` R pipeline anchored on the **Environmental Data Initiative (EDI)** (`deltafish`/`LTMRdata`, `zooper`, `discretewq`, plus direct survey EDI fallbacks), CNRA Open Data, CDEC, and CBR SacPAS, rendered with Quarto.
+- **Architecture:** Declarative `{targets}` R pipeline anchored on the **Environmental Data Initiative (EDI)** (`deltafish` `edi.1075`, `zooper` `edi.539`, EMP DWQ `edi.458`, STN MVI `edi.1413`, DJFMP `edi.244`, YBFMP `edi.233`, and EDSM `edi.415`), CDFW FileLib (`FMWTindices.csv`), CNRA Open Data, CDEC, and CBR SacPAS, rendered with Quarto.
 
 ---
 
 ## Automated Data Provenance & EDI Citations {#provenance}
 
-The table below is generated automatically during each pipeline execution from `data/processed/provenance.json`, recording the exact EDI package revision, DOI, source mode (`live_edi` / `live_cnra` / `live_cdec` / `live_sacpas` vs. `cached_fallback`), and latest observed year for every stream.
+The table below is generated automatically during each pipeline execution from `data/processed/provenance.json`, recording the exact EDI package revision, DOI, source mode (`live_edi` / `live_cdfw` / `live_cnra` / `live_cdec` / `live_sacpas`, `static_legacy` / `static_published` for frozen/periodic series, or `cached_fallback` in offline mode), and latest observed year for every stream.
 
 ```{r provenance-table}
 prov_raw <- dplyr::as_tibble(PROVENANCE_JSON$streams)
@@ -77,8 +77,8 @@ Because major ecological regime shifts (1987 *Potamocorbula* clam invasion; ~200
 4. **Recent-Era Status:** `Above Recent Norm` (`>= +15%`), `Near Recent Norm` (`±15%`), or `Below Recent Norm` (`<= -15%`) relative to the recent 15-year mean.
 5. **10-Year Trend Direction:** Non-parametric Kendall's tau / Theil-Sen direction over the last 10 available years (`Increasing` if `tau >= 0.30`, `Decreasing` if `tau <= -0.30`, otherwise `Stable`).
 
-### 4. Fish Data Integration (`deltafish` Primary + `LTMRdata` EDI Fallback)
-Fish monitoring streams lean on **`deltafish` (`edi.1075`)**—the integrated 10-survey database built by [sbashevkin/LTMRdata](https://github.com/sbashevkin/LTMRdata). Because annual synthesis packages can lag individual survey updates on EDI, `R/fetch_fish.R` automatically inspects the EML `<temporalCoverage>` of each upstream survey package (`edi.244`, `edi.233`, `edi.535`, `edi.1413`, `edi.1951`, `edi.2143`, `edi.415`) and triggers an `LTMRdata`-aligned EDI supplement whenever newer records are available.
+### 4. Fish Data Integration (`deltafish` Primary + Direct Upstream EDI)
+Fish monitoring streams pull live from **`deltafish` (`edi.1075`)**—the integrated 10-survey database built by [sbashevkin/LTMRdata](https://github.com/sbashevkin/LTMRdata)—covering **EDSM**, **SKT** (complete 2004–2023 record), **20-mm Survey** (Delta Smelt & Longfin Smelt), **Summer Townet** auto-extension, **San Francisco Bay Study** (Summer Anchovy, Winter Longfin Smelt, and White Sturgeon YCI extension), and **DJFMP Beach Seine** (Sacramento Pikeminnow). Surveys requiring attributes outside `deltafish` pull directly from live upstream EDI/CDFW sources: **DJFMP Chipps Island** (`edi.244`, filtering unmarked Winter-Run Chinook via `MarkCode == "None"`), **YBFMP** (`edi.233`), **FMWT** (CDFW `FMWTindices.csv`), and **EDSM** fresher-date supplements (`edi.415`). Frozen/periodic series—legacy **Adult White Sturgeon Trammel Net** (reorganized 2022) and **CSTARS Hyperspectral Aquatic Vegetation**—are explicitly labeled `static_legacy` and `static_published` in the provenance table above.
 
 ### 5. Survey Transitions & Sampling Caveats
 - **Spring Kodiak Trawl (SKT) → USFWS EDSM:** CDFW discontinued SKT after 2023. The Winter chapter retains SKT (`edi.527`, 2004–2023) for historical continuity alongside ongoing **USFWS Enhanced Delta Smelt Monitoring (EDSM, `edi.415`)**.

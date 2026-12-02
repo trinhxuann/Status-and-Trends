@@ -1,8 +1,7 @@
 # R/fetch_zooplankton.R
 # Zooplankton Biomass Per Unit Effort (BPUE, mg C/m^3) connector.
-# Primary: zooper (EDI edi.539) with automatic freshness supplement from
-# IEP Zooplankton Study (EDI edi.522). Offline fallback fixes legacy bugs
-# in data_access_zoops.R and IEP_Status&Trends_Zooplankton.R.
+# Primary: zooper (EDI edi.539, EMP Micro/Meso/Macro BPUE with fixed-station core filtering).
+# Offline fallback: committed data/Zoops.RData (fixes legacy StationNZ and mmass bugs).
 
 suppressPackageStartupMessages({
   library(dplyr)

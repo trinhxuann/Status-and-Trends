@@ -224,7 +224,7 @@ edi_get_package_meta <- function(package_id) {
 
 #' Download and Read EDI Entity Matching Regex Pattern (With Revision-Keyed Cache)
 edi_read_entity_regex <- function(identifier, name_pattern, cache_dir = "data/cache",
-                                  scope = "edi", guess_max = 100000L) {
+                                  scope = "edi", guess_max = 100000L, col_select = NULL) {
   edi_authenticate()
   pkg_id <- edi_latest_revision(identifier, scope = scope)
   if (is.na(pkg_id)) stop("Could not resolve newest EDI revision for ", scope, ".", identifier, call. = FALSE)
@@ -249,6 +249,11 @@ edi_read_entity_regex <- function(identifier, name_pattern, cache_dir = "data/ca
     http_download_file(ent$url, destfile = cache_file, query = q)
   }
 
-  df <- readr::read_csv(cache_file, guess_max = guess_max, show_col_types = FALSE)
+  df <- if (!is.null(col_select)) {
+    readr::read_csv(cache_file, col_select = dplyr::any_of(col_select),
+                    guess_max = guess_max, show_col_types = FALSE)
+  } else {
+    readr::read_csv(cache_file, guess_max = guess_max, show_col_types = FALSE)
+  }
   list(data = df, meta = meta, entity_name = ent$entity_name)
 }
