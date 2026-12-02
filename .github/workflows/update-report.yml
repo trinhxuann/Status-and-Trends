@@ -41,6 +41,7 @@ jobs:
       EDI_API_KEY: ${{ secrets.EDI_API_KEY }}
       IEP_DATA_MODE: ${{ github.event.inputs.data_mode || 'live' }}
       IEP_ALLOW_FALLBACK: ${{ inputs.allow_fallback == true && 'true' || 'false' }}
+      R_LIBS_USER: ~/R/library
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -51,7 +52,7 @@ jobs:
           r-version: "4.5.1"
           use-public-rspm: true
 
-      - name: Install system libraries for spatial/xml/curl/sqlite packages
+      - name: Install system libraries for xml/curl/font/sqlite packages
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -61,16 +62,21 @@ jobs:
             libfontconfig1-dev \
             libharfbuzz-dev \
             libfribidi-dev \
-            libudunits2-dev \
-            libgdal-dev \
-            libgeos-dev \
-            libproj-dev \
             libsqlite3-dev
+
+      - name: Cache R package library
+        uses: actions/cache@v4
+        with:
+          path: ~/R/library
+          key: r-libs-${{ runner.os }}-r4.5.1-${{ hashFiles('.github/workflows/update-report.yml') }}
+          restore-keys: |
+            r-libs-${{ runner.os }}-r4.5.1-
 
       - name: Install R dependencies (RSPM binaries + IEP GitHub packages)
         env:
           GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          mkdir -p ~/R/library
           Rscript -e '
             if (!requireNamespace("pak", quietly = TRUE)) {
               install.packages("pak")
@@ -82,20 +88,27 @@ jobs:
               "knitr", "rmarkdown", "htmltools", "targets",
               "ggiraph", "reactable", "leaflet", "EDIutils"
             )
-            iep_github_pkgs <- c(
-              "Delta-Stewardship-Council/deltafish",
-              "InteragencyEcologicalProgram/zooper",
-              "InteragencyEcologicalProgram/discretewq"
+            iep_github_map <- c(
+              deltafish = "Delta-Stewardship-Council/deltafish",
+              zooper    = "InteragencyEcologicalProgram/zooper"
             )
 
-            pak::pkg_install(core_pkgs, ask = FALSE)
-            pak::pkg_install(iep_github_pkgs, ask = FALSE)
-
-            missing <- core_pkgs[!vapply(core_pkgs, requireNamespace, logical(1), quietly = TRUE)]
-            if (length(missing) > 0L) {
-              stop("Failed to install required R packages: ", paste(missing, collapse = ", "), call. = FALSE)
+            missing_core <- core_pkgs[!vapply(core_pkgs, requireNamespace, logical(1), quietly = TRUE)]
+            if (length(missing_core) > 0L) {
+              pak::pkg_install(missing_core, ask = FALSE)
             }
-            message("All required R packages verified successfully.")
+
+            missing_gh <- names(iep_github_map)[!vapply(names(iep_github_map), requireNamespace, logical(1), quietly = TRUE)]
+            if (length(missing_gh) > 0L) {
+              pak::pkg_install(unname(iep_github_map[missing_gh]), ask = FALSE)
+            }
+
+            all_req <- c(core_pkgs, names(iep_github_map))
+            missing_after <- all_req[!vapply(all_req, requireNamespace, logical(1), quietly = TRUE)]
+            if (length(missing_after) > 0L) {
+              stop("Failed to install required R packages: ", paste(missing_after, collapse = ", "), call. = FALSE)
+            }
+            message("All ", length(all_req), " required R packages verified successfully.")
           '
 
       - name: Setup Quarto
@@ -118,7 +131,15 @@ jobs:
           free -h
           df -h
 
-      - name: Cache deltafish SQLite database
+      - name: Resolve latest deltafish EDI revision (edi.1075)
+        id: deltafish_rev
+        run: |
+          REV=$(curl -fsSL "https://pasta.lternet.edu/package/eml/edi/1075" | sort -n | tail -1 || true)
+          if [ -z "${REV}" ]; then REV="unknown"; fi
+          echo "Resolved edi.1075 revision: ${REV}"
+          echo "rev=${REV}" >> "${GITHUB_OUTPUT}"
+
+      - name: Cache deltafish SQLite database (keyed by EDI revision)
         uses: actions/cache@v4
         with:
           path: |
@@ -126,9 +147,9 @@ jobs:
             ~/.cache/deltafish
             ~/.local/share/R/deltafish
             ~/.local/share/deltafish
-          key: deltafish-db-${{ runner.os }}-r4.5.1-v1
+          key: deltafish-db-${{ runner.os }}-r4.5.1-edi1075-${{ steps.deltafish_rev.outputs.rev }}
           restore-keys: |
-            deltafish-db-${{ runner.os }}-
+            deltafish-db-${{ runner.os }}-r4.5.1-edi1075-
 
       - name: Run automated data pipeline & render Quarto report
         run: |

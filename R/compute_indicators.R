@@ -74,13 +74,14 @@ compute_all_indicators <- function(wy_res, dayflow_res, wq_res, zoop_res,
     dplyr::select(year = water_year, wy_index = index, wy_type) %>%
     dplyr::distinct(year, .keep_all = TRUE)
 
-  # 1. Hydrology: Net Delta Outflow (1,000 cfs) & X2 (km)
+  # 1. Hydrology: Net Delta Outflow (1,000 cfs) & X2 (km) — require all 3 months of a season
   df_seas <- dayflow_res$data %>%
     dplyr::bind_cols(assign_season_year(.$date))
 
   outflow_ind <- df_seas %>%
     dplyr::filter(!is.na(out_cfs)) %>%
     dplyr::group_by(season = as.character(season), year = season_year) %>%
+    dplyr::filter(dplyr::n_distinct(month) == 3L) %>%
     dplyr::summarise(
       value = mean(out_cfs, na.rm = TRUE) / 1000.0,
       sd    = stats::sd(out_cfs / 1000.0, na.rm = TRUE),
@@ -94,6 +95,7 @@ compute_all_indicators <- function(wy_res, dayflow_res, wq_res, zoop_res,
   x2_ind <- df_seas %>%
     dplyr::filter(!is.na(x2_km)) %>%
     dplyr::group_by(season = as.character(season), year = season_year) %>%
+    dplyr::filter(dplyr::n_distinct(month) == 3L) %>%
     dplyr::summarise(
       value = mean(x2_km, na.rm = TRUE),
       sd    = stats::sd(x2_km, na.rm = TRUE),
@@ -105,15 +107,19 @@ compute_all_indicators <- function(wy_res, dayflow_res, wq_res, zoop_res,
     dplyr::mutate(indicator_id = "x2", region = "Estuary-wide")
 
   # 2. Water Quality (Regional: secchi, temp, chla, salinity)
+  # Rename `value` -> `.raw_val` before summarise() to prevent scalar shadowing of sd/q25/q75,
+  # and require >= 2 distinct months so 1-month December-only samples cannot publish a partial Winter.
   wq_ind <- wq_res$data %>%
     dplyr::filter(indicator_id %in% c("secchi", "temp", "chla", "salinity"),
                   season_year >= 1975L) %>%
+    dplyr::rename(.raw_val = value) %>%
     dplyr::group_by(indicator_id, season = as.character(season), region = as.character(region), year = season_year) %>%
+    dplyr::filter(dplyr::n_distinct(month) >= 2L) %>%
     dplyr::summarise(
-      value = mean(value, na.rm = TRUE),
-      sd    = stats::sd(value, na.rm = TRUE),
-      q25   = stats::quantile(value, 0.25, na.rm = TRUE, names = FALSE),
-      q75   = stats::quantile(value, 0.75, na.rm = TRUE, names = FALSE),
+      value = mean(.raw_val, na.rm = TRUE),
+      sd    = stats::sd(.raw_val, na.rm = TRUE),
+      q25   = stats::quantile(.raw_val, 0.25, na.rm = TRUE, names = FALSE),
+      q75   = stats::quantile(.raw_val, 0.75, na.rm = TRUE, names = FALSE),
       n     = dplyr::n(),
       .groups = "drop"
     )
@@ -148,10 +154,11 @@ compute_all_indicators <- function(wy_res, dayflow_res, wq_res, zoop_res,
     dplyr::mutate(indicator_id = "microcystis", season = "Summer", region = "Delta",
                   sd = NA_real_, q25 = NA_real_, q75 = NA_real_)
 
-  # 4. Zooplankton (Regional stacked taxon detail + total biomass summary)
+  # 4. Zooplankton (Regional stacked taxon detail + total biomass summary; require >= 2 months per season)
   zoop_detail <- zoop_res$data %>%
-    dplyr::group_by(season = as.character(season), region = as.character(region),
-                    year = season_year, taxon_group) %>%
+    dplyr::group_by(season = as.character(season), region = as.character(region), year = season_year) %>%
+    dplyr::filter(dplyr::n_distinct(month) >= 2L) %>%
+    dplyr::group_by(season, region, year, taxon_group) %>%
     dplyr::summarise(bpue_mg = mean(bpue_mg, na.rm = TRUE), n = dplyr::n(), .groups = "drop")
 
   zoop_ind <- zoop_detail %>%

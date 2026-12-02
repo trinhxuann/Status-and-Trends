@@ -84,17 +84,12 @@ has_edsm <- any(INDICATORS_ALL$indicator_id == "edsm_dsm" & INDICATORS_ALL$seaso
 #### Winter Delta Smelt — USFWS EDSM (Active, 2017–Present)
 ```{r edsm-block}
 #| results: asis
-emit_html(render_context_card("edsm_dsm"))
-if (!has_edsm) {
-  cat("\n::: {.callout-note}\nRun the pipeline in live EDI mode (`Rscript scripts/run_pipeline.R --mode=live`) to populate the USFWS EDSM (`edi.415` / `deltafish` `edi.1075`) winter Delta Smelt time series.\n:::\n")
-}
-```
-```{r edsm-plot}
 if (has_edsm) {
-  d_edsm <- dplyr::filter(INDICATORS_ALL, indicator_id == "edsm_dsm", season == "Winter")
-  s_edsm <- dplyr::filter(INDICATOR_SUM,  indicator_id == "edsm_dsm", season == "Winter")
-  plot_fish_bar(d_edsm, s_edsm, y_label = CONFIG$indicators$edsm_dsm$units,
-                view = "recent", report_year = REPORT_YEAR, recent_start = 2017L, show_regime_markers = FALSE)
+  CURRENT_IND <- "edsm_dsm"
+  cat(knitr::knit_child("_templates/_fish_guild.qmd", quiet = TRUE), sep = "\n")
+} else {
+  emit_html(render_context_card("edsm_dsm"))
+  cat("\n::: {.callout-note}\nRun the pipeline in live EDI mode (`Rscript scripts/run_pipeline.R --mode=live`) to populate the USFWS EDSM (`edi.415` / `deltafish` `edi.1075`) winter Delta Smelt time series.\n:::\n")
 }
 ```
 

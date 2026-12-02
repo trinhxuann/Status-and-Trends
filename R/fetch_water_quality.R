@@ -78,7 +78,8 @@ harmonize_emp_dwq <- function(emp_raw, stations_df) {
     )
 
   wq_long %>%
-    dplyr::filter(!is.na(date), !is.na(value), !is.na(indicator_id)) %>%
+    dplyr::filter(!is.na(date), !is.na(value), !is.na(indicator_id),
+                  !grepl("^(NZ)?EZ", station, ignore.case = TRUE)) %>%
     dplyr::left_join(emp_stns, by = "station") %>%
     dplyr::filter(!is.na(longitude)) %>%
     dplyr::mutate(region = assign_region_lon(longitude)) %>%

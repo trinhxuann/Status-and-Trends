@@ -85,53 +85,28 @@ run_iep_pipeline <- function(mode = "live",
     IEP_ALLOW_FALLBACK = if (isTRUE(allow_fallback)) "true" else "false"
   )
 
-  if (requireNamespace("targets", quietly = TRUE) && file.exists("_targets.R")) {
-    message("Running declarative {targets} pipeline (fail-fast)...")
-    targets::tar_make()
+  if (!file.exists("_targets.R")) {
+    stop("Pipeline halted: _targets.R not found in working directory.", call. = FALSE)
+  }
 
-    # Explicitly verify zero target errors and surface any warnings before rendering
-    meta <- targets::tar_meta(fields = c(name, error, warnings), complete_only = TRUE)
-    if (nrow(meta) > 0L) {
-      errs <- meta[!is.na(meta$error) & nzchar(meta$error), , drop = FALSE]
-      if (nrow(errs) > 0L) {
-        stop("Pipeline halted: ", nrow(errs), " target(s) failed (",
-             paste(errs$name, collapse = ", "), "). Quarto render aborted.", call. = FALSE)
-      }
-      warns <- meta[!is.na(meta$warnings) & nzchar(meta$warnings), , drop = FALSE]
-      if (nrow(warns) > 0L) {
-        message("Note: ", nrow(warns), " target(s) reported warnings:")
-        for (i in seq_len(nrow(warns))) {
-          message("  - [", warns$name[i], "] ", warns$warnings[i])
-        }
+  message("Running declarative {targets} pipeline (fail-fast)...")
+  targets::tar_make()
+
+  # Explicitly verify zero target errors and surface any warnings before rendering
+  meta <- targets::tar_meta(fields = c(name, error, warnings), complete_only = TRUE)
+  if (nrow(meta) > 0L) {
+    errs <- meta[!is.na(meta$error) & nzchar(meta$error), , drop = FALSE]
+    if (nrow(errs) > 0L) {
+      stop("Pipeline halted: ", nrow(errs), " target(s) failed (",
+           paste(errs$name, collapse = ", "), "). Quarto render aborted.", call. = FALSE)
+    }
+    warns <- meta[!is.na(meta$warnings) & nzchar(meta$warnings), , drop = FALSE]
+    if (nrow(warns) > 0L) {
+      message("Note: ", nrow(warns), " target(s) reported warnings:")
+      for (i in seq_len(nrow(warns))) {
+        message("  - [", warns$name[i], "] ", warns$warnings[i])
       }
     }
-  } else {
-    message("{targets} not installed; running modular R/ pipeline directly (fail-fast)...")
-    source("R/utils_seasons.R")
-    source("R/utils_edi.R")
-    source("R/fetch_hydrology.R")
-    source("R/fetch_water_quality.R")
-    source("R/fetch_zooplankton.R")
-    source("R/fetch_fish.R")
-    source("R/fetch_salmon_hab.R")
-    source("R/compute_indicators.R")
-
-    config      <- yaml::read_yaml("config/indicators.yml")
-    wy_res      <- fetch_water_year_indices(mode = mode, allow_fallback = allow_fallback)
-    dayflow_res <- fetch_dayflow(mode = mode, allow_fallback = allow_fallback)
-    wq_res      <- fetch_water_quality(mode = mode, allow_fallback = allow_fallback)
-    zoop_res    <- fetch_zooplankton(mode = mode, allow_fallback = allow_fallback)
-    fish_res    <- fetch_fish_all(mode = mode, allow_fallback = allow_fallback)
-    sacpass_res <- fetch_sacpass(mode = mode, allow_fallback = allow_fallback)
-    veg_res     <- fetch_aquatic_veg(mode = mode, allow_fallback = allow_fallback)
-
-    bundle <- compute_all_indicators(
-      wy_res = wy_res, dayflow_res = dayflow_res, wq_res = wq_res,
-      zoop_res = zoop_res, fish_res = fish_res, sacpass_res = sacpass_res,
-      veg_res = veg_res, config = config, out_dir = config$settings$processed_dir,
-      data_mode = mode
-    )
-    message("Processed indicators written for report_year = ", bundle$report_year)
   }
 
   verify_processed_outputs("data/processed")

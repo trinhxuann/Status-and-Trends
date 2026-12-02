@@ -38,7 +38,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-faa04ebd14e8abaf507488a4ff85fd0d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-505e16928316d30e72381e620da8dc37.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -181,7 +181,7 @@ ul.task-list li input[type="checkbox"] {
 <p>Long-term ecological surveys have been a core function of the <strong>Interagency Ecological Program (IEP)</strong> since the 1970s. This report synthesizes multi-decade time series for hydrology, water quality, lower food web, and fisheries across the San Francisco Bay-Delta Estuary to serve both <strong>water and fisheries managers</strong> (rapid seasonal situational awareness) and <strong>estuarine scientists</strong> (long-term baselines, uncertainty, and reproducible EDI open data).</p>
 <ul>
 <li><strong>Report Year:</strong> 2026</li>
-<li><strong>Last Automated Build:</strong> 2026-12-01 23:31 UTC</li>
+<li><strong>Last Automated Build:</strong> 2026-12-02 19:57 UTC</li>
 <li><strong>Architecture:</strong> Declarative <code>{targets}</code> R pipeline anchored on the <strong>Environmental Data Initiative (EDI)</strong> (<code>deltafish</code>/<code>LTMRdata</code>, <code>zooper</code>, <code>discretewq</code>, plus direct survey EDI fallbacks), CNRA Open Data, CDEC, and CBR SacPAS, rendered with Quarto.</li>
 </ul>
 <hr>
@@ -218,9 +218,9 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">CNRA Open Data</td>
 <td style="text-align: left;">—</td>
 <td style="text-align: right;">2025</td>
-<td style="text-align: left;">cached_fallback</td>
+<td style="text-align: left;">live_cnra</td>
 <td style="text-align: left;"><a href="https://data.cnra.ca.gov/dataset/dayflow">Portal</a></td>
-<td style="text-align: left;">Local cache data/dayflow_all.csv (X2 reconstructed via Jassby et al.&nbsp;1995 autoregressive equation)</td>
+<td style="text-align: left;">Dynamically bound all Dayflow Results CSV resources via CNRA CKAN API (httr)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">DWR Environmental Monitoring Program — Discrete Water Quality</td>
@@ -298,7 +298,7 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;">CDFW San Francisco Bay Study (EDI edi.2143 / deltafish edi.1075)</td>
 <td style="text-align: left;">EDI / CDFW</td>
 <td style="text-align: left;">edi.2143</td>
-<td style="text-align: right;">2026</td>
+<td style="text-align: right;">2025</td>
 <td style="text-align: left;">cached_fallback</td>
 <td style="text-align: left;"><a href="https://portal.edirepository.org/nis/mapbrowse?scope=edi&amp;identifier=2143">Portal</a></td>
 <td style="text-align: left;">Loaded from data/BayStudyFish.RData &amp; data/1980_2021_BS_WST_YCI.csv</td>

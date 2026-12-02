@@ -150,8 +150,19 @@ fetch_zooplankton <- function(mode = c("live", "offline"),
         stop("zooper::Zoopsynther(Response = 'BPUE') did not return a BPUE column.", call. = FALSE)
       }
       has_class <- "Class" %in% names(z_raw)
-      z_clean <- z_raw %>%
-        dplyr::filter(!is.na(Longitude), !is.na(Date)) %>%
+      # Match fixed-station core IEP methodology (exclude floating Entrapment Zone stations,
+      # duplicate SurveyRep == 2 tows, and non-core stations where columns are present)
+      z_filt <- z_raw %>%
+        dplyr::filter(!is.na(Longitude), !is.na(Date),
+                      !grepl("^(NZ)?EZ", Station, ignore.case = TRUE))
+      if ("SurveyRep" %in% names(z_filt)) {
+        z_filt <- dplyr::filter(z_filt, is.na(SurveyRep) | SurveyRep != 2)
+      }
+      if ("Core" %in% names(z_filt)) {
+        z_filt <- dplyr::filter(z_filt, is.na(Core) | Core != 0 | Station %in% c("NZD41", "NZ41A"))
+      }
+
+      z_clean <- z_filt %>%
         dplyr::mutate(
           region = assign_region_lon(Longitude),
           taxon_group = dplyr::case_when(

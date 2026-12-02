@@ -191,7 +191,14 @@ fetch_dayflow <- function(mode = c("live", "offline"),
       if (!requireNamespace("httr", quietly = TRUE)) {
         stop("Package 'httr' is required for CNRA Dayflow downloads.", call. = FALSE)
       }
-      resp <- httr::GET(ckan_url)
+      resp <- httr::RETRY(
+        verb       = "GET",
+        url        = ckan_url,
+        times      = 3L,
+        pause_base = 2,
+        pause_cap  = 15,
+        quiet      = TRUE
+      )
       httr::stop_for_status(resp, task = "fetch CNRA Dayflow package metadata")
 
       ctype <- httr::http_type(resp)

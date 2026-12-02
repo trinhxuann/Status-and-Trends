@@ -81,7 +81,7 @@ fetch_sacpass <- function(mode = c("live", "offline"),
       cur_yr <- lubridate::year(Sys.Date())
       yrs <- 2004L:cur_yr
       rb_tables <- lapply(yrs, function(y) {
-        df <- tryCatch(read_sacpas_csv(rb_base, query = list(
+        q_rb <- list(
           sc           = 1,
           outputFormat = "csv",
           esttype      = "weekly",
@@ -89,7 +89,14 @@ fetch_sacpass <- function(mode = c("live", "offline"),
           span         = "no",
           startdate    = "1/1",
           enddate      = "12/31"
-        )), error = function(e) NULL)
+        )
+        # Do not silently swallow HTTP/network errors for historical years (y < cur_yr);
+        # only allow empty/pending responses for the current incomplete calendar year.
+        df <- if (y == cur_yr) {
+          tryCatch(read_sacpas_csv(rb_base, query = q_rb), error = function(e) NULL)
+        } else {
+          read_sacpas_csv(rb_base, query = q_rb)
+        }
         if (is.null(df) || nrow(df) == 0L) return(NULL)
         names(df) <- make.names(names(df))
         if (!all(c("Winter.Chinook.BroodYear", "Winter.Chinook.PassageEstimate") %in% names(df))) return(NULL)

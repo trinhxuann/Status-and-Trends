@@ -23,6 +23,8 @@ allow_fallback <- tolower(Sys.getenv(
   unset = if (identical(data_mode, "offline")) "true" else "false"
 )) %in% c("true", "1", "yes")
 
+live_cue <- tar_cue(mode = if (identical(data_mode, "live")) "always" else "thorough")
+
 list(
   tar_target(config_file, "config/indicators.yml", format = "file"),
   tar_target(config, yaml::read_yaml(config_file)),
@@ -50,12 +52,12 @@ list(
   ),
 
   # Fetch streams (fail fast in live mode unless IEP_ALLOW_FALLBACK=true)
-  tar_target(wy_res,      fetch_water_year_indices(mode = data_mode, allow_fallback = allow_fallback)),
-  tar_target(dayflow_res, fetch_dayflow(mode = data_mode, allow_fallback = allow_fallback)),
-  tar_target(wq_res,      fetch_water_quality(mode = data_mode, allow_fallback = allow_fallback)),
-  tar_target(zoop_res,    fetch_zooplankton(mode = data_mode, allow_fallback = allow_fallback)),
+  tar_target(wy_res,      fetch_water_year_indices(mode = data_mode, allow_fallback = allow_fallback), cue = live_cue),
+  tar_target(dayflow_res, fetch_dayflow(mode = data_mode, allow_fallback = allow_fallback), cue = live_cue),
+  tar_target(wq_res,      { force(edi_revisions); fetch_water_quality(mode = data_mode, allow_fallback = allow_fallback) }),
+  tar_target(zoop_res,    { force(edi_revisions); fetch_zooplankton(mode = data_mode, allow_fallback = allow_fallback) }),
   tar_target(fish_res,    { force(edi_revisions); fetch_fish_all(mode = data_mode, allow_fallback = allow_fallback) }),
-  tar_target(sacpass_res, fetch_sacpass(mode = data_mode, allow_fallback = allow_fallback)),
+  tar_target(sacpass_res, fetch_sacpass(mode = data_mode, allow_fallback = allow_fallback), cue = live_cue),
   tar_target(veg_res,     fetch_aquatic_veg(mode = data_mode, allow_fallback = allow_fallback)),
 
   # Compute standardized indicators, dual baselines, trends, QA assertions, and write data/processed/*

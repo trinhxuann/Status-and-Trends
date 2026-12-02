@@ -21,31 +21,38 @@ get_edi_api_key <- function() {
   ""
 }
 
-#' Windows-Schannel-Friendly HTTP GET Returning Text
+#' Windows-Schannel-Friendly HTTP GET Returning Text (With Automatic Retry/Backoff)
 http_get_text <- function(url, query = NULL) {
   if (!requireNamespace("httr", quietly = TRUE)) {
     stop("Package 'httr' is required for SSL-safe HTTP requests. Please install.packages('httr').", call. = FALSE)
   }
-  resp <- httr::GET(url = url, query = query)
+  resp <- httr::RETRY(
+    verb       = "GET",
+    url        = url,
+    query      = query,
+    times      = 3L,
+    pause_base = 2,
+    pause_cap  = 15,
+    quiet      = TRUE
+  )
   httr::stop_for_status(resp, task = paste("GET", url))
   httr::content(resp, as = "text", encoding = "UTF-8")
 }
 
-#' Windows-Schannel-Friendly HTTP Download to Disk (Follows Redirects)
+#' Windows-Schannel-Friendly HTTP Download to Disk (Follows Redirects, With Retry/Backoff)
 http_download_file <- function(url, destfile, query = NULL) {
   if (!requireNamespace("httr", quietly = TRUE)) {
     stop("Package 'httr' is required for SSL-safe file downloads. Please install.packages('httr').", call. = FALSE)
   }
-  target_url <- url
-  try({
-    head_resp <- httr::HEAD(url, query = query)
-    if (!is.null(head_resp$url) && nzchar(head_resp$url)) target_url <- head_resp$url
-  }, silent = TRUE)
-
-  resp <- httr::GET(
-    url = target_url,
-    query = query,
-    httr::write_disk(path = destfile, overwrite = TRUE)
+  resp <- httr::RETRY(
+    verb       = "GET",
+    url        = url,
+    query      = query,
+    httr::write_disk(path = destfile, overwrite = TRUE),
+    times      = 3L,
+    pause_base = 2,
+    pause_cap  = 15,
+    quiet      = TRUE
   )
   httr::stop_for_status(resp, task = paste("download", basename(destfile)))
 

@@ -35,6 +35,30 @@ fmt_ordinal <- function(p) {
   }, character(1))
 }
 
+#' Format Unit String Naturally for Prose Captions
+format_caption_unit <- function(u) {
+  if (is.null(u) || length(u) == 0L || is.na(u) || !nzchar(trimws(u))) return("")
+  u_trim <- trimws(as.character(u))
+  switch(
+    u_trim,
+    "1,000 cfs"                           = " thousand cfs",
+    "km from Golden Gate"                 = " km",
+    "Abundance Index"                     = "",
+    "Year-Class Index (YCI)"              = "",
+    "% of Delta observations"             = "%",
+    "Relative frequency (Delta)"          = "%",
+    "% wetted area (N. & Central Delta)"  = "%",
+    "Adult escapement (fish)"             = " fish",
+    "Estimated total passage (fish)"      = " fish",
+    "Mean CPUE (fish / 10,000 m³)"        = " fish / 10,000 m³",
+    "CPUE (fish / 1,000 trap hrs)"        = " fish / 1,000 trap hrs",
+    "CPUE Index (unmarked fish)"          = " CPUE",
+    "CPUE Index (fish / m³)"              = " fish / m³",
+    "Mean daily CPUE"                     = " daily CPUE",
+    paste0(" ", u_trim)
+  )
+}
+
 #' Generate Rich Dual-Audience Statistical Caption for Any Indicator Series
 #'
 #' Replaces the legacy +/-10% smr_caption() rule with exact latest value,
@@ -45,7 +69,7 @@ generate_rich_caption <- function(summary_row, label = NULL) {
   }
   r <- summary_row[1, ]
   nm <- if (!is.null(label)) label else paste(r$region, r$indicator_id)
-  unit_str <- if (!is.na(r$units) && nzchar(r$units)) paste0(" ", r$units) else ""
+  unit_str <- format_caption_unit(r$units)
 
   lt_rel <- dplyr::case_when(
     is.na(r$lt_mean) || r$lt_mean == 0 ~ "",

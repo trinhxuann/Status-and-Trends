@@ -349,6 +349,7 @@ fetch_fish_all <- function(mode = c("live", "offline"),
     ) %>%
     dplyr::filter(!season_year %in% c(1980L, 2019L)) %>%
     dplyr::group_by(year = season_year) %>%
+    dplyr::filter(dplyr::n_distinct(Survey) >= 2L) %>%
     dplyr::summarise(value = mean(cpue, na.rm = TRUE), sd = stats::sd(cpue, na.rm = TRUE), n = dplyr::n(), .groups = "drop") %>%
     dplyr::mutate(indicator_id = "baystudy_lfs_winter", season = "Winter", region = "Estuary-wide")
 
@@ -397,6 +398,7 @@ fetch_fish_all <- function(mode = c("live", "offline"),
     dplyr::group_by(season, year = season_year, month) %>%
     dplyr::summarise(month_cpue = sum(cpue, na.rm = TRUE), n_tows = dplyr::n(), .groups = "drop") %>%
     dplyr::group_by(season, year) %>%
+    dplyr::filter(dplyr::n_distinct(month) >= 2L) %>%
     dplyr::summarise(
       value = mean(month_cpue, na.rm = TRUE) * 1000,
       sd    = stats::sd(month_cpue * 1000, na.rm = TRUE),
@@ -426,6 +428,7 @@ fetch_fish_all <- function(mode = c("live", "offline"),
     dplyr::group_by(year = season_year, month) %>%
     dplyr::summarise(month_cpue = sum(cpue, na.rm = TRUE), n_seines = dplyr::n(), .groups = "drop") %>%
     dplyr::group_by(year) %>%
+    dplyr::filter(dplyr::n_distinct(month) >= 2L) %>%
     dplyr::summarise(
       value = mean(month_cpue, na.rm = TRUE),
       sd    = stats::sd(month_cpue, na.rm = TRUE),

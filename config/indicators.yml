@@ -246,7 +246,7 @@ indicators:
     guild: "Ecosystem Stressors"
     seasons: ["Summer"]
     regional: false
-    units: "Relative frequency (Delta)"
+    units: "% of Delta observations"
     plot_type: "stacked_bar"
     source_program: "DWR EMP (edi.458) & CDFW Summer Townet (edi.1413)"
     survey_status: "active"

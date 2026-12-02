@@ -132,7 +132,7 @@ $headings-color: #0f3d56;
 }
 
 .legend-swatch-red  { border-bottom: 2px dashed #c0392b; width: 22px; display: inline-block; vertical-align: middle; margin-right: 5px; }
-.legend-swatch-teal { border-bottom: 2px dotted #00897b; width: 22px; display: inline-block; vertical-align: middle; margin-right: 5px; }
+.legend-swatch-teal { background: repeating-linear-gradient(to right, #00897b 0 7px, transparent 7px 10px, #00897b 10px 12px, transparent 12px 15px); height: 2px; width: 22px; display: inline-block; vertical-align: middle; margin-right: 5px; }
 .legend-swatch-iqr  { background: rgba(0,102,153,0.2); border: 1px solid rgba(0,102,153,0.4); width: 16px; height: 10px; display: inline-block; vertical-align: middle; margin-right: 5px; }
 .legend-swatch-miss { color: #e67e22; font-weight: 700; margin-right: 4px; }
 
